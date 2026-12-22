@@ -82,8 +82,9 @@ function syncBoardToAE() {
 }
 
 const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: [], b: new Set(), side: "blue", bans: Array(10).fill(null), banTarget: null, jg: null, pv: null, bo: {}, di: 0, arm: false, board: Array(10).fill(null).map(() => ({ champ: null })), mySlot: null, step: 0, lastTop: null };
-  let trk = JSON.parse(localStorage.getItem("tovionica_track_v2") || "null") || JSON.parse(JSON.stringify(DEF_TRACK));
-  let log = JSON.parse(localStorage.getItem("tovionica_log_v1") || "[]");
+  const safeParse = (k, fb) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? fb; } catch { return fb; } };
+  let trk = safeParse("tovionica_track_v2", null) || JSON.parse(JSON.stringify(DEF_TRACK));
+  let log = safeParse("tovionica_log_v1", []); if (!Array.isArray(log)) log = [];
   const sT = () => localStorage.setItem("tovionica_track_v2", JSON.stringify(trk));
   const sL = () => localStorage.setItem("tovionica_log_v1", JSON.stringify(log));
 
@@ -464,9 +465,9 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       const scBase = p.base;
       let scJg = 0, scAlly = 0, scEnemy = 0;
       const rs = [];
-      const addJg = (d, t, c, ch = []) => { scJg += d; if (t) rs.push({ t, c, ch }); };
-      const addAl = (d, t, c, ch = []) => { scAlly += d; if (t) rs.push({ t, c, ch }); };
-      const addEn = (d, t, c, ch = []) => { scEnemy += d; if (t) rs.push({ t, c, ch }); };
+      const addJg = (d, t, c, ch = []) => { scJg += d; if (t) rs.push({ t, c, ch, d }); };
+      const addAl = (d, t, c, ch = []) => { scAlly += d; if (t) rs.push({ t, c, ch, d }); };
+      const addEn = (d, t, c, ch = []) => { scEnemy += d; if (t) rs.push({ t, c, ch, d }); };
 
       if (mu[p.name]) {
         const [d, t] = mu[p.name];
@@ -513,7 +514,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         else if (p.name === "Xin Zhao" && aGank.length >= 2) addAl(6, "Setup fácil de gank", "g", aGank.slice(0, 2));
         else if (p.name === "Jarvan IV" && aGank.length >= 2) addAl(4, "", "g");
       }
-      knowledgeAdjust(p.name, compKnowledge(aO, eO)).forEach(([d,t,c]) => addAl(d,t,c));
+      knowledgeAdjust(p.name, _ck).forEach(([d,t,c]) => addAl(d,t,c));
       if (aScale.length >= 2) {
         if (p.name === "Ivern") addAl(8, "Protege tus escaladores", "g", aScale.slice(0, 2));
         if (p.name === "Elise") addAl(-8, "Elise cae mientras tu team escala", "b", aScale.slice(0, 2));
@@ -598,6 +599,9 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
 
       const validIds = p.modes.map(m => m[0]);
       const ck = (S.bo[p.name] && validIds.includes(S.bo[p.name])) ? S.bo[p.name] : ak;
+      scAlly = Math.max(-40, Math.min(40, scAlly));
+      scEnemy = Math.max(-40, Math.min(40, scEnemy));
+      rs.sort((a,b) => Math.abs(b.d || 0) - Math.abs(a.d || 0));
       const sc = scBase + scJg + scAlly + scEnemy;
       res.push({ p, sc, scBase, scJg, scAlly, scEnemy, rs, plan: buildPlan(p.name, ck, ctx), ak, ck, ej });
     });
@@ -1441,7 +1445,6 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     header.innerHTML = '<div class="pick-recs-title">' + (phase === "ban" ? 'Bans <span>recomendados</span>' : 'Recomendaci\u00f3n <span>del draft</span>') + '</div>'
       + '<div class="pick-recs-sub">' + hdrSub + '</div>';
     container.appendChild(header);
-    header.querySelectorAll("[data-ban-side]").forEach(b => { b.onclick = () => { S.banSide = b.dataset.banSide === "mine" ? S.side : (S.side === "blue" ? "red" : "blue"); renderDraft(); }; });
     header.querySelectorAll("[data-ban-side]").forEach(b => { b.onclick = () => { S.banSide = b.dataset.banSide === "mine" ? S.side : (S.side === "blue" ? "red" : "blue"); renderDraft(); }; });
 
     const grid = document.createElement("div");
