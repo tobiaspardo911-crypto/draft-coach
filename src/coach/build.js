@@ -32,6 +32,7 @@ export function buildPlan(name, modeKey, ctx) {
       const f1 = needAH ? it("4.º","Oblivion Orb / Morellonomicon","Corta curas de " + eHl.slice(0,2).join(", "),true)
         : eBAP.length >= 2 ? it("4.º","Banshee's Veil","Escudo anti-burst vs " + eBAP.slice(0,2).join(", "),true)
         : (eBAD.length >= 2 || eMorde) ? it("4.º","Zhonya's Hourglass", eMorde ? "Sobrevive R de Mordekaiser" : "vs " + eBAD.slice(0,2).join(", "), true)
+        : needMik ? it("4.º","Mikael's Blessing","Limpia CC de " + eMk.slice(0,2).join(", "),true)
         : it("4.º","Redemption","Curación de área en objetivo");
       const f2 = hTk ? it("5.º","Liandry's / Void Staff","Derrite frontlines pesadas",true)
          : ardentOk ? it("5.º","Ardent Censer","Buff AS/on-hit para " + aAA[0],true)
@@ -239,14 +240,15 @@ export function buildPlan(name, modeKey, ctx) {
     const boots = eCC >= 3 ? it("Botas","Mercury's Treads","CC extremo (" + eCC + ")", true)
       : it("Botas","Sorcerer's Shoes", ej === "Gwen" ? "52.8% vs Gwen" : "93% PR meta");
     const i1 = eSq >= 3 ? it("1.º","Lich Bane","67% PR · 51.0% DPM") : it("1.º","Stormsurge","28% PR · 50.7% DPM", true);
-    const i2 = (eSh.length >= 1 || eSq >= 3) ? it("2.º","Shadowflame","Crit mágico + escudos", eSh.length >= 1)
-      : it("2.º","Stormsurge","Burst temprano");
+    const i2 = it("2.º","Shadowflame", eSh.length >= 1 ? "Crit mágico + escudos" : "Burst + crit mágico", eSh.length >= 1);
     const i3 = eBAP.length >= 2 ? it("3.º","Banshee's Veil","Escudo vs " + eBAP.slice(0,2).join(", "), true)
-      : it("3.º","Zhonya's Hourglass / Rabadon's Deathcap","53% / 57% core LoG");
+      : it("3.º","Zhonya's Hourglass","53% core LoG · aguante en dive");
     const i4 = needAH ? it("4.º","Oblivion Orb / Morellonomicon","Corta curas de " + eHl.slice(0,2).join(", "), true)
       : it("4.º","Rabadon's Deathcap","63% luxury LoG");
     const i5 = (hTk || eTk >= 1) ? it("5.º","Void Staff","62% luxury · penetra MR", true)
-      : it("5.º","Zhonya's / Banshee's","60% luxury LoG");
+      : needAH ? it("5.º","Rabadon's Deathcap","63% luxury LoG")
+      : i3.nm === "Banshee's Veil" ? it("5.º","Void Staff","Penetra MR de cierre", true)
+      : it("5.º","Banshee's Veil","60% luxury LoG");
 
     if (uSR) addRT("Tech Challenger de Agurin (26.24): Stormraider's Surge para entrar, meter combo y reposicionar vs kiting/J4.");
     else addRT("WPA Coachless 26.24: Sudden Impact (+1.54), Sixth Sense (+1.93) y Treasure Hunter (+2.45) ganan +2–3% sobre Cheap Shot / Grisly / Relentless.");
@@ -266,7 +268,7 @@ export function buildPlan(name, modeKey, ctx) {
       secName: "Precisión",
       sec: [r(uSR ? "Legend: Alacrity" : "Triumph", uSR ? "+1.80 WPA · clear y arañas" : "sobrevive dives", uSR),
             r(hTk || eTk >= 1 ? "Cut Down" : "Coup de Grace", hTk || eTk >= 1 ? "+4.13 WPA vs HP" : "remate W/Q", hTk || eTk >= 1)],
-      shards: [["+10% Vel. Ataque","91% PR",false],["+9 Fuerza Adapt.",false],tenaShard],
+      shards: [["+10% Vel. Ataque · 91% PR",false],["+9 Fuerza Adapt.",false],tenaShard],
       items: [i1, boots, i2, i3, i4, i5],
       adapts, runeTips, recallIcons: ["Sheen", "Seal"],
       note: "Evitá secundaria Brujería en Elise (48% vs 52% Precisión). Pet Scorchclaw 74% PR."
@@ -282,7 +284,9 @@ export function buildPlan(name, modeKey, ctx) {
   const i4 = needAH ? it("4.º","Oblivion Orb / Morellonomicon","Corta curas de " + eHl.slice(0,2).join(", "), true)
     : eBAP.length >= 2 ? it("4.º","Banshee's Veil","Escudo vs " + eBAP.slice(0,2).join(", "), true)
     : it("4.º","Zhonya's Hourglass","Aguante en dive");
-  const i5 = hTk ? it("5.º","Void Staff","Derrite tanques con MR", true) : it("5.º","Zhonya's / Void Staff","Flex final");
+  const i5 = hTk ? it("5.º","Void Staff","Derrite tanques con MR", true)
+    : i4.nm === "Zhonya's Hourglass" ? it("5.º","Void Staff","Penetra MR de cierre", true)
+    : it("5.º","Zhonya's Hourglass","Aguante en dive");
 
   addRT("Triple Tonic saca 55.1–60.3% WR en OP.GG 16.24 (muy por encima de Cosmic Insight 49.5%): dale prioridad.");
   if (isSR) addRT("Stormraider's Surge (52.5% WR): te permite pegar Q cargadas persiguiendo compos de rango/poke.");
@@ -302,7 +306,7 @@ export function buildPlan(name, modeKey, ctx) {
          r(isTk ? "Cut Down" : "Last Stand", isTk ? (eTk >= 2 ? "52.5% vs " + eTk + " tanques" : "52.5% vs tanques") : "84.8% PR", isTk)],
     secName: "Inspiración",
     sec: [r("Magical Footwear", eDive >= 2 ? ("ahorra 300g vs " + eDive + " divers") : "ahorra 300g"), r("Triple Tonic","55.1–60.3% OP.GG (vs 49.5% Cosmic)",true)],
-    shards: [["+10% Vel. Ataque","93% PR",false],["+9 Fuerza Adapt.",false],tenaShard],
+    shards: [["+10% Vel. Ataque · 93% PR",false],["+9 Fuerza Adapt.",false],tenaShard],
     items: [it("1.º","Dusk and Dawn","3,100g · duplica on-hit"), boots, i2, it("3.º","Rabadon's Deathcap","Escala pasiva %vida"), i4, i5],
     adapts, runeTips, recallIcons: ["Recurve", "Sheen"],
     note: "OP.GG + DPM.LOL: Dusk & Dawn → Shadowflame/Riftmaker → Rabadon's. Ghost + Smite."
