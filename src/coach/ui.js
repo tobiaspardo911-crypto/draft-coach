@@ -1,4 +1,4 @@
-import {
+﻿import {
   CHAMPS, CMAP, ALIAS, QJG, NEWCH, BUFF24, NERF24, META_TIER, META_SRC,
   POOL, MU, GAP, BA, CEM, AF, FIXES, DEMOS, DEF_TRACK,
   BUILD_MARGINS, META_ITEMS, jgRank, COUNTERTIP, ACCOUNTS,
@@ -138,8 +138,8 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     if (f.includes("S") && !f.includes("T") && !f.includes("F")) o.push('<span class="t">Blandito</span>');
     if (f.includes("J")) o.push('<span class="t jg">JG</span>');
     if (NEWCH.has(c.name)) o.push('<span class="t nw">Nuevo</span>');
-    if (BUFF24.some(x => x[0] === c.name)) o.push('<span class="t up">↑26.24</span>');
-    else if (NERF24.some(x => x[0] === c.name)) o.push('<span class="t dn">↓26.24</span>');
+    if (BUFF24.some(x => x[0] === c.name)) o.push('<span class="t up">â†‘26.24</span>');
+    else if (NERF24.some(x => x[0] === c.name)) o.push('<span class="t dn">â†“26.24</span>');
     return o.slice(0, lim).join("");
   };
 
@@ -149,7 +149,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     const byVs = {}, byBuild = {};
     log.forEach(m => {
       const w = m.rs === "W" ? 1 : 0;
-      if (m.rv && m.rv !== "—") {
+      if (m.rv && m.rv !== "â€”") {
         const k = m.ch + "|" + m.rv.toLowerCase();
         if (!byVs[k]) byVs[k] = [0, 0];
         byVs[k][w ? 0 : 1]++;
@@ -231,7 +231,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       S.banTarget = null;
       S.pv = null; S.bo = {};
       clrS();
-      $("sInp").placeholder = "Buscar campeón o alias (ej. j4, yi, mf)";
+      $("sInp").placeholder = "Buscar campeÃ³n o alias (ej. j4, yi, mf)";
       renderBans();
       renderDraft();
       return;
@@ -268,7 +268,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     const qb = $("qJg");
     qb.innerHTML = computeRachaBanner();
     if (!q.trim()) {
-      qb.appendChild(el("span", "sub", "Rival JG rápido:"));
+      qb.appendChild(el("span", "sub", "Rival JG rÃ¡pido:"));
       QJG.forEach(n => {
         const b = el("button", "qchip" + (isUsed(n) ? " used" : ""), av(n, "sm") + "<span>" + n + "</span>");
         if (!isUsed(n)) b.onclick = () => add(n, "enemy");
@@ -278,7 +278,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     const box = $("sRes");
     box.innerHTML = "";
     const list = matches(q);
-    if (!list.length) { box.appendChild(el("div", "cp empty", "Sin coincidencias (probá j4, yi, zaa, sion, morde).")); return; }
+    if (!list.length) { box.appendChild(el("div", "cp empty", "Sin coincidencias (probÃ¡ j4, yi, zaa, sion, morde).")); return; }
     list.forEach((c, i) => {
       const u = isUsed(c.name);
       const b = el("button", "cp" + (i === 0 && q && !u ? " top" : "") + (u ? " used" : ""),
@@ -296,7 +296,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         const d = el("div", "sl" + (n ? " f" : "") + (!n && S.mode === side && i === arr.length ? (side === "ally" ? " sa" : " se") : ""));
         d.onclick = () => setMode(side);
         if (n) {
-          d.innerHTML = '<div class="sl-l">' + av(n) + '<div class="cm"><div class="cn">' + n + '</div><div class="tags">' + tags(CMAP[n], 3) + '</div></div></div><button class="sl-x" aria-label="Quitar">×</button>';
+          d.innerHTML = '<div class="sl-l">' + av(n) + '<div class="cm"><div class="cn">' + n + '</div><div class="tags">' + tags(CMAP[n], 3) + '</div></div></div><button class="sl-x" aria-label="Quitar">Ã—</button>';
           d.querySelector(".sl-x").onclick = ev => {
             ev.stopPropagation();
             const rm = arr.splice(i, 1)[0];
@@ -304,7 +304,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
             S.pv = null; S.bo = {};
             setMode(side); renderDraft();
           };
-        } else d.innerHTML = '<span class="sub">' + (i + 1) + ". " + (side === "ally" ? "Aliado" : "Rival") + " vacío</span>";
+        } else d.innerHTML = '<span class="sub">' + (i + 1) + ". " + (side === "ally" ? "Aliado" : "Rival") + " vacÃ­o</span>";
         box.appendChild(d);
       }
     };
@@ -384,12 +384,12 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         + (aKr.length ? '<span class="pl g">Sinergia: ' + aKr[0] + "</span>" : "")
         + (aScale.length >= 2 ? '<span class="pl i">Escalado (' + aScale.length + ")</span>" : "")
         + (aEarly.length >= 2 ? '<span class="pl w">Early (' + aEarly.length + ")</span>" : "")
-      : '<span class="pl">Agregá aliados</span>';
+      : '<span class="pl">AgregÃ¡ aliados</span>';
 
     $("eDiag").innerHTML = eO.length
       ? '<span class="pl ' + (hTk ? "w" : "") + '">Tanques: ' + eTk + "</span>"
         + '<span class="pl ' + (mSq ? "i" : "") + '">Blanditos: ' + eSq + "</span>"
-        + (eImm.length >= 2 ? '<span class="pl g">Inmóviles: ' + eImm.length + "</span>" : "")
+        + (eImm.length >= 2 ? '<span class="pl g">InmÃ³viles: ' + eImm.length + "</span>" : "")
         + (eDash >= 3 ? '<span class="pl b">Saltamuros: ' + eDash + "</span>" : "")
         + (eDive >= 3 ? '<span class="pl w">Dive: ' + eDive + "</span>" : "")
         + (ePoke >= 3 ? '<span class="pl i">Poke: ' + ePoke + "</span>" : "")
@@ -400,19 +400,31 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         + (hPl ? '<span class="pl w">Peel: ' + (eHP[0] || ePl.length) + "</span>" : "")
         + (eAntiDash ? '<span class="pl b">Anti-Dash: ' + eAntiDashList[0] + "</span>" : "")
         + (eShieldBreak ? '<span class="pl b">Rompe-escudo: ' + eShieldBreakList[0] + "</span>" : "")
-      : '<span class="pl">Agregá rivales</span>';
+      : '<span class="pl">AgregÃ¡ rivales</span>';
 
+    const _ck = compKnowledge(aO, eO); const _arch = _ck.archetypes;
+    if (_ck.aArch.length) $("aDiag").innerHTML += '<span class="pl p">Tu compo: ' + _ck.aArch.join(" + ") + '</span>';
+    if (_arch.length) $("eDiag").innerHTML += '<span class="pl p">Compo: ' + _arch.join(" + ") + '</span>';
     const rad = $("compRadar");
+    const _plan = [];
+    if (_ck.eScale >= 2 && _ck.aScale <= 1) _plan.push("cerrÃ¡ antes del min 27, ellos escalan mÃ¡s");
+    if (_ck.aScale >= 2 && _ck.eScale <= 1) _plan.push("jugÃ¡ a late, escalÃ¡s mÃ¡s que ellos");
+    if (_arch.includes("protect")) _plan.push("el carry rival es el objetivo, no el frontline");
+    if (_arch.includes("split")) _plan.push("respondÃ© la side de " + _ck.eSplit[0] + " o forzÃ¡ 5v4");
+    if (_arch.includes("poke")) _plan.push("engage rÃ¡pido, no te dejes pokear");
+    if (_arch.includes("dive")) _plan.push("peel a tu carry, guardÃ¡ CC para el dive");
+    if (_ck.noCarry) _plan.push("sin carry confiable: jugÃ¡ para vos");
+    setTimeout(() => { const _sub = root.querySelector(".pick-recs-title"); if (_sub && _plan.length) _sub.innerHTML += '<div style="margin-top:4px;color:#f5b942;font-weight:600">Plan: ' + _plan.join(" Â· ") + '</div>'; }, 0);
     if (rad) {
       if (aO.length + eO.length === 0) {
-        rad.innerHTML = '<div class="sub" style="text-align:center">Cargá aliados y rivales para ver el Radar 5v5 en vivo</div>';
+        rad.innerHTML = '<div class="sub" style="text-align:center">CargÃ¡ aliados y rivales para ver el Radar 5v5 en vivo</div>';
       } else {
         const eFront = eO.filter(c => c.flags.includes("F")).length;
         const aCC = aO.filter(c => c.flags.includes("C")).length;
         const aPeel = aO.filter(c => c.flags.includes("P")).length;
         const bars = [
           ["Frontline", aFr, eFront, 4],
-          ["Daño AP / AD", aAP + "/" + aAD, eAP + "/" + eAD, 5, aAP + aAD, eAP + eAD],
+          ["DaÃ±o AP / AD", aAP + "/" + aAD, eAP + "/" + eAD, 5, aAP + aAD, eAP + eAD],
           ["CC / Engage", aCC, eCC, 4],
           ["Peel / Escudos", aPeel, ePl.length + eSh.length, 4],
           ["Dive / Movilidad", aO.filter(c => DIVERS.has(c.name)).length, eDive, 4]
@@ -466,7 +478,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
           const m = { "Gwen": 14, "Ivern": 4, "Jarvan IV": 4, "Xin Zhao": 4, "Elise": -6 }[p.name];
           if (m) addJg(m, p.name === "Gwen" ? "JG vs " + ej + " (tanque): %vida" : p.name === "Elise" ? "JG vs " + ej + " (tanque): cae" : "", m >= 0 ? "g" : "b", [ej]);
         } else {
-          addJg(0, "JG vs " + ej + ": sin dato · manda la compo", "i", [ej]);
+          addJg(0, "JG vs " + ej + ": sin dato Â· manda la compo", "i", [ej]);
         }
       }
       if (ej) {
@@ -474,7 +486,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         if (rec && rec[0] + rec[1] >= 3) {
           const tot = rec[0] + rec[1], wr = rec[0] / tot;
           const adj = Math.round(Math.max(-12, Math.min(12, (wr - 0.5) * 24 * (Math.min(tot, 10) / 10))));
-          addJg(adj, "Tu registro: " + rec[0] + "W–" + rec[1] + "L (" + Math.round(wr * 100) + "%)", wr >= 0.5 ? "g" : "b", [ej]);
+          addJg(adj, "Tu registro: " + rec[0] + "Wâ€“" + rec[1] + "L (" + Math.round(wr * 100) + "%)", wr >= 0.5 ? "g" : "b", [ej]);
         }
       }
 
@@ -485,7 +497,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
 
       if (fAD) {
         const m = { "Elise": 22, "Gwen": 22, "Ivern": 4, "Jarvan IV": -4, "Xin Zhao": -2 }[p.name];
-        addAl(m, m > 10 ? "Equipo full AD → suma daño mágico" : m < 0 ? "Suma otro AD a equipo full AD" : "", m > 0 ? "g" : "b");
+        addAl(m, m > 10 ? "Equipo full AD â†’ suma daÃ±o mÃ¡gico" : m < 0 ? "Suma otro AD a equipo full AD" : "", m > 0 ? "g" : "b");
       } else if (heavyAllyAP) {
         const m = { "Jarvan IV": 8, "Xin Zhao": 8, "Ivern": 2, "Elise": -12, "Gwen": -10 }[p.name];
         addAl(m, m > 5 ? "Balancea AD ante 3+ AP aliados" : m < 0 ? "Ya sobra AP en tu team" : "", m > 0 ? "g" : "b");
@@ -498,7 +510,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       if (aWombo.length && p.name === "Jarvan IV") addAl(aWombo.length >= 2 ? 12 : 6, "Wombo con tu R (" + aWombo.slice(0, 2).join(" + ") + ")", "g", aWombo.slice(0, 2));
       if (aGank.length) {
         if (p.name === "Elise") addAl(aGank.length >= 2 ? 10 : 5, "Setup de Cocoon (" + aGank.slice(0, 2).join(", ") + ")", "g", aGank.slice(0, 2));
-        else if (p.name === "Xin Zhao" && aGank.length >= 2) addAl(6, "Setup fácil de gank", "g", aGank.slice(0, 2));
+        else if (p.name === "Xin Zhao" && aGank.length >= 2) addAl(6, "Setup fÃ¡cil de gank", "g", aGank.slice(0, 2));
         else if (p.name === "Jarvan IV" && aGank.length >= 2) addAl(4, "", "g");
       }
       knowledgeAdjust(p.name, compKnowledge(aO, eO)).forEach(([d,t,c]) => addAl(d,t,c));
@@ -510,24 +522,24 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         if (p.name === "Elise") addAl(8, "Compo de snowball temprano", "g", aEarly.slice(0, 2));
         if (p.name === "Xin Zhao") addAl(6, "Compo de snowball temprano", "g", aEarly.slice(0, 2));
         if (p.name === "Jarvan IV") addAl(4, "", "g");
-        if (p.name === "Gwen") addAl(-4, "Tu team pelea antes de tus 2 ítems", "b", aEarly.slice(0, 2));
+        if (p.name === "Gwen") addAl(-4, "Tu team pelea antes de tus 2 Ã­tems", "b", aEarly.slice(0, 2));
       }
 
       if (hTk) {
         const m = { "Gwen": 16 + (fAD ? 10 : 0), "Jarvan IV": 2, "Xin Zhao": 2, "Ivern": 2, "Elise": -12 }[p.name];
-        addEn(m, p.name === "Gwen" ? eTk + " tanques → daño %vida" : p.name === "Elise" ? "Elise sufre vs " + eTk + " tanques" : "", m > 0 ? "g" : "b", eTkList.slice(0, 2));
+        addEn(m, p.name === "Gwen" ? eTk + " tanques â†’ daÃ±o %vida" : p.name === "Elise" ? "Elise sufre vs " + eTk + " tanques" : "", m > 0 ? "g" : "b", eTkList.slice(0, 2));
       }
       if (mSq) {
         const m = { "Elise": 10, "Jarvan IV": 6, "Xin Zhao": 4, "Ivern": 0, "Gwen": -2 }[p.name];
         if (m) addEn(m, m >= 4 ? eSq + " blanditos para borrar" : "", m > 0 ? "g" : "b");
       }
-      if (eImm.length >= 3 && p.name === "Jarvan IV") addEn(14, "Tu R atrapa " + eImm.length + " inmóviles", "g", eImm.slice(0, 3));
-      else if (eImm.length >= 3 && p.name === "Elise") addEn(6, "Cocoon fácil a " + eImm.length + " inmóviles", "g", eImm.slice(0, 2));
+      if (eImm.length >= 3 && p.name === "Jarvan IV") addEn(14, "Tu R atrapa " + eImm.length + " inmÃ³viles", "g", eImm.slice(0, 3));
+      else if (eImm.length >= 3 && p.name === "Elise") addEn(6, "Cocoon fÃ¡cil a " + eImm.length + " inmÃ³viles", "g", eImm.slice(0, 2));
       if (eDash >= 4 && p.name === "Jarvan IV") addEn(-14, eDash + " rivales saltan fuera de tu R", "b");
-      else if (eDash >= 4 && (p.name === "Xin Zhao" || p.name === "Ivern")) addEn(6, "No dependés de encerrar en R", "g");
+      else if (eDash >= 4 && (p.name === "Xin Zhao" || p.name === "Ivern")) addEn(6, "No dependÃ©s de encerrar en R", "g");
       if (eDive >= 3) {
-        if (p.name === "Ivern") addEn(14, "Anti-dive élite vs " + eDive + " divers", "g", eDiveList.slice(0, 2));
-        if (p.name === "Elise") addEn(-6, "Frágil ante compo de dive", "b", eDiveList.slice(0, 2));
+        if (p.name === "Ivern") addEn(14, "Anti-dive Ã©lite vs " + eDive + " divers", "g", eDiveList.slice(0, 2));
+        if (p.name === "Elise") addEn(-6, "FrÃ¡gil ante compo de dive", "b", eDiveList.slice(0, 2));
         if (p.name === "Jarvan IV") addEn(4, "", "g");
       }
       if (ePoke >= 3) {
@@ -537,7 +549,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       }
       if (hCC) {
         const m = { "Jarvan IV": 6, "Xin Zhao": 4, "Ivern": 0, "Elise": -8, "Gwen": -2 }[p.name];
-        if (m) addEn(m, p.name === "Elise" ? eCC + " CC frenan a Elise" : eCC + " CC → Bruiser con Tenacidad", m > 0 ? "g" : "b");
+        if (m) addEn(m, p.name === "Elise" ? eCC + " CC frenan a Elise" : eCC + " CC â†’ Bruiser con Tenacidad", m > 0 ? "g" : "b");
       }
       if (eAntiDash) {
         if (p.name === "Jarvan IV") addEn(-7, "Corta tu E+Q al vuelo", "b", eAntiDashList);
@@ -550,21 +562,21 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         if (p.name === "Gwen") addEn(6, "Derrite a Mordekaiser", "g", ["Mordekaiser"]);
       }
       if (eAntiCC && p.name === "Elise") addEn(-5, "Anulan tu Cocoon", "b", eAntiCCList);
-      if (hPl && (p.name === "Jarvan IV" || p.name === "Xin Zhao")) addEn(-4, "Peel rival → ir Bruiser", "b", eHP.slice(0, 2));
+      if (hPl && (p.name === "Jarvan IV" || p.name === "Xin Zhao")) addEn(-4, "Peel rival â†’ ir Bruiser", "b", eHP.slice(0, 2));
 
-      // Alerta GAP: caída línea → cierre (fuente: data.GAP)
+      // Alerta GAP: caÃ­da lÃ­nea â†’ cierre (fuente: data.GAP)
       const gapEntry = GAP.find(g => g[0] === p.name);
       if (gapEntry && gapEntry.length >= 3) {
         const gEarly = gapEntry[1], gFin = gapEntry[2];
         const gdelta = gFin - gEarly;
         const gdeltaStr = (gdelta >= 0 ? "+" : "") + gdelta.toFixed(1);
-        const gdetail = gEarly + "% → " + gFin + "%";
+        const gdetail = gEarly + "% â†’ " + gFin + "%";
         if (gdelta <= -15) {
-          rs.push({ t: "⚠️ Cierre " + gdeltaStr + " pts (" + gdetail + ") — cerrá antes del min 27", c: "b", ch: [] });
+          rs.push({ t: "âš ï¸ Cierre " + gdeltaStr + " pts (" + gdetail + ") â€” cerrÃ¡ antes del min 27", c: "b", ch: [] });
         } else if (gdelta <= -8) {
-          rs.push({ t: "⚠️ Cierre " + gdeltaStr + " pts (" + gdetail + ")", c: "i", ch: [] });
+          rs.push({ t: "âš ï¸ Cierre " + gdeltaStr + " pts (" + gdetail + ")", c: "i", ch: [] });
         } else if (gdelta >= 3) {
-          rs.push({ t: "✅ Cierre " + gdeltaStr + " pts (" + gdetail + ") — pick sólido", c: "g", ch: [] });
+          rs.push({ t: "âœ… Cierre " + gdeltaStr + " pts (" + gdetail + ") â€” pick sÃ³lido", c: "g", ch: [] });
         }
       }
 
@@ -573,7 +585,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       if (_sm) {
         const _samples = parseInt(_sm[1], 10);
         if (_samples > 0 && _samples < 30) {
-          rs.push({ t: "⚠️ Muestra chica (" + _samples + "g) — tomalo con pinzas", c: "w", ch: [] });
+          rs.push({ t: "âš ï¸ Muestra chica (" + _samples + "g) â€” tomalo con pinzas", c: "w", ch: [] });
         }
       }
 
@@ -638,7 +650,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       const sideColor = isBlue ? "#56b4f5" : "#f2747d";
       const turnColor = allyTurn ? "#86efac" : "#fca5a5";
       const turnLabel = allyTurn ? "TU EQUIPO" : "ENEMIGO";
-      po.innerHTML = 'Pick <b>#' + next + '</b> · <b style="color:' + sideColor + '">' + sideLabel + '</b> · <b style="color:' + turnColor + '">' + turnLabel + '</b>';
+      po.innerHTML = 'Pick <b>#' + next + '</b> Â· <b style="color:' + sideColor + '">' + sideLabel + '</b> Â· <b style="color:' + turnColor + '">' + turnLabel + '</b>';
     }
 
     const ti = $("turnIndicator");
@@ -649,10 +661,10 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         ti.textContent = "Draft completo";
       } else if (allyTurn) {
         ti.className = "turn-indicator you";
-        ti.textContent = "▶ Pick #" + next + " · " + sideLabel + " · TU TURNO";
+        ti.textContent = "â–¶ Pick #" + next + " Â· " + sideLabel + " Â· TU TURNO";
       } else {
         ti.className = "turn-indicator enemy";
-        ti.textContent = "Esperando: Pick #" + next + " · " + sideLabel;
+        ti.textContent = "Esperando: Pick #" + next + " Â· " + sideLabel;
       }
     }
   }
@@ -690,7 +702,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         + '<button data-side="blue">Azul</button>'
         + '<button data-side="red">Rojo</button>'
         + '</div>'
-        + '<div class="turn-indicator" id="turnIndicator">—</div>';
+        + '<div class="turn-indicator" id="turnIndicator">â€”</div>';
       viewDraft.insertBefore(hd, viewDraft.firstChild);
       hd.querySelectorAll("[data-side]").forEach(b => {
         b.onclick = () => {
@@ -776,7 +788,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
             btn.onclick = () => {
               S.banTarget = idx;
               $("sInp").focus();
-              $("sInp").placeholder = "Banear slot " + (idx + 1) + "…";
+              $("sInp").placeholder = "Banear slot " + (idx + 1) + "â€¦";
             };
           }
           row.appendChild(btn);
@@ -800,11 +812,11 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       const _alt = META_TIER.filter(([n]) => !S.a.includes(n) && !S.e.includes(n) && !S.b.has(n)).slice(0, 3);
       let _altHtml = "";
       if (_alt.length) {
-        _altHtml = '<div class="hbody"><div class="sbox"><span class="sttl blue">Pool agotado — alternativas fuera del pool</span><div class="sub" style="margin:5px 0 8px">Ninguno de tus 5 champs está disponible. Estos son meta 26.24 y no están tomados:</div>'
+        _altHtml = '<div class="hbody"><div class="sbox"><span class="sttl blue">Pool agotado â€” alternativas fuera del pool</span><div class="sub" style="margin:5px 0 8px">Ninguno de tus 5 champs estÃ¡ disponible. Estos son meta 26.24 y no estÃ¡n tomados:</div>'
           + _alt.map(([n, wr, desc]) => '<div class="rrow" style="grid-template-columns:32px 1fr auto;cursor:default;margin-top:5px;padding:7px 10px">' + av(n, "sm") + '<span style="min-width:0"><span class="rname">' + n + '</span><span class="rmeta">' + desc + '</span></span><span class="rscore" style="color:#86efac">' + wr + '</span></div>').join("")
           + '<div class="note" style="margin-top:8px">Para sumar alguno a tu pool: agregalo a POOL en data.js (necesita base, badge, modes, prof).</div></div></div>';
       }
-      wc.innerHTML = '<div class="hban"><div class="hin"><div><div class="ey n">Sin picks</div><div class="sub" style="margin-top:8px">Quitá un pick (aliado o rival) o desmarcá un ban para ver recomendaciones.</div></div></div></div>' + _altHtml;
+      wc.innerHTML = '<div class="hban"><div class="hin"><div><div class="ey n">Sin picks</div><div class="sub" style="margin-top:8px">QuitÃ¡ un pick (aliado o rival) o desmarcÃ¡ un ban para ver recomendaciones.</div></div></div></div>' + _altHtml;
       return;
     }
 
@@ -815,7 +827,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     setAc(sh.p.color, sh.p.rgb);
 
     const tg = sh.p.modes.length > 1
-      ? '<div class="nav">' + sh.p.modes.map(([id, lb]) => '<button class="nb ' + (sh.ck === id ? "active" : "") + '" data-k="' + id + '" style="font-size:13px;padding:5px 11px">' + lb + (sh.ak === id ? " ●AUTO" : "") + "</button>").join("") + "</div>"
+      ? '<div class="nav">' + sh.p.modes.map(([id, lb]) => '<button class="nb ' + (sh.ck === id ? "active" : "") + '" data-k="' + id + '" style="font-size:13px;padding:5px 11px">' + lb + (sh.ak === id ? " â—AUTO" : "") + "</button>").join("") + "</div>"
       : "";
 
     const fmtS = v => (v >= 0 ? "+" : "") + v;
@@ -840,14 +852,14 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
 
     const bmRows = (BUILD_MARGINS[sh.p.name] || []).map(m => {
       const rec = ls.byBuild[sh.p.name + "|" + m.id];
-      const logTxt = rec ? ' · <b style="color:' + (rec[0] >= rec[1] ? "#86efac" : "#fca5a5") + '">tuyo ' + rec[0] + "W–" + rec[1] + "L</b>" : "";
+      const logTxt = rec ? ' Â· <b style="color:' + (rec[0] >= rec[1] ? "#86efac" : "#fca5a5") + '">tuyo ' + rec[0] + "Wâ€“" + rec[1] + "L</b>" : "";
       const refWr = (m.who === "tuyo" && TUYO_META[sh.p.name + "|" + m.id]) ? TUYO_META[sh.p.name + "|" + m.id] : null;
       const tick = refWr ? '<div style="position:absolute;top:-2px;bottom:-2px;left:' + barPct(refWr) + '%;width:2px;background:#e6ecf5;opacity:.9" title="WR meta (' + refWr + '%)"></div>' : "";
-      return '<div class="bm-row"><div class="bm-meta"><span>' + m.lb + '</span><span><b style="color:' + m.col + '">' + m.wr + '%</b> <span class="src">' + m.who + " · " + m.src + logTxt + '</span></span></div><div class="bm-bar" style="position:relative"><div class="bm-fill" style="width:' + barPct(m.wr) + "%;background:" + m.col + '"></div>' + tick + "</div></div>";
+      return '<div class="bm-row"><div class="bm-meta"><span>' + m.lb + '</span><span><b style="color:' + m.col + '">' + m.wr + '%</b> <span class="src">' + m.who + " Â· " + m.src + logTxt + '</span></span></div><div class="bm-bar" style="position:relative"><div class="bm-fill" style="width:' + barPct(m.wr) + "%;background:" + m.col + '"></div>' + tick + "</div></div>";
     }).join("");
 
     const metaItems = META_ITEMS[sh.p.name]
-      ? '<div class="shrow"><span class="shc">Ítems meta 26.24:</span><span class="shc" style="color:#93c5fd">' + META_ITEMS[sh.p.name] + "</span></div>" : "";
+      ? '<div class="shrow"><span class="shc">Ãtems meta 26.24:</span><span class="shc" style="color:#93c5fd">' + META_ITEMS[sh.p.name] + "</span></div>" : "";
 
     wc.innerHTML =
       '<div class="hban">' + spl(sh.p.key)
@@ -855,7 +867,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       + '  <div class="htop">'
       + '    <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">'
       + '      <span class="ey ' + (ip ? "pv" : "") + '">' + (ip ? "Vista previa #" + (si + 1) : "#1 Recomendado") + "</span>"
-      + (ip ? '<button class="btn sm" id="bkTop">← #1</button>' : "")
+      + (ip ? '<button class="btn sm" id="bkTop">â† #1</button>' : "")
       + '      <span class="ey n">Patch ' + PATCH + "</span>"
       + "    </div>"
       + '    <span class="scb">' + sh.sc + "<small>pts</small></span>"
@@ -872,7 +884,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       + '<div class="hbody anim">'
       + '  <div class="reasons">' + reasonsHtml + "</div>"
       + '  <div class="sbox">'
-      + '    <div class="sh"><span class="sttl">Runas específicas para este draft</span>' + tg + "</div>"
+      + '    <div class="sh"><span class="sttl">Runas especÃ­ficas para este draft</span>' + tg + "</div>"
       + '    <div class="rgrid">'
       + '      <div class="rcolb"><div class="rtree"><span>' + pl.priName + "</span><span>Primaria</span></div>"
       +          pl.pri.map((x, i) => '<div class="rline ' + (i === 0 ? "key" : "") + (x.dyn && i > 0 ? " dyn" : "") + '"><span class="rline-l">' + runeIconHtml(x.nm, i === 0) + "<span>" + x.nm + "</span></span>" + (x.why ? '<span class="rtag">' + x.why + "</span>" : "") + "</div>").join("")
@@ -885,16 +897,16 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       + (pl.runeTips && pl.runeTips.length ? '<div class="rune-notes">' + pl.runeTips.map(t => '<div class="rn-tip">' + t + "</div>").join("") + "</div>" : "")
       + "  </div>"
       + '  <div class="sbox">'
-      + '    <div class="sh"><span class="sttl green">' + pl.title + '</span><span class="sub">Ámbar = adaptado al draft</span></div>'
+      + '    <div class="sh"><span class="sttl green">' + pl.title + '</span><span class="sub">Ãmbar = adaptado al draft</span></div>'
       + '    <div class="bgrid">'
-      +        pl.items.map(x => '<div class="bsl ' + (x.dyn ? "dyn" : "") + '"><div class="bsl-icos">' + itemIconsHtml(x.nm, "ico-lg") + '</div><div class="bsl-info"><div class="bsl-top"><span>' + x.slot + "</span>" + (x.dyn ? "<span>★</span>" : "") + '</div><div class="bsl-nm">' + x.nm + "</div>" + (x.why ? '<div class="bsl-why">' + x.why + "</div>" : "") + "</div></div>").join("")
+      +        pl.items.map(x => '<div class="bsl ' + (x.dyn ? "dyn" : "") + '"><div class="bsl-icos">' + itemIconsHtml(x.nm, "ico-lg") + '</div><div class="bsl-info"><div class="bsl-top"><span>' + x.slot + "</span>" + (x.dyn ? "<span>â˜…</span>" : "") + '</div><div class="bsl-nm">' + x.nm + "</div>" + (x.why ? '<div class="bsl-why">' + x.why + "</div>" : "") + "</div></div>").join("")
       + "    </div>"
       + (pl.adapts.length ? '<div class="adapts">' + pl.adapts.map(([t, c]) => '<span class="pl ' + c + '">' + t + "</span>").join("") + "</div>" : "")
       + '    <div class="note">' + pl.note + "</div>"
       + "  </div>"
       + '  <div class="sbox"><div class="sh"><span class="sttl">Margen real de builds</span><span class="sub">marca blanca = WR meta</span></div>' + bmRows + metaItems + "</div>"
-      + '  <div class="fbd"><b class="x">✕</b><div><b>PROHIBIDO:</b> ' + sh.p.forbid + "</div></div>"
-      + '  <div class="sbox"><span class="sttl blue">Cierre min 14–25</span><ol class="cl">' + sh.p.close.map((c, i) => '<li><span class="sn">' + (i + 1) + "</span><span>" + c + "</span></li>").join("") + '</ol><div style="margin-top:9px;padding-top:8px;border-top:1px solid var(--bd)"><span class="pl i">Metas: ' + sh.p.goal + "</span></div></div>"
+      + '  <div class="fbd"><b class="x">âœ•</b><div><b>PROHIBIDO:</b> ' + sh.p.forbid + "</div></div>"
+      + '  <div class="sbox"><span class="sttl blue">Cierre min 14â€“25</span><ol class="cl">' + sh.p.close.map((c, i) => '<li><span class="sn">' + (i + 1) + "</span><span>" + c + "</span></li>").join("") + '</ol><div style="margin-top:9px;padding-top:8px;border-top:1px solid var(--bd)"><span class="pl i">Metas: ' + sh.p.goal + "</span></div></div>"
       + "</div>";
 
     const bk = $("bkTop");
@@ -906,7 +918,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       const pct = Math.max(10, Math.min(100, Math.round(((it2.sc - mn + 15) / sp) * 100)));
       const r = el("button", "rrow" + (i === 0 ? " first" : "") + (i === si ? " sel" : ""),
         '<span class="rk">' + (i + 1) + "</span>" + av(it2.p.name)
-        + '<span style="min-width:0"><span class="rname" style="color:' + it2.p.color + '">' + it2.p.name + '</span><span class="rmeta">' + it2.plan.pri[0].nm + " · " + it2.plan.items[0].nm + " · JG " + fmtS(it2.scJg) + " / Team " + fmtS(it2.scAlly + it2.scEnemy) + "</span></span>"
+        + '<span style="min-width:0"><span class="rname" style="color:' + it2.p.color + '">' + it2.p.name + '</span><span class="rmeta">' + it2.plan.pri[0].nm + " Â· " + it2.plan.items[0].nm + " Â· JG " + fmtS(it2.scJg) + " / Team " + fmtS(it2.scAlly + it2.scEnemy) + "</span></span>"
         + '<span class="rscore">' + it2.sc + "</span>"
         + '<span class="rbar" style="width:' + pct + "%;background:" + it2.p.color + '"></span>');
       r.onclick = () => { S.pv = i === 0 ? null : it2.p.name; renderResult(); };
@@ -992,17 +1004,17 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     const isMyTurnSlot = S.mySlot !== null && S.mySlot === nextPickIdx;
     
     if (isMyTurnSlot) {
-      return { text: "★ TU PICK AHORA · Pick #" + (nextPickIdx + 1), cls: "you" };
+      return { text: "â˜… TU PICK AHORA Â· Pick #" + (nextPickIdx + 1), cls: "you" };
     }
     
     if (S.mySlot !== null) {
       const myPos = PICK_ORDER.slice(0, S.mySlot + 1).filter(s => s === S.side).length;
       const myLetter = S.side === "blue" ? "B" : "R";
-      const myStatus = S.board[S.mySlot].champ ? "✓" : "⏳";
-      return { text: "PICKS " + totalPicks + "/10 · Siguiente: " + sideLabel + " · Tu pick: " + myLetter + myPos + " " + myStatus, cls: nextSide === S.side ? "you" : "enemy" };
+      const myStatus = S.board[S.mySlot].champ ? "âœ“" : "â³";
+      return { text: "PICKS " + totalPicks + "/10 Â· Siguiente: " + sideLabel + " Â· Tu pick: " + myLetter + myPos + " " + myStatus, cls: nextSide === S.side ? "you" : "enemy" };
     }
     
-    return { text: "PICKS " + totalPicks + "/10 · Siguiente: " + sideLabel + " · Marca tu pick ★", cls: nextSide === S.side ? "you" : "enemy" };
+    return { text: "PICKS " + totalPicks + "/10 Â· Siguiente: " + sideLabel + " Â· Marca tu pick â˜…", cls: nextSide === S.side ? "you" : "enemy" };
   }
 
   function getActiveChamp() {
@@ -1036,7 +1048,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     ];
     bar.innerHTML = steps.map((s, i) => {
       const cls = "draft-step" + (S.step === s.step ? " active" : "");
-      const arrow = i < steps.length - 1 ? '<span class="draft-step-arrow">▸</span>' : '';
+      const arrow = i < steps.length - 1 ? '<span class="draft-step-arrow">â–¸</span>' : '';
       return '<button class="' + cls + '" data-step-jump="' + s.step + '">'
         + '<span class="step-num">' + s.n + '</span>'
         + '<span class="step-lbl">' + s.lbl + '</span>'
@@ -1127,7 +1139,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         if (isArmed) cls += " armed";
         if (isLocked) cls += " locked";
         bansHtml += '<div class="' + cls + '" data-ban="' + idx + '" title="' + (ch || ("Ban " + (idx + 1))) + '">'
-          + (ch ? av(ch, "xs") + '<span class="ban-x">✕</span>' : ((isBlue ? "B" : "R") + (pos + 1))) + '</div>';
+          + (ch ? av(ch, "xs") + '<span class="ban-x">âœ•</span>' : ((isBlue ? "B" : "R") + (pos + 1))) + '</div>';
       });
 
       const pickIndices = simPickIndicesFor(side);
@@ -1153,25 +1165,25 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
           const subText = isMySlot ? "Tu pick" : (isMySide ? "Aliado" : "Rival");
           inner = (splashUrl ? '<img class="pick-splash" src="' + splashUrl + '" alt="" loading="lazy" onerror="this.remove()">' : '')
             + '<div class="pick-grad"></div>'
-            + '<div class="pick-inner"><span class="pick-slot-tag">' + (isMySlot ? "★ " + label : label) + '</span>'
+            + '<div class="pick-inner"><span class="pick-slot-tag">' + (isMySlot ? "â˜… " + label : label) + '</span>'
             + '<div style="min-width:0;flex:1"><div class="pick-name">' + ch + '</div>'
-            + '<div class="pick-sub">' + subText + (c ? (" · " + c.dmg) : "") + '</div></div>'
-            + '<span class="pick-remove" data-rm-pick="' + idx + '" title="Quitar">×</span></div>';
+            + '<div class="pick-sub">' + subText + (c ? (" Â· " + c.dmg) : "") + '</div></div>'
+            + '<span class="pick-remove" data-rm-pick="' + idx + '" title="Quitar">Ã—</span></div>';
         } else {
           const subText = isNext ? (isMySide ? "Tu turno" : "Turno rival") : "Slot libre";
-          inner = '<div class="pick-inner"><span class="pick-slot-tag">' + (isMySlot ? "★ " + label : label) + '</span>'
+          inner = '<div class="pick-inner"><span class="pick-slot-tag">' + (isMySlot ? "â˜… " + label : label) + '</span>'
             + '<div style="min-width:0;flex:1"><div class="pick-name">' + (isMySlot ? "TU PICK" : (isMySide ? "Aliado" : "Rival")) + '</div>'
             + '<div class="pick-sub">' + subText + '</div></div></div>';
         }
         const starHtml = isMySide
-          ? '<button class="sim-pick-star' + (isMySlot ? " active" : "") + '" data-star-pick="' + idx + '" title="' + (isMySlot ? "Desmarcar mi pick" : "Marcar como mi pick") + '">★</button>'
+          ? '<button class="sim-pick-star' + (isMySlot ? " active" : "") + '" data-star-pick="' + idx + '" title="' + (isMySlot ? "Desmarcar mi pick" : "Marcar como mi pick") + '">â˜…</button>'
           : '';
         picksHtml += '<div class="' + cls + '" data-pick="' + idx + '">' + starHtml + inner + '</div>';
       });
 
       return '<div class="sim-side ' + side + '">'
         + '<div class="sim-side-head"><div><div class="team-name">' + (isBlue ? "Equipo Azul" : "Equipo Rojo") + '</div><div class="side-tag">' + (isBlue ? "Lado azul" : "Lado rojo") + '</div></div></div>'
-        + '<div class="sim-bans-label"><span>Bans</span><span>' + (isBlue ? "1–5" : "6–10") + '</span></div>'
+        + '<div class="sim-bans-label"><span>Bans</span><span>' + (isBlue ? "1â€“5" : "6â€“10") + '</span></div>'
         + '<div class="sim-bans-row">' + bansHtml + '</div>'
         + '<div class="sim-picks-list">' + picksHtml + '</div>'
         + '</div>';
@@ -1186,7 +1198,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
 
     let gridHtml = "";
     if (!filtered.length) {
-      gridHtml = '<div class="sim-empty-hint">Sin campeones para este filtro/búsqueda.</div>';
+      gridHtml = '<div class="sim-empty-hint">Sin campeones para este filtro/bÃºsqueda.</div>';
     } else {
       filtered.forEach(c => {
         const used = S.a.includes(c.name) || S.e.includes(c.name) || (S.mySlot !== null && S.board[S.mySlot] && S.board[S.mySlot].champ === c.name);
@@ -1204,7 +1216,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         }
         const imgUrl = 'https://ddragon.leagueoflegends.com/cdn/' + DD + '/img/champion/' + c.key + '.png';
         const badge = rec ? '<span class="rec-badge' + (rec.rank === 2 ? " b2" : rec.rank === 3 ? " b3" : "") + '">#' + rec.rank + '</span>' : '';
-        gridHtml += '<button class="' + cls + '" data-sim-champ="' + c.name + '" title="' + c.name + (rec ? (" · " + rec.score + " pts") : "") + '">'
+        gridHtml += '<button class="' + cls + '" data-sim-champ="' + c.name + '" title="' + c.name + (rec ? (" Â· " + rec.score + " pts") : "") + '">'
           + badge
           + '<img src="' + imgUrl + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">'
           + '<span class="sc-name">' + c.name + '</span>'
@@ -1221,13 +1233,13 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       const sb = BAN_ORDER[nextBanIdx];
       const sideLbl = sb === "blue" ? "AZUL" : "ROJO";
       const isMine = sb === S.side;
-      phaseText = "BANS " + S.bans.filter(b => b).length + "/10 · " + (isMine ? "TU TURNO" : "TURNO RIVAL") + " (" + sideLbl + ")";
+      phaseText = "BANS " + S.bans.filter(b => b).length + "/10 Â· " + (isMine ? "TU TURNO" : "TURNO RIVAL") + " (" + sideLbl + ")";
       phaseCls = isMine ? "you" : "enemy";
     } else if (phase === "pick") {
       const sp = PICK_ORDER[nextPickIdx];
       const sideLbl = sp === "blue" ? "AZUL" : "ROJO";
       const isMine = sp === S.side;
-      phaseText = "PICKS " + S.board.filter(s => s && s.champ).length + "/10 · Pick #" + (nextPickIdx + 1) + " · " + (isMine ? "TU TURNO" : "TURNO RIVAL") + " (" + sideLbl + ")";
+      phaseText = "PICKS " + S.board.filter(s => s && s.champ).length + "/10 Â· Pick #" + (nextPickIdx + 1) + " Â· " + (isMine ? "TU TURNO" : "TURNO RIVAL") + " (" + sideLbl + ")";
       phaseCls = isMine ? "you" : "enemy";
     } else {
       phaseText = "DRAFT COMPLETO";
@@ -1235,20 +1247,20 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     }
 
     const armedMsg = S.armedSlot
-      ? '<div class="sim-armed-hint">' + (S.armedSlot.type === "ban" ? "Slot armado: BAN" : "Slot armado: PICK") + ' — hacé clic en un campeón</div>'
+      ? '<div class="sim-armed-hint">' + (S.armedSlot.type === "ban" ? "Slot armado: BAN" : "Slot armado: PICK") + ' â€” hacÃ© clic en un campeÃ³n</div>'
       : '';
 
     board.innerHTML = '<div class="sim-wrap">'
       + '<div class="sim-topbar">'
       +   '<div class="sim-topbar-left">'
-      +     '<div class="sim-title">Draft <span>Coach</span> · ' + PATCH + '</div>'
+      +     '<div class="sim-title">Draft <span>Coach</span> Â· ' + PATCH + '</div>'
       +     '<div class="sim-side-switch">'
       +       '<button data-sim-side="blue" class="' + (S.side === "blue" ? "active" : "") + '">Lado Azul</button>'
       +       '<button data-sim-side="red" class="' + (S.side === "red" ? "active" : "") + '">Lado Rojo</button>'
       +     '</div>'
       +     '<span class="sim-turn-pill ' + phaseCls + '">' + phaseText + '</span>'
       +   '</div>'
-      +   '<div class="sim-topbar-right">' + (phase === "ban" ? '<button class="btn sm ok" id="simSkipBansBtn">Saltar bans →</button>' : "") + '<button class="btn sm" id="simUndoBtn">↶ Deshacer</button>'
+      +   '<div class="sim-topbar-right">' + (phase === "ban" ? '<button class="btn sm ok" id="simSkipBansBtn">Saltar bans â†’</button>' : "") + '<button class="btn sm" id="simUndoBtn">â†¶ Deshacer</button>'
       +     '<button class="btn sm" id="simDemoBtn">Demo</button>'
       +     '<button class="btn sm dg" id="simResetBtn">Reiniciar</button>'
       +   '</div>'
@@ -1258,7 +1270,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       +   '<div class="sim-center">'
       +     armedMsg
       +     '<div class="sim-search-row">'
-      +       '<input class="sim-search-input" id="simSearch" placeholder="Buscar campeón (ej. ivern, j4, yi)…" value="' + (S.simQuery || "").replace(/"/g, "&quot;") + '">'
+      +       '<input class="sim-search-input" id="simSearch" placeholder="Buscar campeÃ³n (ej. ivern, j4, yi)â€¦" value="' + (S.simQuery || "").replace(/"/g, "&quot;") + '">'
       +     '</div>'
       +     '<div class="sim-role-bar">'
       +       roles.map(([id, lb]) => '<button class="sim-role-btn' + (S.simRole === id ? " active" : "") + (id === "pool" ? " pool-btn" : "") + '" data-sim-role="' + id + '">' + lb + '</button>').join("")
@@ -1388,7 +1400,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     const list = analyze();
     container.innerHTML = "";
     if (!list.length) {
-      container.innerHTML = '<div class="pick-recs-empty">No hay picks disponibles. Armá el draft o desmarcá un ban.</div>';
+      container.innerHTML = '<div class="pick-recs-empty">No hay picks disponibles. ArmÃ¡ el draft o desmarcÃ¡ un ban.</div>';
       return;
     }
     S.lastTop = list[0];
@@ -1401,11 +1413,11 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     const header = document.createElement("div");
     header.className = "pick-recs-header";
     let hdrSub;
-    if (phase === "ban") hdrSub = "Terminá la fase de bans primero — las picks se habilitan después.";
+    if (phase === "ban") hdrSub = "TerminÃ¡ la fase de bans primero â€” las picks se habilitan despuÃ©s.";
     else if (phase === "done") hdrSub = "Draft completo.";
-    else if (isMyTurn) hdrSub = "Es tu turno — elegí uno de los picks sugeridos para tu equipo.";
-    else if (isRivalTurn) hdrSub = "Es turno del rival — elegí un campeón para simular su pick.";
-    else hdrSub = "Esperá tu turno.";
+    else if (isMyTurn) hdrSub = "Es tu turno â€” elegÃ­ uno de los picks sugeridos para tu equipo.";
+    else if (isRivalTurn) hdrSub = "Es turno del rival â€” elegÃ­ un campeÃ³n para simular su pick.";
+    else hdrSub = "EsperÃ¡ tu turno.";
     header.innerHTML = '<div class="pick-recs-title">' + (phase === "ban" ? 'Bans <span>recomendados</span>' : 'Recomendaci\u00f3n <span>del draft</span>') + '</div>'
       + '<div class="pick-recs-sub">' + hdrSub + '</div>';
     container.appendChild(header);
@@ -1445,7 +1457,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         + '</div>'
         + '<div class="pick-rec-reasons">' + reasonsHtml + '</div>'
         + '<div class="pick-rec-foot"><button class="pick-rec-btn" data-rec-pick="' + it2.p.name + '">'
-        +   (isMyTurn ? "★ Pickear para tu equipo →" : isRivalTurn ? "Turno rival — elegí arriba" : (phase === "ban" ? "\u2715 Banear" : "Draft completo"))
+        +   (isMyTurn ? "â˜… Pickear para tu equipo â†’" : isRivalTurn ? "Turno rival â€” elegÃ­ arriba" : (phase === "ban" ? "\u2715 Banear" : "Draft completo"))
         + '</button></div>';
       const btn = card.querySelector("[data-rec-pick]");
       if (phase === "ban") {
@@ -1474,7 +1486,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     const nav = document.createElement("div");
     nav.className = "step-nav";
     let prevHtml = prevStep !== null
-      ? '<button class="btn prev" data-step-jump="' + prevStep + '">← ' + (prevStep === 0 ? "Volver al Draft" : prevStep === 1 ? "Volver a Runas" : "Volver") + '</button>'
+      ? '<button class="btn prev" data-step-jump="' + prevStep + '">â† ' + (prevStep === 0 ? "Volver al Draft" : prevStep === 1 ? "Volver a Runas" : "Volver") + '</button>'
       : '<span></span>';
     let nextHtml = '';
     if (nextStep !== null) {
@@ -1494,7 +1506,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
           return;
         }
       } else {
-        nextHtml = '<button class="btn next" data-step-jump="' + nextStep + '">' + nextLabel + ' →</button>';
+        nextHtml = '<button class="btn next" data-step-jump="' + nextStep + '">' + nextLabel + ' â†’</button>';
       }
     } else {
       nextHtml = '<span></span>';
@@ -1509,7 +1521,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
   function renderRunesStepInto(container) {
     const sh = getActiveChamp();
     if (!sh) {
-      container.innerHTML = '<div class="pick-recs-empty">Elegí primero un campeón en el Paso 1 (Pick).</div>';
+      container.innerHTML = '<div class="pick-recs-empty">ElegÃ­ primero un campeÃ³n en el Paso 1 (Pick).</div>';
       renderStepNav(container, 0, null);
       return;
     }
@@ -1525,9 +1537,9 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       +   av(sh.p.name, "lg")
       +   '<div style="min-width:0;flex:1">'
       +     '<div class="step-hero-name" style="color:' + sh.p.color + '">' + sh.p.name + '</div>'
-      +     '<div class="step-hero-sub">' + pl.priName + ' + ' + pl.secName + ' · ' + sh.p.badge + '</div>'
+      +     '<div class="step-hero-sub">' + pl.priName + ' + ' + pl.secName + ' Â· ' + sh.p.badge + '</div>'
       +   '</div>'
-      +   '<span class="step-hero-pick-flag' + (fromMySlot ? '' : ' rec') + '">' + (fromMySlot ? '★ TU PICK' : '★ RECOMENDADO #' + (1 + Math.max(0, analyze(true).findIndex(x => x.p.name === sh.p.name)))) + '</span>'
+      +   '<span class="step-hero-pick-flag' + (fromMySlot ? '' : ' rec') + '">' + (fromMySlot ? 'â˜… TU PICK' : 'â˜… RECOMENDADO #' + (1 + Math.max(0, analyze(true).findIndex(x => x.p.name === sh.p.name)))) + '</span>'
       + '</div>';
     container.appendChild(hero);
     const kStrip = document.createElement("div");
@@ -1543,12 +1555,12 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     narrow.className = "step-content-narrow";
 
     const tg = sh.p.modes.length > 1
-      ? '<div class="nav">' + sh.p.modes.map(([id, lb]) => '<button class="nb ' + (sh.ck === id ? "active" : "") + '" data-mode-switch="' + id + '" style="font-size:13px;padding:5px 11px">' + lb + (sh.ak === id ? " ●AUTO" : "") + '</button>').join("") + '</div>'
+      ? '<div class="nav">' + sh.p.modes.map(([id, lb]) => '<button class="nb ' + (sh.ck === id ? "active" : "") + '" data-mode-switch="' + id + '" style="font-size:13px;padding:5px 11px">' + lb + (sh.ak === id ? " â—AUTO" : "") + '</button>').join("") + '</div>'
       : "";
 
     const runesBox = document.createElement("div");
     runesBox.className = "sbox";
-    runesBox.innerHTML = '<div class="sh"><span class="sttl">Runas · específicas para este draft</span>' + tg + '</div>'
+    runesBox.innerHTML = '<div class="sh"><span class="sttl">Runas Â· especÃ­ficas para este draft</span>' + tg + '</div>'
       + '<div class="rgrid">'
       +   '<div class="rcolb"><div class="rtree"><span>' + pl.priName + '</span><span>Primaria</span></div>'
       +     pl.pri.map((x, i) => '<div class="rline ' + (i === 0 ? "key" : "") + (x.dyn && i > 0 ? " dyn" : "") + '"><span class="rline-l">' + runeIconHtml(x.nm, i === 0) + '<span>' + x.nm + '</span></span>' + (x.why ? '<span class="rtag">' + x.why + '</span>' : "") + '</div>').join("")
@@ -1561,8 +1573,8 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       + (pl.runeTips && pl.runeTips.length ? '<div class="rune-notes">' + pl.runeTips.map(t => '<div class="rn-tip">' + t + '</div>').join("") + '</div>' : "");
     narrow.appendChild(runesBox);
 
-    // Items box también en Runas (opcional) — no, se muestra en Build
-    // No lo incluimos acá. Solo runas.
+    // Items box tambiÃ©n en Runas (opcional) â€” no, se muestra en Build
+    // No lo incluimos acÃ¡. Solo runas.
 
     container.appendChild(narrow);
 
@@ -1577,7 +1589,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
   function renderCockpitInto(container) {
     const sh = getActiveChamp();
     if (!sh) {
-      container.innerHTML = '<div class="pick-recs-empty">Elegí primero un campeón en el Paso 1 (Pick).</div>';
+      container.innerHTML = '<div class="pick-recs-empty">ElegÃ­ primero un campeÃ³n en el Paso 1 (Pick).</div>';
       renderStepNav(container, 0, null);
       return;
     }
@@ -1602,7 +1614,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       +     av(sh.p.name, "lg")
       +     '<div>'
       +       '<div class="cockpit-name" style="color:' + sh.p.color + '">' + sh.p.name + '</div>'
-      +       '<div class="cockpit-badge">' + (fromMySlot ? '★ TU PICK SELECCIONADO' : '★ RECOMENDACIÓN #' + (1 + Math.max(0, analyze().findIndex(x => x.p.name === sh.p.name)))) + ' · ' + sh.p.badge + '</div>'
+      +       '<div class="cockpit-badge">' + (fromMySlot ? 'â˜… TU PICK SELECCIONADO' : 'â˜… RECOMENDACIÃ“N #' + (1 + Math.max(0, analyze().findIndex(x => x.p.name === sh.p.name)))) + ' Â· ' + sh.p.badge + '</div>'
       +     '</div>'
       +   '</div>'
       +   '<div class="kit-strip">'
@@ -1647,12 +1659,12 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
 
     // Runas detalladas
     const tg = sh.p.modes.length > 1
-      ? '<div class="nav">' + sh.p.modes.map(([id, lb]) => '<button class="nb ' + (sh.ck === id ? "active" : "") + '" data-mode-switch="' + id + '" style="font-size:11.5px;padding:3px 9px">' + lb + (sh.ak === id ? " ●AUTO" : "") + '</button>').join("") + '</div>'
+      ? '<div class="nav">' + sh.p.modes.map(([id, lb]) => '<button class="nb ' + (sh.ck === id ? "active" : "") + '" data-mode-switch="' + id + '" style="font-size:11.5px;padding:3px 9px">' + lb + (sh.ak === id ? " â—AUTO" : "") + '</button>').join("") + '</div>'
       : "";
 
     const runesBox = document.createElement("div");
     runesBox.className = "sbox";
-    runesBox.innerHTML = '<div class="sh"><span class="sttl">Runas específicas para este draft</span>' + tg + '</div>'
+    runesBox.innerHTML = '<div class="sh"><span class="sttl">Runas especÃ­ficas para este draft</span>' + tg + '</div>'
       + '<div class="rgrid">'
       +   '<div class="rcolb"><div class="rtree"><span>' + pl.priName + '</span><span>Primaria</span></div>'
       +     pl.pri.map((x, i) => '<div class="rline ' + (i === 0 ? "key" : "") + (x.dyn && i > 0 ? " dyn" : "") + '"><span class="rline-l">' + runeIconHtml(x.nm, i === 0) + '<span>' + x.nm + '</span></span>' + (x.why ? '<span class="rtag">' + x.why + '</span>' : "") + '</div>').join("")
@@ -1672,9 +1684,9 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     // Build 6 items
     const itemsBox = document.createElement("div");
     itemsBox.className = "sbox";
-    itemsBox.innerHTML = '<div class="sh"><span class="sttl green">' + pl.title + '</span><span class="sub">Ámbar = adaptado al draft</span></div>'
+    itemsBox.innerHTML = '<div class="sh"><span class="sttl green">' + pl.title + '</span><span class="sub">Ãmbar = adaptado al draft</span></div>'
       + '<div class="bgrid">'
-      +   pl.items.map(x => '<div class="bsl ' + (x.dyn ? "dyn" : "") + '"><div class="bsl-icos">' + itemIconsHtml(x.nm, "ico-lg") + '</div><div class="bsl-info"><div class="bsl-top"><span>' + x.slot + '</span>' + (x.dyn ? "<span>★</span>" : "") + '</div><div class="bsl-nm">' + x.nm + '</div>' + (x.why ? '<div class="bsl-why">' + x.why + '</div>' : "") + '</div></div>').join("")
+      +   pl.items.map(x => '<div class="bsl ' + (x.dyn ? "dyn" : "") + '"><div class="bsl-icos">' + itemIconsHtml(x.nm, "ico-lg") + '</div><div class="bsl-info"><div class="bsl-top"><span>' + x.slot + '</span>' + (x.dyn ? "<span>â˜…</span>" : "") + '</div><div class="bsl-nm">' + x.nm + '</div>' + (x.why ? '<div class="bsl-why">' + x.why + '</div>' : "") + '</div></div>').join("")
       + '</div>'
       + (pl.adapts.length ? '<div class="adapts">' + pl.adapts.map(([t, cc]) => '<span class="pl ' + cc + '">' + t + '</span>').join("") + '</div>' : "")
       + '<div class="note">' + pl.note + '</div>';
@@ -1683,13 +1695,13 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     // Margen de builds
     const bmRows = (BUILD_MARGINS[sh.p.name] || []).map(m => {
       const rec = ls.byBuild[sh.p.name + "|" + m.id];
-      const logTxt = rec ? ' · <b style="color:' + (rec[0] >= rec[1] ? "#86efac" : "#fca5a5") + '">tuyo ' + rec[0] + "W–" + rec[1] + "L</b>" : "";
+      const logTxt = rec ? ' Â· <b style="color:' + (rec[0] >= rec[1] ? "#86efac" : "#fca5a5") + '">tuyo ' + rec[0] + "Wâ€“" + rec[1] + "L</b>" : "";
       const refWr = (m.who === "tuyo" && TUYO_META[sh.p.name + "|" + m.id]) ? TUYO_META[sh.p.name + "|" + m.id] : null;
       const tick = refWr ? '<div style="position:absolute;top:-2px;bottom:-2px;left:' + barPct(refWr) + '%;width:2px;background:#e6ecf5;opacity:.9" title="WR meta (' + refWr + '%)"></div>' : "";
-      return '<div class="bm-row"><div class="bm-meta"><span>' + m.lb + '</span><span><b style="color:' + m.col + '">' + m.wr + '%</b> <span class="src">' + m.who + " · " + m.src + logTxt + '</span></span></div><div class="bm-bar" style="position:relative"><div class="bm-fill" style="width:' + barPct(m.wr) + '%;background:' + m.col + '"></div>' + tick + "</div></div>";
+      return '<div class="bm-row"><div class="bm-meta"><span>' + m.lb + '</span><span><b style="color:' + m.col + '">' + m.wr + '%</b> <span class="src">' + m.who + " Â· " + m.src + logTxt + '</span></span></div><div class="bm-bar" style="position:relative"><div class="bm-fill" style="width:' + barPct(m.wr) + '%;background:' + m.col + '"></div>' + tick + "</div></div>";
     }).join("");
     const metaItems = META_ITEMS[sh.p.name]
-      ? '<div class="shrow" style="margin-top:6px;padding-top:6px;border-top:1px solid var(--bd)"><span class="shc">Ítems meta 26.24:</span><span class="shc" style="color:#93c5fd">' + META_ITEMS[sh.p.name] + '</span></div>' : "";
+      ? '<div class="shrow" style="margin-top:6px;padding-top:6px;border-top:1px solid var(--bd)"><span class="shc">Ãtems meta 26.24:</span><span class="shc" style="color:#93c5fd">' + META_ITEMS[sh.p.name] + '</span></div>' : "";
 
     const marginsBox = document.createElement("div");
     marginsBox.className = "sbox";
@@ -1699,13 +1711,13 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     // Prohibido
     const forbidBox = document.createElement("div");
     forbidBox.className = "fbd";
-    forbidBox.innerHTML = '<b class="x">✕</b><div><b>PROHIBIDO:</b> ' + sh.p.forbid + '</div>';
+    forbidBox.innerHTML = '<b class="x">âœ•</b><div><b>PROHIBIDO:</b> ' + sh.p.forbid + '</div>';
     colLeft.appendChild(forbidBox);
 
     // Cierre
     const cierreBox = document.createElement("div");
     cierreBox.className = "sbox";
-    cierreBox.innerHTML = '<div class="sh"><span class="sttl blue">Cierre min 14–25</span></div>'
+    cierreBox.innerHTML = '<div class="sh"><span class="sttl blue">Cierre min 14â€“25</span></div>'
       + '<ol class="cl">' + sh.p.close.map((cc2, i) => '<li><span class="sn">' + (i + 1) + '</span><span>' + cc2 + '</span></li>').join("") + '</ol>'
       + '<div style="margin-top:8px;padding-top:7px;border-top:1px solid var(--bd)"><span class="pl i">Metas: ' + sh.p.goal + '</span></div>';
     colLeft.appendChild(cierreBox);
@@ -1724,7 +1736,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
   function renderBuildStepInto(container) {
     const sh = getActiveChamp();
     if (!sh) {
-      container.innerHTML = '<div class="pick-recs-empty">Elegí primero un campeón en el Paso 1 (Pick).</div>';
+      container.innerHTML = '<div class="pick-recs-empty">ElegÃ­ primero un campeÃ³n en el Paso 1 (Pick).</div>';
       renderStepNav(container, 0, null);
       return;
     }
@@ -1741,9 +1753,9 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       +   av(sh.p.name, "lg")
       +   '<div style="min-width:0;flex:1">'
       +     '<div class="step-hero-name" style="color:' + sh.p.color + '">' + sh.p.name + '</div>'
-      +     '<div class="step-hero-sub">' + pl.title + ' · ' + sh.p.badge + '</div>'
+      +     '<div class="step-hero-sub">' + pl.title + ' Â· ' + sh.p.badge + '</div>'
       +   '</div>'
-      +   '<span class="step-hero-pick-flag' + (fromMySlot ? '' : ' rec') + '">' + (fromMySlot ? '★ TU PICK' : '★ RECOMENDADO') + '</span>'
+      +   '<span class="step-hero-pick-flag' + (fromMySlot ? '' : ' rec') + '">' + (fromMySlot ? 'â˜… TU PICK' : 'â˜… RECOMENDADO') + '</span>'
       + '</div>';
     container.appendChild(hero);
     const fmtS = v => (v >= 0 ? "+" : "") + v;
@@ -1771,8 +1783,8 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         gapAlert.style.borderColor = gDelta <= -15 ? "rgba(242,116,125,.4)" : "rgba(245,185,66,.4)";
         gapAlert.style.color = gDelta <= -15 ? "#fca5a5" : "#fcd378";
         gapAlert.style.borderLeftColor = gDelta <= -15 ? "var(--rd)" : "var(--am)";
-        gapAlert.innerHTML = '<b class="x">⚠</b><div><b>Cierre ' + (gDelta >= 0 ? "+" : "") + gDelta.toFixed(1) + ' pts</b> (' + gEarly + '% → ' + gFin + '%). '
-          + (gDelta <= -15 ? 'Cerrá antes del min 27 o cambiá de pick.' : 'Ojo con la transición al late.') + '</div>';
+        gapAlert.innerHTML = '<b class="x">âš </b><div><b>Cierre ' + (gDelta >= 0 ? "+" : "") + gDelta.toFixed(1) + ' pts</b> (' + gEarly + '% â†’ ' + gFin + '%). '
+          + (gDelta <= -15 ? 'CerrÃ¡ antes del min 27 o cambiÃ¡ de pick.' : 'Ojo con la transiciÃ³n al late.') + '</div>';
         narrow.appendChild(gapAlert);
       }
     }
@@ -1783,16 +1795,16 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       const ct = document.createElement("div");
       ct.className = "rs-card i";
       ct.style.cssText = "display:block;padding:10px 14px;margin-bottom:10px";
-      ct.innerHTML = '<b style="text-transform:uppercase;letter-spacing:.05em;font-size:11px;display:block;margin-bottom:3px">⚠ Countertip</b>' + ctReason.t;
+      ct.innerHTML = '<b style="text-transform:uppercase;letter-spacing:.05em;font-size:11px;display:block;margin-bottom:3px">âš  Countertip</b>' + ctReason.t;
       narrow.appendChild(ct);
     }
 
     // Items box
     const itemsBox = document.createElement("div");
     itemsBox.className = "sbox";
-    itemsBox.innerHTML = '<div class="sh"><span class="sttl green">' + pl.title + '</span><span class="sub">Ámbar = adaptado al draft</span></div>'
+    itemsBox.innerHTML = '<div class="sh"><span class="sttl green">' + pl.title + '</span><span class="sub">Ãmbar = adaptado al draft</span></div>'
       + '<div class="bgrid">'
-      +   pl.items.map(x => '<div class="bsl ' + (x.dyn ? "dyn" : "") + '"><div class="bsl-icos">' + itemIconsHtml(x.nm, "ico-lg") + '</div><div class="bsl-info"><div class="bsl-top"><span>' + x.slot + '</span>' + (x.dyn ? "<span>★</span>" : "") + '</div><div class="bsl-nm">' + x.nm + '</div>' + (x.why ? '<div class="bsl-why">' + x.why + '</div>' : "") + '</div></div>').join("")
+      +   pl.items.map(x => '<div class="bsl ' + (x.dyn ? "dyn" : "") + '"><div class="bsl-icos">' + itemIconsHtml(x.nm, "ico-lg") + '</div><div class="bsl-info"><div class="bsl-top"><span>' + x.slot + '</span>' + (x.dyn ? "<span>â˜…</span>" : "") + '</div><div class="bsl-nm">' + x.nm + '</div>' + (x.why ? '<div class="bsl-why">' + x.why + '</div>' : "") + '</div></div>').join("")
       + '</div>'
       + (pl.adapts.length ? '<div class="adapts">' + pl.adapts.map(([t, cc]) => '<span class="pl ' + cc + '">' + t + '</span>').join("") + '</div>' : "")
       + '<div class="note">' + pl.note + '</div>';
@@ -1801,13 +1813,13 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     // Build margins
     const bmRows = (BUILD_MARGINS[sh.p.name] || []).map(m => {
       const rec = ls.byBuild[sh.p.name + "|" + m.id];
-      const logTxt = rec ? ' · <b style="color:' + (rec[0] >= rec[1] ? "#86efac" : "#fca5a5") + '">tuyo ' + rec[0] + "W–" + rec[1] + "L</b>" : "";
+      const logTxt = rec ? ' Â· <b style="color:' + (rec[0] >= rec[1] ? "#86efac" : "#fca5a5") + '">tuyo ' + rec[0] + "Wâ€“" + rec[1] + "L</b>" : "";
       const refWr = (m.who === "tuyo" && TUYO_META[sh.p.name + "|" + m.id]) ? TUYO_META[sh.p.name + "|" + m.id] : null;
       const tick = refWr ? '<div style="position:absolute;top:-2px;bottom:-2px;left:' + barPct(refWr) + '%;width:2px;background:#e6ecf5;opacity:.9" title="WR meta (' + refWr + '%)"></div>' : "";
-      return '<div class="bm-row"><div class="bm-meta"><span>' + m.lb + '</span><span><b style="color:' + m.col + '">' + m.wr + '%</b> <span class="src">' + m.who + " · " + m.src + logTxt + '</span></span></div><div class="bm-bar" style="position:relative"><div class="bm-fill" style="width:' + barPct(m.wr) + '%;background:' + m.col + '"></div>' + tick + "</div></div>";
+      return '<div class="bm-row"><div class="bm-meta"><span>' + m.lb + '</span><span><b style="color:' + m.col + '">' + m.wr + '%</b> <span class="src">' + m.who + " Â· " + m.src + logTxt + '</span></span></div><div class="bm-bar" style="position:relative"><div class="bm-fill" style="width:' + barPct(m.wr) + '%;background:' + m.col + '"></div>' + tick + "</div></div>";
     }).join("");
     const metaItems = META_ITEMS[sh.p.name]
-      ? '<div class="shrow"><span class="shc">Ítems meta 26.24:</span><span class="shc" style="color:#93c5fd">' + META_ITEMS[sh.p.name] + '</span></div>' : "";
+      ? '<div class="shrow"><span class="shc">Ãtems meta 26.24:</span><span class="shc" style="color:#93c5fd">' + META_ITEMS[sh.p.name] + '</span></div>' : "";
 
     const marginsBox = document.createElement("div");
     marginsBox.className = "sbox";
@@ -1817,13 +1829,13 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     // Forbid
     const forbidBox = document.createElement("div");
     forbidBox.className = "fbd";
-    forbidBox.innerHTML = '<b class="x">✕</b><div><b>PROHIBIDO:</b> ' + sh.p.forbid + '</div>';
+    forbidBox.innerHTML = '<b class="x">âœ•</b><div><b>PROHIBIDO:</b> ' + sh.p.forbid + '</div>';
     narrow.appendChild(forbidBox);
 
     // Cierre
     const cierreBox = document.createElement("div");
     cierreBox.className = "sbox";
-    cierreBox.innerHTML = '<span class="sttl blue">Cierre min 14–25</span>'
+    cierreBox.innerHTML = '<span class="sttl blue">Cierre min 14â€“25</span>'
       + '<ol class="cl">' + sh.p.close.map((cc2, i) => '<li><span class="sn">' + (i + 1) + '</span><span>' + cc2 + '</span></li>').join("") + '</ol>'
       + '<div style="margin-top:9px;padding-top:8px;border-top:1px solid var(--bd)"><span class="pl i">Metas: ' + sh.p.goal + '</span></div>';
     narrow.appendChild(cierreBox);
@@ -1890,29 +1902,29 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       '<div class="rrow" style="grid-template-columns:36px 1fr;cursor:default;margin-top:6px;padding:8px 10px">' + av(c, "sm") + '<span style="min-width:0"><span class="rname" style="color:#86efac">' + c + '</span><span class="rmeta" style="white-space:normal">' + t + "</span></span></div>").join("");
     $("nerfList").innerHTML = NERF24.map(([c, t]) =>
       '<div class="rrow" style="grid-template-columns:36px 1fr;cursor:default;margin-top:6px;padding:8px 10px;border-color:rgba(242,116,125,.3)">' + av(c, "sm") + '<span style="min-width:0"><span class="rname" style="color:#fca5a5">' + c + '</span><span class="rmeta" style="white-space:normal">' + t + "</span></span></div>").join("");
-    $("metaTier").innerHTML = '<div class="sub" style="margin-bottom:6px">Fuente única: <b>' + META_SRC + "</b> · jungla, 20/12/2026</div>"
+    $("metaTier").innerHTML = '<div class="sub" style="margin-bottom:6px">Fuente Ãºnica: <b>' + META_SRC + "</b> Â· jungla, 20/12/2026</div>"
       + META_TIER.map(([n, wr, t]) => {
         const mine = POOL[n];
         return '<div class="rrow" style="grid-template-columns:32px 1fr auto;cursor:default;margin-top:5px;padding:7px 10px;' + (mine ? "border-color:rgba(var(--acrgb),.45)" : "") + '">' + av(n, "sm") + '<span style="min-width:0"><span class="rname" style="color:' + (mine ? mine.color : "#dbe4f2") + '">' + n + '</span><span class="rmeta">' + t + '</span></span><span class="rscore" style="color:' + (mine ? "#86efac" : "#b8c4d9") + '">' + wr + "</span></div>";
       }).join("");
 
     $("kpiGrid").innerHTML = [
-      ["Top 6 vs Otros 79", "+114 / −99", "Top 6: 57.9% (720g) · Resto: 44.9% (965g)", "#4ade80"],
-      ["Caída Early → Final", "64% → 51%", "−13 puntos tras min 14", "#f2747d"],
-      ["Turismo JG (8 champs)", "11W – 37L", "22.9% WR · −26 netas", "#fb7185"],
-      ["Pico de Ranking", "#261 LAS", "Ivern (#4,664 Mundo) · +539 LP", "#4ade80"],
-      ["OP.GG Ranked", "747W – 723L", "1,470g · 7.2/4.8/10.1 · 49% KP", "#56b4f5"],
-      ["Patch vigente", PATCH, "09/12/2026 · fin de temporada 06/01/2027", "#a78bfa"]
+      ["Top 6 vs Otros 79", "+114 / âˆ’99", "Top 6: 57.9% (720g) Â· Resto: 44.9% (965g)", "#4ade80"],
+      ["CaÃ­da Early â†’ Final", "64% â†’ 51%", "âˆ’13 puntos tras min 14", "#f2747d"],
+      ["Turismo JG (8 champs)", "11W â€“ 37L", "22.9% WR Â· âˆ’26 netas", "#fb7185"],
+      ["Pico de Ranking", "#261 LAS", "Ivern (#4,664 Mundo) Â· +539 LP", "#4ade80"],
+      ["OP.GG Ranked", "747W â€“ 723L", "1,470g Â· 7.2/4.8/10.1 Â· 49% KP", "#56b4f5"],
+      ["Patch vigente", PATCH, "09/12/2026 Â· fin de temporada 06/01/2027", "#a78bfa"]
     ].map(([l, v, s, c]) => '<div class="kpi" style="--kc:' + c + '"><div class="lbl" style="margin:0">' + l + '</div><div class="kv" style="color:' + c + '">' + v + '</div><div class="sub">' + s + "</div></div>").join("");
 
     $("kpiGrid").innerHTML += ACCOUNTS.map(acc => {
-      const topStr = acc.top.map(([c, w, g]) => c + " " + w + " (" + g + ")").join(" · ");
+      const topStr = acc.top.map(([c, w, g]) => c + " " + w + " (" + g + ")").join(" Â· ");
       const roleLabel = acc.role === "main" ? "MAIN" : "ALT";
       const roleColor = acc.role === "main" ? "#4ade80" : "#8d9db8";
       return '<div class="kpi" style="--kc:' + acc.color + '">'
         + '<div class="lbl" style="margin:0"><span>' + acc.name + '</span><span style="font-size:10px;color:' + roleColor + '">' + roleLabel + '</span></div>'
         + '<div class="kv" style="color:' + acc.color + '">' + acc.rank + '</div>'
-        + '<div class="sub">' + acc.record + ' · ' + acc.wr + ' · KDA ' + acc.kda + ' · KP ' + acc.kp + '</div>'
+        + '<div class="sub">' + acc.record + ' Â· ' + acc.wr + ' Â· KDA ' + acc.kda + ' Â· KP ' + acc.kp + '</div>'
         + '<div class="sub" style="margin-top:6px"><b>Top:</b> ' + topStr + '</div>'
         + '</div>';
     }).join("");
@@ -1921,17 +1933,17 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     $("gapChart").innerHTML = GAP.map(([n, ln, gm]) => {
       const d = +(gm - ln).toFixed(1), l = Math.min(pos(ln), pos(gm)), w = Math.abs(pos(gm) - pos(ln));
       const c = d >= 0 ? "#4ade80" : d > -12 ? "#f5b942" : "#f2747d";
-      return '<div class="grw"><b>' + n + '</b><div class="gtr" title="' + ln + "% → " + gm + '%"><div class="gsp" style="left:' + l + "%;width:" + w + "%;background:" + c + '"></div><div class="gdt" style="left:' + pos(ln) + '%;background:#56b4f5"></div><div class="gdt" style="left:' + pos(gm) + "%;background:" + c + '"></div></div><b style="color:' + c + ';text-align:right;font-family:var(--f-mono);font-size:12px">' + (d >= 0 ? "+" : "") + d + "%</b></div>";
+      return '<div class="grw"><b>' + n + '</b><div class="gtr" title="' + ln + "% â†’ " + gm + '%"><div class="gsp" style="left:' + l + "%;width:" + w + "%;background:" + c + '"></div><div class="gdt" style="left:' + pos(ln) + '%;background:#56b4f5"></div><div class="gdt" style="left:' + pos(gm) + "%;background:" + c + '"></div></div><b style="color:' + c + ';text-align:right;font-family:var(--f-mono);font-size:12px">' + (d >= 0 ? "+" : "") + d + "%</b></div>";
     }).join("");
 
-    $("buildAudit").innerHTML = BA.map(g => '<div class="bag"><div style="font-weight:700;color:' + g.col + ';margin-bottom:5px;font-size:13.5px">' + g.c + ' <span class="sub" style="font-weight:400">· ' + g.n + "</span></div>" + g.r.map(([lb, rc, wr, cl]) => '<div class="bm"><span>' + lb + '</span><b style="color:' + cl + ';font-family:var(--f-mono)">' + rc + " (" + wr + '%)</b></div><div class="bb"><div class="bfi" style="width:' + Math.max(2, wr) + "%;background:" + cl + '"></div></div>').join("") + "</div>").join("");
+    $("buildAudit").innerHTML = BA.map(g => '<div class="bag"><div style="font-weight:700;color:' + g.col + ';margin-bottom:5px;font-size:13.5px">' + g.c + ' <span class="sub" style="font-weight:400">Â· ' + g.n + "</span></div>" + g.r.map(([lb, rc, wr, cl]) => '<div class="bm"><span>' + lb + '</span><b style="color:' + cl + ';font-family:var(--f-mono)">' + rc + " (" + wr + '%)</b></div><div class="bb"><div class="bfi" style="width:' + Math.max(2, wr) + "%;background:" + cl + '"></div></div>').join("") + "</div>").join("");
 
     $("profGrid").innerHTML = Object.values(POOL).map(p => {
       const pr = p.prof;
-      return '<div class="pc" style="--pc:' + p.rgb + '"><div class="ph">' + av(p.name) + '<div><b style="color:' + p.color + ';font-family:var(--f-disp);font-size:21px;text-transform:uppercase">' + p.name + '</b><div class="sub">' + p.badge + '</div></div></div><div class="pb"><div class="smg"><div class="sm"><div class="smv">' + pr.kda + '</div><div class="sml">K/D/A</div></div><div class="sm"><div class="smv">' + pr.cs + '</div><div class="sml">CS/m · g/m</div></div><div class="sm"><div class="smv">' + pr.kp + '</div><div class="sml">KP</div></div><div class="sm"><div class="smv">' + pr.tf + '</div><div class="sml">TF WR</div></div><div class="sm"><div class="smv">' + pr.dl + '</div><div class="sml">Duel</div></div><div class="sm"><div class="smv">' + pr.ln + '</div><div class="sml">Early→Fin</div></div></div><div class="sub" style="margin-bottom:8px">' + pr.note + '</div><div class="vs">' + pr.vs.map(([v, t, c]) => '<span class="pl ' + c + '">vs ' + v + ": " + t + "</span>").join("") + "</div></div></div>";
+      return '<div class="pc" style="--pc:' + p.rgb + '"><div class="ph">' + av(p.name) + '<div><b style="color:' + p.color + ';font-family:var(--f-disp);font-size:21px;text-transform:uppercase">' + p.name + '</b><div class="sub">' + p.badge + '</div></div></div><div class="pb"><div class="smg"><div class="sm"><div class="smv">' + pr.kda + '</div><div class="sml">K/D/A</div></div><div class="sm"><div class="smv">' + pr.cs + '</div><div class="sml">CS/m Â· g/m</div></div><div class="sm"><div class="smv">' + pr.kp + '</div><div class="sml">KP</div></div><div class="sm"><div class="smv">' + pr.tf + '</div><div class="sml">TF WR</div></div><div class="sm"><div class="smv">' + pr.dl + '</div><div class="sml">Duel</div></div><div class="sm"><div class="smv">' + pr.ln + '</div><div class="sml">Earlyâ†’Fin</div></div></div><div class="sub" style="margin-bottom:8px">' + pr.note + '</div><div class="vs">' + pr.vs.map(([v, t, c]) => '<span class="pl ' + c + '">vs ' + v + ": " + t + "</span>").join("") + "</div></div></div>";
     }).join("");
 
-    $("fixList").innerHTML = FIXES.map(([t, d]) => '<li><span class="sn">✓</span><span><b style="color:var(--tx)">' + t + ".</b> " + d + "</span></li>").join("");
+    $("fixList").innerHTML = FIXES.map(([t, d]) => '<li><span class="sn">âœ“</span><span><b style="color:var(--tx)">' + t + ".</b> " + d + "</span></li>").join("");
     renderCem();
   }
 
@@ -1951,7 +1963,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     });
     const a = AF[S.af];
     setAc(a.c, a.r);
-    $("afCard").innerHTML = '<div class="card hero" style="margin-bottom:0"><div class="hban">' + spl(a.k) + '<div class="hin"><div class="htop"><span class="ey">' + a.t + '</span><span class="ey n">Patch ' + PATCH + '</span></div><div class="hid">' + av(a.p, "lg") + '<div><div class="wn" style="color:' + a.c + '">' + a.p + '</div><div class="wb">' + a.b + '</div></div></div></div></div><div class="hbody"><div class="sbox"><span class="sttl">Runas meta ' + PATCH + '</span><div style="margin-top:5px">' + a.rn + '</div></div><div class="sbox"><span class="sttl">Build meta ' + PATCH + '</span><div style="margin-top:5px;font-family:var(--f-mono);font-size:12.5px">' + a.bd + '</div></div><div class="sbox"><span class="sttl">Backup seguro</span><div style="margin-top:5px">' + a.bk + '</div></div><div class="fbd"><b class="x">✕</b><div><b>PROHIBIDO:</b> ' + a.av + '</div></div><div class="sbox"><span class="sttl blue">Clave para cerrar</span><div style="margin-top:5px">' + a.tp + "</div></div></div></div>";
+    $("afCard").innerHTML = '<div class="card hero" style="margin-bottom:0"><div class="hban">' + spl(a.k) + '<div class="hin"><div class="htop"><span class="ey">' + a.t + '</span><span class="ey n">Patch ' + PATCH + '</span></div><div class="hid">' + av(a.p, "lg") + '<div><div class="wn" style="color:' + a.c + '">' + a.p + '</div><div class="wb">' + a.b + '</div></div></div></div></div><div class="hbody"><div class="sbox"><span class="sttl">Runas meta ' + PATCH + '</span><div style="margin-top:5px">' + a.rn + '</div></div><div class="sbox"><span class="sttl">Build meta ' + PATCH + '</span><div style="margin-top:5px;font-family:var(--f-mono);font-size:12.5px">' + a.bd + '</div></div><div class="sbox"><span class="sttl">Backup seguro</span><div style="margin-top:5px">' + a.bk + '</div></div><div class="fbd"><b class="x">âœ•</b><div><b>PROHIBIDO:</b> ' + a.av + '</div></div><div class="sbox"><span class="sttl blue">Clave para cerrar</span><div style="margin-top:5px">' + a.tp + "</div></div></div></div>";
   }
 
   function syncLogBuilds() {
@@ -1963,7 +1975,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
   }
 
   function prefillFromDraft() {
-    if (!S.lastTop) { flashMsg("Armá primero un draft en la pestaña Draft."); return; }
+    if (!S.lastTop) { flashMsg("ArmÃ¡ primero un draft en la pestaÃ±a Draft."); return; }
     $("lCh").value = S.lastTop.p.name; syncLogBuilds();
     $("lBd").value = S.lastTop.ck;
     $("lRv").value = S.lastTop.ej || "";
@@ -1985,10 +1997,10 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       const n = w + l, wr = n ? Math.round((w / n) * 100) : 0;
       const wc = !n ? "" : wr >= 55 ? "g" : wr >= 50 ? "w" : "b";
       const ex = p.name === "Xin Zhao"
-        ? (n >= 10 ? (wr >= 55 ? ' <span class="t tn">✓</span>' : ' <span class="t cc">✕</span>') : ' <span class="sub">' + n + "/10</span>")
+        ? (n >= 10 ? (wr >= 55 ? ' <span class="t tn">âœ“</span>' : ' <span class="t cc">âœ•</span>') : ' <span class="sub">' + n + "/10</span>")
         : "";
       const d = el("div", "ti"); d.style.setProperty("--c", p.color);
-      d.innerHTML = '<div class="th"><span style="display:flex;align-items:center;gap:6px">' + av(p.name, "sm") + '<span style="color:' + p.color + '">' + p.name + "</span>" + ex + '</span><span class="pl ' + wc + '" style="font-family:var(--f-mono)">' + w + "W–" + l + "L" + (n ? " · " + wr + "%" : "") + '</span></div><div class="tbs"><button class="w">' + (cp ? "+W" : "+ Victoria") + '</button><button class="l">' + (cp ? "+L" : "+ Derrota") + '</button><button class="u">-W</button><button class="u">-L</button></div>';
+      d.innerHTML = '<div class="th"><span style="display:flex;align-items:center;gap:6px">' + av(p.name, "sm") + '<span style="color:' + p.color + '">' + p.name + "</span>" + ex + '</span><span class="pl ' + wc + '" style="font-family:var(--f-mono)">' + w + "Wâ€“" + l + "L" + (n ? " Â· " + wr + "%" : "") + '</span></div><div class="tbs"><button class="w">' + (cp ? "+W" : "+ Victoria") + '</button><button class="l">' + (cp ? "+L" : "+ Derrota") + '</button><button class="u">-W</button><button class="u">-L</button></div>';
       const bs = d.querySelectorAll("button");
       bs[0].onclick = () => addG(p.name, 0, 1);
       bs[1].onclick = () => addG(p.name, 1, 1);
@@ -1998,7 +2010,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     });
     const tot = tw + tl, wr = tot ? Math.round((tw / tot) * 100) : 0;
     const c = !tot ? "" : wr >= 55 ? "g" : wr >= 50 ? "w" : "b";
-    if ($(sId)) $(sId).innerHTML = '<span class="pl i" style="font-family:var(--f-mono)">' + tot + ' / 30</span> <span class="pl ' + c + '" style="font-family:var(--f-mono)">' + tw + "W–" + tl + "L" + (tot ? " (" + wr + "% WR)" : "") + "</span>";
+    if ($(sId)) $(sId).innerHTML = '<span class="pl i" style="font-family:var(--f-mono)">' + tot + ' / 30</span> <span class="pl ' + c + '" style="font-family:var(--f-mono)">' + tw + "Wâ€“" + tl + "L" + (tot ? " (" + wr + "% WR)" : "") + "</span>";
     if ($("pFill")) $("pFill").style.width = Math.min(100, Math.round((tot / 30) * 100)) + "%";
   }
 
@@ -2009,7 +2021,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
   }
 
   function addLog() {
-    const ch = $("lCh").value, rs = $("lRs").value, bd = $("lBd").value, rv = $("lRv").value.trim() || "—";
+    const ch = $("lCh").value, rs = $("lRs").value, bd = $("lBd").value, rv = $("lRv").value.trim() || "â€”";
     const dt = $("lDt").value, cs = $("lCs").value, kp = $("lKp").value, dr = $("lDr").value, nt = $("lNt").value.trim();
     const nw = new Date();
     const ts = String(nw.getDate()).padStart(2, "0") + "/" + String(nw.getMonth() + 1).padStart(2, "0") + " " + String(nw.getHours()).padStart(2, "0") + ":" + String(nw.getMinutes()).padStart(2, "0");
@@ -2024,7 +2036,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     const patterns = [];
     const matchups = {};
     log.forEach(m => {
-      if (!m.rv || m.rv === "—") return;
+      if (!m.rv || m.rv === "â€”") return;
       const k = m.rv.toLowerCase();
       if (!matchups[k]) matchups[k] = { w: 0, l: 0, name: m.rv };
       if (m.rs === "W") matchups[k].w++;
@@ -2037,17 +2049,17 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     if (matchupList.length && matchupList[0].wr < 0.45) {
       const w = matchupList[0];
       patterns.push({
-        l: "🚨 Peor matchup",
-        v: w.name + " · " + w.w + "W–" + w.l + "L",
-        s: "Baneá " + w.name + " si aparece en el rival (WR " + Math.round(w.wr * 100) + "%)",
+        l: "ðŸš¨ Peor matchup",
+        v: w.name + " Â· " + w.w + "Wâ€“" + w.l + "L",
+        s: "BaneÃ¡ " + w.name + " si aparece en el rival (WR " + Math.round(w.wr * 100) + "%)",
         c: "#f2747d"
       });
     }
     if (matchupList.length && matchupList[matchupList.length - 1].wr >= 0.65) {
       const b = matchupList[matchupList.length - 1];
       patterns.push({
-        l: "🏆 Mejor matchup",
-        v: b.name + " · " + b.w + "W–" + b.l + "L",
+        l: "ðŸ† Mejor matchup",
+        v: b.name + " Â· " + b.w + "Wâ€“" + b.l + "L",
         s: "Pickealo si " + b.name + " aparece en el rival (WR " + Math.round(b.wr * 100) + "%)",
         c: "#4ade80"
       });
@@ -2059,9 +2071,9 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       const lAvg = lDur.reduce((a, b) => a + b, 0) / lDur.length;
       if (lAvg - wAvg >= 5) {
         patterns.push({
-          l: "⏱️ Cierre",
+          l: "â±ï¸ Cierre",
           v: Math.round(wAvg) + "m vs " + Math.round(lAvg) + "m",
-          s: "Tus wins duran menos — si la partida pasa de " + Math.round(wAvg + 4) + "m, cambiá el plan",
+          s: "Tus wins duran menos â€” si la partida pasa de " + Math.round(wAvg + 4) + "m, cambiÃ¡ el plan",
           c: "#f5b942"
         });
       }
@@ -2082,21 +2094,21 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     const actives = Object.values(liveStats().byVs).filter(x => x[0] + x[1] >= 3).length;
 
     $("logKpis").innerHTML = [
-      ["Partidas con detalle", String(log.length), actives + " matchups con ≥3 juegos activan el Draft", "#56b4f5"],
-      ["Control ≤ 4 muertes", dPct !== null ? dPct + "%" : "—", dArr.length ? "Prom: " + avg(dArr).toFixed(1) + " muertes (" + dArr.length + "g)" : "Cargá muertes para medir", dPct >= 70 ? "#4ade80" : "#f5b942"],
-      ["CS/m (sin Ivern)", cAvg !== null ? cAvg.toFixed(2) : "—", "Meta: ≥ 6.5 (J4/Xin/Gwen)", cAvg >= 6.5 ? "#4ade80" : "#f5b942"],
-      ["KP% promedio", kAvg !== null ? Math.round(kAvg) + "%" : "—", "Meta: ≥ 55% en J4/Ivern", kAvg >= 55 ? "#4ade80" : "#f5b942"],
-      ["Duración W vs L", wdAvg !== null || ldAvg !== null ? (wdAvg ? Math.round(wdAvg) + "m" : "—") + " / " + (ldAvg ? Math.round(ldAvg) + "m" : "—") : "—", "Si W < 28m estás cerrando bien", "#b197fc"],
+      ["Partidas con detalle", String(log.length), actives + " matchups con â‰¥3 juegos activan el Draft", "#56b4f5"],
+      ["Control â‰¤ 4 muertes", dPct !== null ? dPct + "%" : "â€”", dArr.length ? "Prom: " + avg(dArr).toFixed(1) + " muertes (" + dArr.length + "g)" : "CargÃ¡ muertes para medir", dPct >= 70 ? "#4ade80" : "#f5b942"],
+      ["CS/m (sin Ivern)", cAvg !== null ? cAvg.toFixed(2) : "â€”", "Meta: â‰¥ 6.5 (J4/Xin/Gwen)", cAvg >= 6.5 ? "#4ade80" : "#f5b942"],
+      ["KP% promedio", kAvg !== null ? Math.round(kAvg) + "%" : "â€”", "Meta: â‰¥ 55% en J4/Ivern", kAvg >= 55 ? "#4ade80" : "#f5b942"],
+      ["DuraciÃ³n W vs L", wdAvg !== null || ldAvg !== null ? (wdAvg ? Math.round(wdAvg) + "m" : "â€”") + " / " + (ldAvg ? Math.round(ldAvg) + "m" : "â€”") : "â€”", "Si W < 28m estÃ¡s cerrando bien", "#b197fc"],
       ...computePatterns().map(p => [p.l, p.v, p.s, p.c])
     ].map(([l, v, s, c]) => '<div class="kpi" style="--kc:' + c + '"><div class="lbl" style="margin:0">' + l + '</div><div class="kv" style="color:' + c + '">' + v + '</div><div class="sub">' + s + "</div></div>").join("");
 
     const entries = Object.entries(liveStats().byBuild).sort((a, b) => (b[1][0] + b[1][1]) - (a[1][0] + a[1][1]));
     const lb = $("liveBuildStats");
-    if (!entries.length) lb.innerHTML = '<div class="sub">Registrá partidas con build seleccionada para ver qué build te rinde más en Plata/Oro.</div>';
+    if (!entries.length) lb.innerHTML = '<div class="sub">RegistrÃ¡ partidas con build seleccionada para ver quÃ© build te rinde mÃ¡s en Plata/Oro.</div>';
     else lb.innerHTML = entries.map(([k, [w, l]]) => {
       const pts = k.split("|"), ch = pts[0], bd = pts[1], n = w + l, wr = Math.round((w / n) * 100);
       const cl = wr >= 55 ? "#4ade80" : wr >= 50 ? "#f5b942" : "#f2747d";
-      return '<div class="bm-row"><div class="bm-meta"><span><b>' + ch + "</b> · " + bd + '</span><b style="color:' + cl + ';font-family:var(--f-mono)">' + w + "W–" + l + "L (" + wr + '%)</b></div><div class="bm-bar"><div class="bm-fill" style="width:' + Math.max(4, wr) + "%;background:" + cl + '"></div></div></div>';
+      return '<div class="bm-row"><div class="bm-meta"><span><b>' + ch + "</b> Â· " + bd + '</span><b style="color:' + cl + ';font-family:var(--f-mono)">' + w + "Wâ€“" + l + "L (" + wr + '%)</b></div><div class="bm-bar"><div class="bm-fill" style="width:' + Math.max(4, wr) + "%;background:" + cl + '"></div></div></div>';
     }).join("");
     renderLog();
   }
@@ -2117,18 +2129,18 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     const parts = [];
     let bg = "";
     if (streak >= 4 && streakType === "L") {
-      parts.push("<b>⚠️ Racha de " + streak + " derrotas</b> — considerá parar o cambiar de pick. Tu MMR lo va a agradecer.");
+      parts.push("<b>âš ï¸ Racha de " + streak + " derrotas</b> â€” considerÃ¡ parar o cambiar de pick. Tu MMR lo va a agradecer.");
       bg = "rgba(242,116,125,.14);border:1px solid rgba(242,116,125,.45);color:#fecaca";
     } else if (streak >= 4 && streakType === "W") {
-      parts.push("<b>🔥 Racha de " + streak + " victorias</b> — seguí jugando, estás en ritmo.");
+      parts.push("<b>ðŸ”¥ Racha de " + streak + " victorias</b> â€” seguÃ­ jugando, estÃ¡s en ritmo.");
       bg = "rgba(74,222,128,.14);border:1px solid rgba(74,222,128,.45);color:#86efac";
     }
     if (todayGames.length >= 3) {
       if (tl >= 2 && tw < tl) {
-        parts.push("<b>📉 Hoy: " + tw + "W–" + tl + "L</b> — sesión negativa. Pará mientras estés tibio.");
+        parts.push("<b>ðŸ“‰ Hoy: " + tw + "Wâ€“" + tl + "L</b> â€” sesiÃ³n negativa. ParÃ¡ mientras estÃ©s tibio.");
         if (!bg) bg = "rgba(245,185,66,.14);border:1px solid rgba(245,185,66,.45);color:#fcd378";
       } else if (tw >= 3 && tw > tl) {
-        parts.push("<b>📈 Hoy: " + tw + "W–" + tl + "L</b> — sesión positiva. Aprovechá el ritmo.");
+        parts.push("<b>ðŸ“ˆ Hoy: " + tw + "Wâ€“" + tl + "L</b> â€” sesiÃ³n positiva. AprovechÃ¡ el ritmo.");
         if (!bg) bg = "rgba(74,222,128,.14);border:1px solid rgba(74,222,128,.45);color:#86efac";
       }
     }
@@ -2138,14 +2150,14 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
 
   function renderLog() {
     const b = $("lList"); if (!b) return;
-    if (!log.length) { b.innerHTML = '<div class="sub" style="text-align:center;padding:12px">Todavía no hay partidas registradas.</div>'; return; }
+    if (!log.length) { b.innerHTML = '<div class="sub" style="text-align:center;padding:12px">TodavÃ­a no hay partidas registradas.</div>'; return; }
     b.innerHTML = "";
     log.forEach((m, i) => {
       const dOk = m.dt !== "" && m.dt !== undefined && Number(m.dt) <= 4;
       const cOk = m.cs !== "" && m.cs !== undefined && (m.ch === "Ivern" || Number(m.cs) >= 6.5);
       const kOk = m.kp !== "" && m.kp !== undefined && Number(m.kp) >= 55;
       const r = el("div", "lr " + (m.rs === "W" ? "w" : "l"));
-      r.innerHTML = '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><b style="color:' + (m.rs === "W" ? "var(--gr)" : "var(--rd)") + ';font-family:var(--f-disp);font-size:15px">' + (m.rs === "W" ? "W" : "L") + "</b>" + av(m.ch, "sm") + "<b>" + m.ch + "</b>" + (m.bd ? '<span class="pl p">' + m.bd + "</span>" : "") + '<span class="sub">vs ' + m.rv + "</span>" + (m.dt !== "" && m.dt !== undefined ? '<span class="pl ' + (dOk ? "g" : "b") + '">' + m.dt + " muertes</span>" : "") + (m.cs !== "" && m.cs !== undefined ? '<span class="pl ' + (cOk ? "g" : "w") + '">' + m.cs + " CS/m</span>" : "") + (m.kp !== "" && m.kp !== undefined ? '<span class="pl ' + (kOk ? "g" : "w") + '">' + m.kp + "% KP</span>" : "") + (m.dr !== "" && m.dr !== undefined ? '<span class="pl">' + m.dr + " min</span>" : "") + (m.nt ? '<span class="sub">“' + m.nt + "”</span>" : "") + '</div><div style="display:flex;align-items:center;gap:7px"><span class="sub num">' + m.ts + '</span><button class="sl-x" aria-label="borrar">×</button></div>';
+      r.innerHTML = '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><b style="color:' + (m.rs === "W" ? "var(--gr)" : "var(--rd)") + ';font-family:var(--f-disp);font-size:15px">' + (m.rs === "W" ? "W" : "L") + "</b>" + av(m.ch, "sm") + "<b>" + m.ch + "</b>" + (m.bd ? '<span class="pl p">' + m.bd + "</span>" : "") + '<span class="sub">vs ' + m.rv + "</span>" + (m.dt !== "" && m.dt !== undefined ? '<span class="pl ' + (dOk ? "g" : "b") + '">' + m.dt + " muertes</span>" : "") + (m.cs !== "" && m.cs !== undefined ? '<span class="pl ' + (cOk ? "g" : "w") + '">' + m.cs + " CS/m</span>" : "") + (m.kp !== "" && m.kp !== undefined ? '<span class="pl ' + (kOk ? "g" : "w") + '">' + m.kp + "% KP</span>" : "") + (m.dr !== "" && m.dr !== undefined ? '<span class="pl">' + m.dr + " min</span>" : "") + (m.nt ? '<span class="sub">â€œ' + m.nt + "â€</span>" : "") + '</div><div style="display:flex;align-items:center;gap:7px"><span class="sub num">' + m.ts + '</span><button class="sl-x" aria-label="borrar">Ã—</button></div>';
       r.querySelector(".sl-x").onclick = () => { log.splice(i, 1); sL(); renderTrackerPage(); };
       b.appendChild(r);
     });
@@ -2167,20 +2179,20 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         if (Array.isArray(data.log)) log = data.log;
         sT(); sL(); renderTrackerPage(); renderTG("mTGrid", "mSum", true);
         flashMsg("Datos importados correctamente.");
-      } catch { flashMsg("Archivo JSON inválido."); }
+      } catch { flashMsg("Archivo JSON invÃ¡lido."); }
     };
     rd.readAsText(f); e.target.value = "";
   }
 
   function copyReport() {
-    const lines = ["# Resumen TOVIONICA#OKAMI (Tracker 30g · patch 26.24)", ""];
-    Object.entries(trk).forEach(([c, [w, l]]) => { const n = w + l; if (n) lines.push("- **" + c + "**: " + w + "W–" + l + "L (" + Math.round((w / n) * 100) + "%)"); });
+    const lines = ["# Resumen TOVIONICA#OKAMI (Tracker 30g Â· patch 26.24)", ""];
+    Object.entries(trk).forEach(([c, [w, l]]) => { const n = w + l; if (n) lines.push("- **" + c + "**: " + w + "Wâ€“" + l + "L (" + Math.round((w / n) * 100) + "%)"); });
     if (log.length) {
-      lines.push("", "## Últimas partidas registradas");
-      log.slice(0, 30).forEach(m => lines.push("- " + m.ts + " | " + m.rs + " | " + m.ch + " (" + (m.bd || "—") + ") vs " + m.rv + " | " + (m.dt || "?") + " muertes | " + (m.cs || "?") + " CS/m | " + (m.kp || "?") + "% KP | " + (m.dr || "?") + " min" + (m.nt ? " | " + m.nt : "")));
+      lines.push("", "## Ãšltimas partidas registradas");
+      log.slice(0, 30).forEach(m => lines.push("- " + m.ts + " | " + m.rs + " | " + m.ch + " (" + (m.bd || "â€”") + ") vs " + m.rv + " | " + (m.dt || "?") + " muertes | " + (m.cs || "?") + " CS/m | " + (m.kp || "?") + "% KP | " + (m.dr || "?") + " min" + (m.nt ? " | " + m.nt : "")));
     }
     navigator.clipboard.writeText(lines.join("\n"))
-      .then(() => flashMsg("¡Resumen copiado!"))
+      .then(() => flashMsg("Â¡Resumen copiado!"))
       .catch(() => flashMsg("No se pudo copiar."));
   }
 
@@ -2188,7 +2200,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
   function resetTracker() {
     const b = $("rstBtn");
     if (!S.arm) {
-      S.arm = true; b.textContent = "¿Seguro? Clic de nuevo"; b.classList.add("dg");
+      S.arm = true; b.textContent = "Â¿Seguro? Clic de nuevo"; b.classList.add("dg");
       clearTimeout(rTm); rTm = setTimeout(() => { S.arm = false; b.textContent = "Reiniciar contador"; b.classList.remove("dg"); }, 3500);
       return;
     }
@@ -2278,6 +2290,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
   restructureDraftView();
   setAc(POOL.Ivern.color, POOL.Ivern.rgb);
 }
+
 
 
 
