@@ -94,7 +94,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
   const av = (n, cl = "") => {
     const c = CMAP[n], i = ini(n);
     const img = c ? '<img src="https://ddragon.leagueoflegends.com/cdn/' + DD + '/img/champion/' + c.key + '.png" alt="" loading="lazy" onerror="this.remove()">' : "";
-    return '<div class="av ' + cl + '"><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">' + i + '</span>' + img + '</div>';
+    return '<div class="av ' + cl + '"><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none">' + i + '</span>' + img + '</div>';
   };
   const spl = k => '<img class="hspl" src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/' + k + '_0.jpg" alt="" loading="lazy" onerror="this.style.display=\'none\'">';
 
@@ -834,7 +834,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
           const avs = rObj.ch && rObj.ch.length ? '<span class="rs-avs">' + rObj.ch.map(c => av(c, "xs")).join("") + "</span>" : "";
           return '<span class="rs-card ' + rObj.c + '">' + avs + "<span>" + rObj.t + "</span></span>";
         }).join("")
-      : '<span class="rs-card">Pick base confiable según tus stats reales</span>';
+      : '<span class="rs-card good">' + (sh.p.badge || "Tu pool") + '</span>';
 
     const bmRows = (BUILD_MARGINS[sh.p.name] || []).map(m => {
       const rec = ls.byBuild[sh.p.name + "|" + m.id];
@@ -931,7 +931,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     // Si hay un slot armado (ban o pick), llenarlo
     if (S.armedSlot) {
       const { type, idx } = S.armedSlot;
-      if (type === "ban" && phase === "ban" && idx === simGetNextBanIdx()) {
+      if (type === "ban" && phase === "ban" && !S.bans[idx]) {
         S.bans[idx] = n;
         if (POOL[n]) S.b.add(n);
         S.armedSlot = null; S.banTarget = null;
@@ -951,7 +951,9 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     }
     // Si no hay slot armado, llenar el siguiente en orden
     if (phase === "ban") {
-      const next = simGetNextBanIdx();
+      const bs = S.banSide || S.side; const mine = simBanIndicesFor(bs);
+      const theirs = simBanIndicesFor(bs === "blue" ? "red" : "blue");
+      const next = [...mine, ...theirs].find(i => !S.bans[i]) ?? -1;
       if (next !== -1) {
         S.bans[next] = n;
         if (POOL[n]) S.b.add(n);
@@ -977,9 +979,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     const nextPickIdx = (() => { for (let i = 0; i < 10; i++) if (!S.board[i].champ) return i; return -1; })();
     
     if (totalBans < 10) {
-      const turn = (totalBans % 2 === 0) ? "azul" : "rojo";
-      const isMine = turn === S.side;
-      return { text: "BANS " + totalBans + "/10 · " + (isMine ? "Tu turno (" + turn.toUpperCase() + ")" : "Turno rival (" + turn.toUpperCase() + ")"), cls: isMine ? "you" : "enemy" };
+      return { text: "BANS " + totalBans + "/10 \u00b7 Simult\u00e1neos, en cualquier orden", cls: "you" };
     }
     if (totalPicks >= 10) {
       return { text: "DRAFT COMPLETO", cls: "done" };
@@ -1116,7 +1116,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       let bansHtml = "";
       banIndices.forEach((idx, pos) => {
         const ch = S.bans[idx];
-        const isNext = (phase === "ban" && idx === nextBanIdx);
+        const isNext = (phase === "ban" && !ch && side === S.side);
         const isArmed = idx === armedBanIdx;
         const isLocked = phase === "ban" && !isNext && !ch;
         let cls = "sim-ban-slot";
@@ -1261,6 +1261,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       +     '<div class="sim-role-bar">'
       +       roles.map(([id, lb]) => '<button class="sim-role-btn' + (S.simRole === id ? " active" : "") + (id === "pool" ? " pool-btn" : "") + '" data-sim-role="' + id + '">' + lb + '</button>').join("")
       +     '</div>'
+      +     '<div id="draftPickRecs" class="pick-recs"></div>'
       +     '<div class="sim-champ-grid">' + gridHtml + '</div>'
       +   '</div>'
       +   mkSideHtml("red")
@@ -1269,6 +1270,8 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
 
 
 
+    const _rc = $("draftPickRecs");
+    if (_rc && S.step === 0) renderPickRecsInto(_rc);
     board.onclick = (ev) => {
       const roleBtn = ev.target.closest("[data-sim-role]");
       if (roleBtn) { S.simRole = roleBtn.dataset.simRole; renderBoardSlots(); return; }
@@ -1303,13 +1306,13 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       if (banSlot) {
         const idx = parseInt(banSlot.dataset.ban, 10);
         if (S.bans[idx]) {
-          if (idx === lastBanIdx) {
+          if (true) {
             const ch = S.bans[idx];
             S.bans[idx] = null;
             if (POOL[ch]) S.b.delete(ch);
             S.armedSlot = null; S.banTarget = null;
           }
-        } else if (phase === "ban" && idx === nextBanIdx) {
+        } else if (phase === "ban" && !S.bans[idx]) {
           S.armedSlot = { type: "ban", idx };
           S.banTarget = idx;
         }
@@ -1333,7 +1336,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         renderDraft(); return;
       }
       const champBtn = ev.target.closest("[data-sim-champ]");
-      if (champBtn) { simPickChamp(champBtn.dataset.simChamp); return; }
+      if (champBtn) { S.simQuery = ""; simPickChamp(champBtn.dataset.simChamp); const _f4 = $("simSearch"); if (_f4) _f4.focus(); return; }
     };
 
     const simS = $("simSearch");
@@ -1357,11 +1360,14 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
           if (!match) return;
           const used = S.a.includes(match.name) || S.e.includes(match.name) || S.bans.includes(match.name)
             || (S.mySlot !== null && S.board[S.mySlot] && S.board[S.mySlot].champ === match.name);
-          if (used) return;
+          if (used) { S.simQuery = ""; renderBoardSlots(); const _f = $("simSearch"); if (_f) _f.focus(); return; }
+          S.simQuery = "";
           simPickChamp(match.name);
+          const _f2 = $("simSearch"); if (_f2) _f2.focus();
         } else if (e.key === "Escape") {
           S.simQuery = "";
           renderBoardSlots();
+          const _f3 = $("simSearch"); if (_f3) _f3.focus();
         }
       };
     }
@@ -1398,37 +1404,41 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     else if (isMyTurn) hdrSub = "Es tu turno — elegí uno de los picks sugeridos para tu equipo.";
     else if (isRivalTurn) hdrSub = "Es turno del rival — elegí un campeón para simular su pick.";
     else hdrSub = "Esperá tu turno.";
-    header.innerHTML = '<div class="pick-recs-title">Recomendación <span>del draft</span></div>'
+    header.innerHTML = '<div class="pick-recs-title">' + (phase === "ban" ? 'Bans <span>recomendados</span>' : 'Recomendaci\u00f3n <span>del draft</span>') + '</div>'
       + '<div class="pick-recs-sub">' + hdrSub + '</div>';
     container.appendChild(header);
+    header.querySelectorAll("[data-ban-side]").forEach(b => { b.onclick = () => { S.banSide = b.dataset.banSide === "mine" ? S.side : (S.side === "blue" ? "red" : "blue"); renderDraft(); }; });
+    header.querySelectorAll("[data-ban-side]").forEach(b => { b.onclick = () => { S.banSide = b.dataset.banSide === "mine" ? S.side : (S.side === "blue" ? "red" : "blue"); renderDraft(); }; });
 
     const grid = document.createElement("div");
     grid.className = "pick-recs-grid";
 
-    list.slice(0, 3).forEach((it2, i) => {
+    (phase === "ban" ? META_TIER.filter(([n]) => !POOL[n] && !S.bans.includes(n)).map(([n, wr, t]) => ({ p: { name: n, color: "#fca5a5" }, sc: wr, rs: [{ t: t, c: "bad" }, { t: "Meta jungla, no es tu pool", c: "bad" }] })) : list).slice(0, 3).forEach((it2, i) => {
       const card = document.createElement("div");
-      card.className = "pick-rec" + (i === 0 ? " top" : "");
+      card.className = "pick-rec" + (i === 0 ? " top" : "") + (phase === "ban" ? " ban-rec" : "");
       const c = CMAP[it2.p.name];
       const splashUrl = c ? ('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/' + c.key + '_0.jpg') : '';
       const reasons = it2.rs.slice(0, 4);
       const reasonsHtml = reasons.length
         ? reasons.map(r => '<span class="pick-rec-reason ' + r.c + '">' + r.t + '</span>').join("")
-        : '<span class="pick-rec-reason">Pick base confiable según tus stats</span>';
+        : '<span class="pick-rec-reason good">' + (it2.p.badge || "Tu pool") + '</span>' + (() => { const m = META_TIER.find(([n]) => n === it2.p.name); return m ? '<span class="pick-rec-reason">Meta JG ' + m[1] + ' WR</span>' : ""; })();
       card.innerHTML = '<div class="pick-rec-head">'
         + (splashUrl ? '<img class="pick-rec-splash" src="' + splashUrl + '" alt="" loading="lazy" onerror="this.remove()">' : '')
         + '<div class="pick-rec-head-inner">'
         +   '<span class="pick-rec-rank">#' + (i + 1) + '</span>'
         +   av(it2.p.name, "lg")
         +   '<div style="min-width:0;flex:1"><div class="pick-rec-name" style="color:' + it2.p.color + '">' + it2.p.name + '</div></div>'
-        +   '<div class="pick-rec-score">' + it2.sc + '<small>pts</small></div>'
+        +   '<div class="pick-rec-score">' + it2.sc + '<small>' + (phase === "ban" ? "WR" : "pts") + '</small></div>'
         + '</div>'
         + '</div>'
         + '<div class="pick-rec-reasons">' + reasonsHtml + '</div>'
         + '<div class="pick-rec-foot"><button class="pick-rec-btn" data-rec-pick="' + it2.p.name + '">'
-        +   (isMyTurn ? "★ Pickear para tu equipo →" : isRivalTurn ? "Turno rival — elegí arriba" : (phase === "ban" ? "Terminá o saltá bans" : "Draft completo"))
+        +   (isMyTurn ? "★ Pickear para tu equipo →" : isRivalTurn ? "Turno rival — elegí arriba" : (phase === "ban" ? "\u2715 Banear" : "Draft completo"))
         + '</button></div>';
       const btn = card.querySelector("[data-rec-pick]");
-      if (isMyTurn) {
+      if (phase === "ban") {
+        btn.onclick = () => { const nb = [...simBanIndicesFor(S.side), ...simBanIndicesFor(S.side === "blue" ? "red" : "blue")].find(i => !S.bans[i]) ?? -1; if (nb !== -1) { S.bans[nb] = it2.p.name; if (typeof syncBoardToAE === "function") syncBoardToAE(); renderDraft(); } };
+      } else if (isMyTurn) {
         btn.onclick = () => {
           if (S.mySlot === null && isMyTurn) S.mySlot = nextPickIdx;
           boardRemoveChamp(it2.p.name);
@@ -1608,7 +1618,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
           const avs = rObj.ch && rObj.ch.length ? '<span class="rs-avs">' + rObj.ch.map(c2 => av(c2, "xs")).join("") + "</span>" : "";
           return '<span class="rs-card ' + rObj.c + '">' + avs + '<span>' + rObj.t + '</span></span>';
         }).join("")
-      : '<span class="rs-card">Pick base confiable según tus stats</span>';
+      : '<span class="rs-card good">' + (sh.p.badge || "Tu pool") + '</span>';
     reasonsBox.innerHTML = '<div class="sh"><span class="sttl">Sinergias & Razones del Draft</span></div><div class="reasons" style="margin:4px 0 0">' + rsHtml + '</div>';
     colLeft.appendChild(reasonsBox);
 
@@ -1678,7 +1688,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     const forbidBox = document.createElement("div");
     forbidBox.className = "fbd";
     forbidBox.innerHTML = '<b class="x">✕</b><div><b>PROHIBIDO:</b> ' + sh.p.forbid + '</div>';
-    colRight.appendChild(forbidBox);
+    colLeft.appendChild(forbidBox);
 
     // Cierre
     const cierreBox = document.createElement("div");
@@ -1686,7 +1696,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     cierreBox.innerHTML = '<div class="sh"><span class="sttl blue">Cierre min 14–25</span></div>'
       + '<ol class="cl">' + sh.p.close.map((cc2, i) => '<li><span class="sn">' + (i + 1) + '</span><span>' + cc2 + '</span></li>').join("") + '</ol>'
       + '<div style="margin-top:8px;padding-top:7px;border-top:1px solid var(--bd)"><span class="pl i">Metas: ' + sh.p.goal + '</span></div>';
-    colRight.appendChild(cierreBox);
+    colLeft.appendChild(cierreBox);
 
     grid.appendChild(colLeft);
     grid.appendChild(colRight);
@@ -1841,11 +1851,8 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       content.appendChild(draftWrap);
       renderBoardSlots();
 
-      const recsWrap = document.createElement("div");
-      recsWrap.id = "draftPickRecs";
-      recsWrap.className = "pick-recs";
-      content.appendChild(recsWrap);
-      renderPickRecsInto(recsWrap);
+      const recsWrap = $("draftPickRecs");
+      if (recsWrap) renderPickRecsInto(recsWrap);
 
       renderStepNav(content, null, 1, "Ir a Runas & Build Cockpit", false, null);
     } else {
@@ -2258,3 +2265,6 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
   restructureDraftView();
   setAc(POOL.Ivern.color, POOL.Ivern.rgb);
 }
+
+
+

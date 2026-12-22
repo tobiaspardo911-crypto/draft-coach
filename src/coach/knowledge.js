@@ -1,0 +1,79 @@
+/* Base estructural de conocimiento: no depende del parche.
+   Escala 0-5. Actualizar solo si cambia el kit de un campeon. */
+export const POOL_KNOWLEDGE = {
+  "Ivern":      { engage:2, peel:5, pick:3, split:2, teamfight:4, early:3, scaling:4, selfReliant:1, needsCarry:5, antiDive:5 },
+  "Xin Zhao":   { engage:4, peel:2, pick:4, split:3, teamfight:3, early:5, scaling:2, selfReliant:4, needsCarry:1, antiDive:3 },
+  "Gwen":       { engage:1, peel:0, pick:2, split:5, teamfight:4, early:2, scaling:5, selfReliant:5, needsCarry:0, antiDive:2 },
+  "Jarvan IV":  { engage:5, peel:3, pick:4, split:2, teamfight:4, early:4, scaling:2, selfReliant:3, needsCarry:2, antiDive:3 },
+  "Elise":      { engage:2, peel:1, pick:5, split:1, teamfight:2, early:5, scaling:1, selfReliant:3, needsCarry:1, antiDive:1 }
+};
+const HYPER = new Set(["Jinx","Vayne","Kog'Maw","Aphelios","Zeri","Kayle","Smolder","Yunara","Twitch","Kai'Sa","Tristana","Xayah","Sivir","Ashe","Yasuo","Yone","Jax","Irelia","Camille","Fiora","Aatrox","Darius","Renekton","Ambessa","Katarina","Akali","Sylas","Vladimir","Kassadin","Azir","Viktor","Ryze","Aurelion Sol","Veigar","Nasus","Senna","Jhin","Draven","Samira","Nilah","Lucian","Caitlyn","Ezreal"]);
+const DIVERS = new Set(["Nocturne","Zed","Talon","Fizz","Akali","Katarina","Rengar","Kha'Zix","Diana","Camille","Vi","Naafiri","Locke","Briar","Hecarim","Master Yi","Ekko","Qiyana","Ambessa","Irelia","Yasuo","Yone","Wukong","Jarvan IV","Xin Zhao","Malphite","Amumu","Zac","Sejuani","Rakan","Alistar","Leona","Nautilus","Rell"]);
+const POKE = new Set(["Xerath","Ziggs","Lux","Vel'Koz","Hwei","Jayce","Ezreal","Corki","Anivia","Viktor","Mel","Varus","Caitlyn","Jhin","Nidalee","Ashe","Senna","Karma","Brand","Morgana","Zoe","Syndra"]);
+const ENCHANTERS = new Set(["Lulu","Janna","Karma","Milio","Seraphine","Sona","Yuumi","Nami","Soraka","Renata Glasc","Ivern","Taric"]);
+const SPLITTERS = new Set(["Tryndamere","Fiora","Jax","Yorick","Camille","Irelia","Nasus","Kayle","Trundle","Darius","Garen","Illaoi","Aatrox","Ambessa","Zaahen","Yasuo","Yone"]);
+export function compKnowledge(allies, enemies) {
+  const aNames = allies.map(c => c.name), eNames = enemies.map(c => c.name);
+  const carries = aNames.filter(n => HYPER.has(n));
+  const splitters = aNames.filter(n => SPLITTERS.has(n));
+  const aEngage = allies.filter(c => c.flags.includes("C") && c.flags.includes("F")).length;
+  const aCC = allies.filter(c => c.flags.includes("C")).length;
+  const eDivers = eNames.filter(n => DIVERS.has(n));
+  const ePoke = eNames.filter(n => POKE.has(n));
+  const eEnchant = eNames.filter(n => ENCHANTERS.has(n));
+  const eHyper = eNames.filter(n => HYPER.has(n));
+  const eSplit = eNames.filter(n => SPLITTERS.has(n));
+  const eEngage = enemies.filter(c => c.flags.includes("C") && c.flags.includes("F")).length;
+  const archetypes = [];
+  if (enemies.length >= 3) {
+    if (eDivers.length >= 3) archetypes.push("dive");
+    if (ePoke.length >= 3) archetypes.push("poke");
+    if (eEnchant.length >= 1 && eHyper.length >= 1) archetypes.push("protect");
+    if (eEngage >= 2) archetypes.push("engage");
+    if (eSplit.length >= 1) archetypes.push("split");
+  }
+  return { carries, splitters, aEngage, aCC, archetypes, eSplit,
+    noCarry: allies.length >= 3 && carries.length === 0,
+    noEngage: allies.length >= 3 && aEngage === 0 && aCC <= 1,
+    noSplit: allies.length >= 3 && splitters.length === 0 };
+}
+/* Devuelve ajustes [puntos, texto, color] para el scoring del pick. */
+export function knowledgeAdjust(pick, k) {
+  const out = [];
+  if (k.noCarry) {
+    if (pick === "Ivern") out.push([-14, "Sin carry confiable a quien potenciar", "b"]);
+    if (pick === "Xin Zhao") out.push([7, "Autosuficiente: no depende de un carry", "g"]);
+    if (pick === "Gwen") out.push([7, "Autosuficiente: gana la side sola", "g"]);
+    if (pick === "Elise") out.push([4, "Crea picks sin depender del equipo", "g"]);
+  }
+  if (k.noEngage) {
+    if (pick === "Jarvan IV") out.push([10, "Tu equipo no tiene engage: lo das vos", "g"]);
+    if (pick === "Xin Zhao") out.push([6, "Aporta el engage que falta", "g"]);
+    if (pick === "Gwen") out.push([-6, "Nadie inicia en tu equipo", "b"]);
+    if (pick === "Elise") out.push([-4, "Sin engage aliado, cuesta forzar", "b"]);
+  }
+  if (k.noSplit && pick === "Gwen") out.push([6, "Nadie splitpushea: la side es tuya", "g"]);
+  const arch = k.archetypes || [];
+  if (arch.includes("protect")) {
+    if (pick === "Jarvan IV") out.push([8, "Vs protect-the-carry: tu R lo encierra igual", "g"]);
+    if (pick === "Elise") out.push([-6, "Vs protect: nunca llegás al carry", "b"]);
+    if (pick === "Xin Zhao") out.push([-4, "Vs protect: te kitean con peel", "b"]);
+  }
+  if (arch.includes("split")) {
+    if (pick === "Gwen") out.push([8, "Responde el split de " + k.eSplit[0], "g"]);
+    if (pick === "Xin Zhao") out.push([5, "Puede responder la side de " + k.eSplit[0], "g"]);
+    if (pick === "Elise") out.push([-6, "No responde el split de " + k.eSplit[0], "b"]);
+    if (pick === "Ivern") out.push([-4, "El split rival te obliga a defender side", "b"]);
+  }
+  if (arch.includes("engage")) {
+    if (pick === "Ivern") out.push([7, "Counter-engage vs compo de engage", "g"]);
+    if (pick === "Xin Zhao") out.push([5, "Tu R corta su engage", "g"]);
+    if (pick === "Gwen") out.push([-5, "Te fuerzan peleas antes de escalar", "b"]);
+  }
+  if (arch.includes("poke")) {
+    if (pick === "Elise") out.push([-5, "Vs poke: te desgastan antes del pick", "b"]);
+    if (pick === "Ivern") out.push([4, "Escudos contra el poke rival", "g"]);
+  }
+  if (k.carries.length >= 2 && pick === "Ivern") out.push([6, "Dos carries para potenciar (" + k.carries.slice(0,2).join(", ") + ")", "g"]);
+  return out;
+}

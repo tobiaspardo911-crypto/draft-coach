@@ -8,6 +8,7 @@ import {
   PATCH, DD_FALLBACK
 } from "./data.js";
 import { buildPlan } from "./build.js";
+import { compKnowledge, knowledgeAdjust } from "./knowledge.js";
 import { SHELL } from "./shell.js";
 
 const TUYO_META = { "Ivern|enchanter": 52.7, "Jarvan IV|bruiser": 62.3, "Jarvan IV|leth": 55.1, "Xin Zhao|ad": 60.2, "Elise|ap": 57.0, "Elise|ms": 51.0, "Gwen|tank": 56.8, "Gwen|burst": 56.3, "Gwen|sr": 52.5 };
@@ -500,6 +501,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         else if (p.name === "Xin Zhao" && aGank.length >= 2) addAl(6, "Setup fácil de gank", "g", aGank.slice(0, 2));
         else if (p.name === "Jarvan IV" && aGank.length >= 2) addAl(4, "", "g");
       }
+      knowledgeAdjust(p.name, compKnowledge(aO, eO)).forEach(([d,t,c]) => addAl(d,t,c));
       if (aScale.length >= 2) {
         if (p.name === "Ivern") addAl(8, "Protege tus escaladores", "g", aScale.slice(0, 2));
         if (p.name === "Elise") addAl(-8, "Elise cae mientras tu team escala", "b", aScale.slice(0, 2));
@@ -2254,6 +2256,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
   document.addEventListener("keydown", e => {
     if (S.view !== "draft") return;
     if (e.key === "/") { const _vs = $("simSearch") || si; if (document.activeElement !== _vs) { e.preventDefault(); _vs.focus(); } }
+    else if (/^[1-5]$/.test(e.key)) { const _ss = $("simSearch"); if (!_ss || !_ss.value) { const _btns = root.querySelectorAll("[data-rec-pick]"); const _b = _btns[Number(e.key) - 1]; if (_b) { e.preventDefault(); _b.click(); const _f5 = $("simSearch"); if (_f5) _f5.focus(); } } }
     else if (e.key === "Tab" && (document.activeElement === si || document.activeElement === document.body)) {
       e.preventDefault(); setMode(S.mode === "ally" ? "enemy" : "ally");
     }
