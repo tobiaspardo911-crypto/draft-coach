@@ -1415,7 +1415,17 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     const grid = document.createElement("div");
     grid.className = "pick-recs-grid";
 
-    (phase === "ban" ? META_TIER.filter(([n]) => !POOL[n] && !S.bans.includes(n)).map(([n, wr, t]) => ({ p: { name: n, color: "#fca5a5" }, sc: wr, rs: [{ t: t, c: "bad" }, { t: "Meta jungla, no es tu pool", c: "bad" }] })) : list).slice(0, 3).forEach((it2, i) => {
+    (phase === "ban" ? (() => { const cand = new Map(META_TIER.map(([n,wr,t]) => [n,{wr:parseFloat(wr),t}]));
+      Object.keys(MU).forEach(n => { if (!cand.has(n)) cand.set(n,{wr:50,t:"Jungla rival"}); });
+      ["Blitzcrank","Rell","Mordekaiser"].forEach(n => { if (!cand.has(n)) cand.set(n,{wr:50,t:"Counter de tu pool"}); });
+      return [...cand.entries()].filter(([n]) => !POOL[n] && !S.bans.includes(n)).map(([n,{wr,t}]) => {
+        let sc = Math.round((wr - 50) * 4); const rs = [{ t: t, c: "bad" }];
+        const mu = MU[n] ? Object.entries(MU[n]).sort((a,b) => a[1][0] - b[1][0])[0] : null;
+        if (mu && mu[1][0] <= -10) { sc += Math.round(-mu[1][0] / 2); rs.push({ t: "Counter de tu " + mu[0] + " (" + mu[1][1] + ")", c: "bad" }); }
+        if (n === "Blitzcrank" || n === "Rell") { sc += 6; rs.push({ t: "Rompe el escudo de Ivern", c: "bad" }); }
+        if (n === "Mordekaiser") { sc += 4; rs.push({ t: "Su R te deja sin Daisy", c: "bad" }); }
+        return { p: { name: n, color: "#fca5a5" }, sc, rs };
+      }).sort((a,b) => b.sc - a.sc); })() : list).slice(0, 3).forEach((it2, i) => {
       const card = document.createElement("div");
       card.className = "pick-rec" + (i === 0 ? " top" : "") + (phase === "ban" ? " ban-rec" : "");
       const c = CMAP[it2.p.name];
@@ -1430,7 +1440,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         +   '<span class="pick-rec-rank">#' + (i + 1) + '</span>'
         +   av(it2.p.name, "lg")
         +   '<div style="min-width:0;flex:1"><div class="pick-rec-name" style="color:' + it2.p.color + '">' + it2.p.name + '</div></div>'
-        +   '<div class="pick-rec-score">' + it2.sc + '<small>' + (phase === "ban" ? "WR" : "pts") + '</small></div>'
+        +   '<div class="pick-rec-score">' + it2.sc + '<small>' + "pts" + '</small></div>'
         + '</div>'
         + '</div>'
         + '<div class="pick-rec-reasons">' + reasonsHtml + '</div>'

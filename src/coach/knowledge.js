@@ -32,7 +32,15 @@ export function compKnowledge(allies, enemies) {
     if (eEngage >= 2) archetypes.push("engage");
     if (eSplit.length >= 1) archetypes.push("split");
   }
-  return { carries, splitters, aEngage, aCC, archetypes, eSplit,
+  const aArch = [];
+  if (allies.length >= 3) {
+    if (aNames.some(n => ENCHANTERS.has(n)) && carries.length) aArch.push("protect");
+    if (aEngage >= 2) aArch.push("engage");
+    if (splitters.length) aArch.push("split");
+    if (aNames.filter(n => POKE.has(n)).length >= 3) aArch.push("poke");
+    if (aNames.filter(n => DIVERS.has(n)).length >= 3) aArch.push("dive");
+  }
+  return { aCount: allies.length, eCount: enemies.length, carries, splitters, aEngage, aCC, archetypes, eSplit, aArch,
     noCarry: allies.length >= 3 && carries.length === 0,
     noEngage: allies.length >= 3 && aEngage === 0 && aCC <= 1,
     noSplit: allies.length >= 3 && splitters.length === 0 };
@@ -53,7 +61,19 @@ export function knowledgeAdjust(pick, k) {
     if (pick === "Elise") out.push([-4, "Sin engage aliado, cuesta forzar", "b"]);
   }
   if (k.noSplit && pick === "Gwen") out.push([6, "Nadie splitpushea: la side es tuya", "g"]);
+  if ((k.aCount ?? 9) <= 1 && (k.eCount ?? 9) <= 2) {
+    if (pick === "Xin Zhao" || pick === "Jarvan IV") out.push([6, "Pick ciego seguro", "g"]);
+    if (pick === "Gwen" || pick === "Elise") out.push([-6, "Es counterpick: guardalo para después", "b"]);
+    if (pick === "Ivern") out.push([-4, "Sin saber tu compo, Ivern es apuesta", "b"]);
+  }
   const arch = k.archetypes || [];
+  const aArch = k.aArch || [];
+  if (aArch.includes("protect") && pick === "Ivern") out.push([8, "Tu compo es protect: sos la segunda capa", "g"]);
+  if (aArch.includes("engage") && pick === "Jarvan IV") out.push([6, "Tu compo engagea: seguís la iniciación", "g"]);
+  if (aArch.includes("dive") && (pick === "Xin Zhao" || pick === "Jarvan IV")) out.push([6, "Tu compo divea con vos", "g"]);
+  if (aArch.includes("dive") && pick === "Ivern") out.push([-5, "Tu compo divea y te deja atrás", "b"]);
+  if (aArch.includes("poke") && pick === "Elise") out.push([5, "Poke aliado deja blanditos para tu pick", "g"]);
+  if (aArch.includes("poke") && pick === "Gwen") out.push([-5, "Tu compo pokea, no pelea de frente", "b"]);
   if (arch.includes("protect")) {
     if (pick === "Jarvan IV") out.push([8, "Vs protect-the-carry: tu R lo encierra igual", "g"]);
     if (pick === "Elise") out.push([-6, "Vs protect: nunca llegás al carry", "b"]);
