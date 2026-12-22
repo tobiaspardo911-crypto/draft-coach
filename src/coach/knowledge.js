@@ -11,6 +11,7 @@ const HYPER = new Set(["Jinx","Vayne","Kog'Maw","Aphelios","Zeri","Kayle","Smold
 const DIVERS = new Set(["Nocturne","Zed","Talon","Fizz","Akali","Katarina","Rengar","Kha'Zix","Diana","Camille","Vi","Naafiri","Locke","Briar","Hecarim","Master Yi","Ekko","Qiyana","Ambessa","Irelia","Yasuo","Yone","Wukong","Jarvan IV","Xin Zhao","Malphite","Amumu","Zac","Sejuani","Rakan","Alistar","Leona","Nautilus","Rell"]);
 const POKE = new Set(["Xerath","Ziggs","Lux","Vel'Koz","Hwei","Jayce","Ezreal","Corki","Anivia","Viktor","Mel","Varus","Caitlyn","Jhin","Nidalee","Ashe","Senna","Karma","Brand","Morgana","Zoe","Syndra"]);
 const ENCHANTERS = new Set(["Lulu","Janna","Karma","Milio","Seraphine","Sona","Yuumi","Nami","Soraka","Renata Glasc","Ivern","Taric"]);
+const SCALERS = new Set(["Kayle","Smolder","Kassadin","Vladimir","Vayne","Kog'Maw","Aurelion Sol","Veigar","Nasus","Jinx","Aphelios","Zeri","Sona","Azir","Viktor","Ryze","Senna","Yunara","Cho'Gath","Gangplank","Yasuo","Yone","Jax","Fiora","Camille","Kindred","Bel'Veth","Master Yi","Karthus","Orianna","Corki","Ezreal","Sivir","Xayah","Tristana","Twitch"]);
 const SPLITTERS = new Set(["Tryndamere","Fiora","Jax","Yorick","Camille","Irelia","Nasus","Kayle","Trundle","Darius","Garen","Illaoi","Aatrox","Ambessa","Zaahen","Yasuo","Yone"]);
 export function compKnowledge(allies, enemies) {
   const aNames = allies.map(c => c.name), eNames = enemies.map(c => c.name);
@@ -40,7 +41,9 @@ export function compKnowledge(allies, enemies) {
     if (aNames.filter(n => POKE.has(n)).length >= 3) aArch.push("poke");
     if (aNames.filter(n => DIVERS.has(n)).length >= 3) aArch.push("dive");
   }
-  return { aCount: allies.length, eCount: enemies.length, carries, splitters, aEngage, aCC, archetypes, eSplit, aArch,
+  const eScale = eNames.filter(n => SCALERS.has(n)).length;
+  const aScale = aNames.filter(n => SCALERS.has(n)).length;
+  return { eScale, aScale, aCount: allies.length, eCount: enemies.length, carries, splitters, aEngage, aCC, archetypes, eSplit, aArch,
     noCarry: allies.length >= 3 && carries.length === 0,
     noEngage: allies.length >= 3 && aEngage === 0 && aCC <= 1,
     noSplit: allies.length >= 3 && splitters.length === 0 };
@@ -65,6 +68,17 @@ export function knowledgeAdjust(pick, k) {
     if (pick === "Xin Zhao" || pick === "Jarvan IV") out.push([6, "Pick ciego seguro", "g"]);
     if (pick === "Gwen" || pick === "Elise") out.push([-6, "Es counterpick: guardalo para después", "b"]);
     if (pick === "Ivern") out.push([-4, "Sin saber tu compo, Ivern es apuesta", "b"]);
+  }
+  if ((k.eScale ?? 0) >= 2 && (k.aScale ?? 0) <= 1) {
+    if (pick === "Elise") out.push([7, "El rival escala: cerrá temprano con Elise", "g"]);
+    if (pick === "Xin Zhao") out.push([6, "El rival escala: tempo temprano", "g"]);
+    if (pick === "Jarvan IV") out.push([4, "El rival escala: forzá objetivos temprano", "g"]);
+    if (pick === "Gwen") out.push([-5, "Escalás, pero ellos escalan más", "b"]);
+  }
+  if ((k.aScale ?? 0) >= 2 && (k.eScale ?? 0) <= 1) {
+    if (pick === "Ivern") out.push([6, "Tu equipo escala más: protegé y esperá", "g"]);
+    if (pick === "Gwen") out.push([6, "Tu equipo escala más: jugá a late", "g"]);
+    if (pick === "Elise") out.push([-7, "Tu equipo escala y Elise cae", "b"]);
   }
   const arch = k.archetypes || [];
   const aArch = k.aArch || [];
