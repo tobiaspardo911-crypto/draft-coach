@@ -70,7 +70,7 @@ export function knowledgeAdjust(pick, k) {
     if (pick === "Xin Zhao" || pick === "Jarvan IV") out.push([6, "Pick ciego seguro", "g"]);
     if (pick === "Gwen" || pick === "Elise") out.push([-6, "Es counterpick: guardalo para después", "b"]);
     if (pick === "Ivern" && !(k.carries||[]).length) out.push([-4, "Sin saber tu compo, Ivern es apuesta", "b"]);
-    if (pick === "Ivern" && (k.carries||[]).length) out.push([4, "Carry confirmado (" + k.carries[0] + "): Ivern ya tiene a quien potenciar", "g"]);
+    if (pick === "Ivern" && (k.carries||[]).length) out.push([2, "Carry confirmado (" + k.carries[0] + "): Ivern ya tiene a quien potenciar", "g"]);
   }
   if ((k.eScale ?? 0) >= 2 && (k.aScale ?? 0) <= 1) {
     if (pick === "Elise") out.push([7, "El rival escala: cerrá temprano con Elise", "g"]);

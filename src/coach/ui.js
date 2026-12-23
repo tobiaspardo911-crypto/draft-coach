@@ -511,7 +511,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       if (fAD) {
         const m = { "Elise": 22, "Gwen": 22, "Ivern": 4, "Jarvan IV": -4, "Xin Zhao": -2 }[p.name];
         addAl(m, m > 10 ? "Equipo full AD → suma daño mágico" : m < 0 ? "Suma otro AD a equipo full AD" : "", m > 0 ? "g" : "b");
-      } else if (heavyAllyAP) {
+      } else if (aO.length === 2 && aAP === 0 && aAD === 2) { const m = { "Elise": 8, "Gwen": 8, "Ivern": 2, "Jarvan IV": -2, "Xin Zhao": -1 }[p.name]; addAl(m, m > 0 ? "Van 2 AD: anticipá daño mágico" : "", m > 0 ? "g" : "b"); } else if (heavyAllyAP) {
         const m = { "Jarvan IV": 8, "Xin Zhao": 8, "Ivern": 2, "Elise": -12, "Gwen": -10 }[p.name];
         addAl(m, m > 5 ? "Balancea AD ante 3+ AP aliados" : m < 0 ? "Ya sobra AP en tu team" : "", m > 0 ? "g" : "b");
       }
