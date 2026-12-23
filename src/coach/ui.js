@@ -481,7 +481,9 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
 
       if (mu[p.name]) {
         const [d, t] = mu[p.name];
-        const capD = Math.max(-18, Math.min(18, d));
+        const gm = /\((\d+)g\)/.exec(t);
+                const dShrink = (gm && /tuyo/i.test(t)) ? d * (+gm[1]) / (+gm[1] + 10) : d;
+                const capD = Math.round(Math.max(-18, Math.min(18, dShrink)));
         addJg(capD, "JG vs " + ej + ": " + t, d >= 0 ? "g" : "b", [ej]);
         if (d < -10 && ej) { const ct = COUNTERTIP[p.name + "|" + ej]; if (ct) rs.push({ t: ct, c: "i", ch: [ej], ct: true }); }
       } else if (ej) {
