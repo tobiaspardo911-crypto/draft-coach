@@ -11,13 +11,23 @@ import { buildPlan } from "./build.js";
 import { compKnowledge, knowledgeAdjust, banAdjust } from "./knowledge.js";
 import { SHELL } from "./shell.js";
 
-const TUYO_META = { "Ivern|enchanter": 52.7, "Jarvan IV|bruiser": 62.3, "Jarvan IV|leth": 55.1, "Xin Zhao|ad": 60.2, "Elise|ap": 57.0, "Elise|ms": 51.0, "Gwen|tank": 56.8, "Gwen|burst": 56.3, "Gwen|sr": 52.5 };
+const TUYO_META = Object.fromEntries(Object.entries(BUILD_MARGINS).flatMap(([champ, arr]) => {
+  const best = new Map();
+  for (const b of arr) {
+    if (b.who !== "meta" || b.id === "x") continue;
+    const gm = /([\d.,]+)\s*(k)?\s*g\b/.exec(b.src || "");
+    const games = gm ? parseFloat(gm[1].replace(",", "")) * (gm[2] ? 1000 : 1) : 0;
+    const cur = best.get(b.id);
+    if (!cur || games > cur.games) best.set(b.id, { wr: b.wr, games });
+  }
+  return [...best.entries()].map(([id, v]) => [champ + "|" + id, v.wr]);
+}));
 const barPct = wr => Math.max(4, Math.min(100, (wr - 38) * 3.2));
 const MELEE_DUELERS = new Set(["Trundle","Olaf","Warwick","Volibear","Briar","Lee Sin","Viego","Mordekaiser","Darius","Sett","Aatrox","Sejuani","Udyr","Jax","Wukong"]);
 const SLOW_ALLIES = new Set(["Ashe","Jhin","Nami","Braum","Seraphine","Lux","Anivia","Zilean","Gangplank","Miss Fortune","Sejuani","Nasus","Yuumi","Thresh"]);
 
 export function initCoach(root) {
-  root.innerHTML = SHELL;
+  root.innerHTML = SHELL.split('26.24').join(PATCH);
 
   let DD = DD_FALLBACK;
   const LIVE_ITEMS = {};
@@ -139,8 +149,8 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     if (f.includes("S") && !f.includes("T") && !f.includes("F")) o.push('<span class="t">Blandito</span>');
     if (f.includes("J")) o.push('<span class="t jg">JG</span>');
     if (NEWCH.has(c.name)) o.push('<span class="t nw">Nuevo</span>');
-    if (BUFF24.some(x => x[0] === c.name)) o.push('<span class="t up">↑26.24</span>');
-    else if (NERF24.some(x => x[0] === c.name)) o.push('<span class="t dn">↓26.24</span>');
+    if (BUFF24.some(x => x[0] === c.name)) o.push('<span class="t up">↑' + PATCH + '</span>');
+    else if (NERF24.some(x => x[0] === c.name)) o.push('<span class="t dn">↓' + PATCH + '</span>');
     return o.slice(0, lim).join("");
   };
 
@@ -836,7 +846,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       const _alt = META_TIER.filter(([n]) => !S.a.includes(n) && !S.e.includes(n) && !S.b.has(n)).slice(0, 3);
       let _altHtml = "";
       if (_alt.length) {
-        _altHtml = '<div class="hbody"><div class="sbox"><span class="sttl blue">Pool agotado — alternativas fuera del pool</span><div class="sub" style="margin:5px 0 8px">Ninguno de tus 5 champs está disponible. Estos son meta 26.24 y no están tomados:</div>'
+        _altHtml = '<div class="hbody"><div class="sbox"><span class="sttl blue">Pool agotado — alternativas fuera del pool</span><div class="sub" style="margin:5px 0 8px">Ninguno de tus 5 champs está disponible. Estos son meta ' + PATCH + ' y no están tomados:</div>'
           + _alt.map(([n, wr, desc]) => '<div class="rrow" style="grid-template-columns:32px 1fr auto;cursor:default;margin-top:5px;padding:7px 10px">' + av(n, "sm") + '<span style="min-width:0"><span class="rname">' + n + '</span><span class="rmeta">' + desc + '</span></span><span class="rscore" style="color:#86efac">' + wr + '</span></div>').join("")
           + '<div class="note" style="margin-top:8px">Para sumar alguno a tu pool: agregalo a POOL en data.js (necesita base, badge, modes, prof).</div></div></div>';
       }
@@ -883,7 +893,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     }).join("");
 
     const metaItems = META_ITEMS[sh.p.name]
-      ? '<div class="shrow"><span class="shc">Ítems meta 26.24:</span><span class="shc" style="color:#93c5fd">' + META_ITEMS[sh.p.name] + "</span></div>" : "";
+      ? '<div class="shrow"><span class="shc">Ítems meta ' + PATCH + ':</span><span class="shc" style="color:#93c5fd">' + META_ITEMS[sh.p.name] + "</span></div>" : "";
 
     wc.innerHTML =
       '<div class="hban">' + spl(sh.p.key)
@@ -1724,7 +1734,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       return '<div class="bm-row"><div class="bm-meta"><span>' + m.lb + '</span><span><b style="color:' + m.col + '">' + m.wr + '%</b> <span class="src">' + m.who + " · " + m.src + logTxt + '</span></span></div><div class="bm-bar" style="position:relative"><div class="bm-fill" style="width:' + barPct(m.wr) + '%;background:' + m.col + '"></div>' + tick + "</div></div>";
     }).join("");
     const metaItems = META_ITEMS[sh.p.name]
-      ? '<div class="shrow" style="margin-top:6px;padding-top:6px;border-top:1px solid var(--bd)"><span class="shc">Ítems meta 26.24:</span><span class="shc" style="color:#93c5fd">' + META_ITEMS[sh.p.name] + '</span></div>' : "";
+      ? '<div class="shrow" style="margin-top:6px;padding-top:6px;border-top:1px solid var(--bd)"><span class="shc">Ítems meta ' + PATCH + ':</span><span class="shc" style="color:#93c5fd">' + META_ITEMS[sh.p.name] + '</span></div>' : "";
 
     const marginsBox = document.createElement("div");
     marginsBox.className = "sbox";
@@ -1842,7 +1852,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       return '<div class="bm-row"><div class="bm-meta"><span>' + m.lb + '</span><span><b style="color:' + m.col + '">' + m.wr + '%</b> <span class="src">' + m.who + " · " + m.src + logTxt + '</span></span></div><div class="bm-bar" style="position:relative"><div class="bm-fill" style="width:' + barPct(m.wr) + '%;background:' + m.col + '"></div>' + tick + "</div></div>";
     }).join("");
     const metaItems = META_ITEMS[sh.p.name]
-      ? '<div class="shrow"><span class="shc">Ítems meta 26.24:</span><span class="shc" style="color:#93c5fd">' + META_ITEMS[sh.p.name] + '</span></div>' : "";
+      ? '<div class="shrow"><span class="shc">Ítems meta ' + PATCH + ':</span><span class="shc" style="color:#93c5fd">' + META_ITEMS[sh.p.name] + '</span></div>' : "";
 
     const marginsBox = document.createElement("div");
     marginsBox.className = "sbox";
@@ -2208,7 +2218,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
   }
 
   function copyReport() {
-    const lines = ["# Resumen TOVIONICA#OKAMI (Tracker 30g · patch 26.24)", ""];
+    const lines = ["# Resumen TOVIONICA#OKAMI (Tracker 30g · patch " + PATCH + ")", ""];
     Object.entries(trk).forEach(([c, [w, l]]) => { const n = w + l; if (n) lines.push("- **" + c + "**: " + w + "W–" + l + "L (" + Math.round((w / n) * 100) + "%)"); });
     if (log.length) {
       lines.push("", "## Últimas partidas registradas");
