@@ -162,6 +162,10 @@ export const META_ITEMS = {
 
 /* ── Matchups auditados (tuyo + OP.GG/Blitz/Mobalytics 26.24) ─ */
 export const MU = {
+  "Ekko":{"Ivern":[2,"Escudo frena su burst"],"Jarvan IV":[4,"Tu R lo encierra, su R lo salva"],"Xin Zhao":[2,"Duelo parejo, cuidá su W"],"Elise":[2,"Burst antes de su R"],"Gwen":[0,"Parejo, escalan los dos"]},
+  "Sylas":{"Ivern":[4,"Tu R no le sirve tanto"],"Jarvan IV":[0,"Te roba la R, ojo"],"Xin Zhao":[-2,"Se cura en el duelo"],"Elise":[2,"Burst + cortacuras"],"Gwen":[2,"True dmg, cortacuras"]},
+  "Taliyah":{"Ivern":[0,"Su E castiga tu Q"],"Jarvan IV":[-4,"Su E corta tu E+Q"],"Xin Zhao":[-4,"Su E corta tu entrada"],"Elise":[2,"Cocoon antes de su combo"],"Gwen":[-2,"Te kitea con E"]},
+  "Naafiri":{"Ivern":[2,"Q corta su entrada"],"Jarvan IV":[4,"Tu R la encierra"],"Xin Zhao":[2,"Aguantás su burst"],"Elise":[4,"Cocoon a sus perros"],"Gwen":[0,"Parejo, W vs su R"]},
   "Vi":{"Ivern":[2,"Escudo vs su R, Q corta su Q"],"Jarvan IV":[2,"Parejo, peel con E+Q"],"Xin Zhao":[-4,"Su R te lockea"],"Elise":[4,"Cocoon corta su Q"],"Gwen":[2,"W esquiva su R, escalás"]},
   "Rek'Sai":{"Ivern":[-2,"Invade temprano, cuidá a Daisy"],"Jarvan IV":[2,"CC contra su burrow"],"Xin Zhao":[2,"Duelo parejo early"],"Elise":[2,"Burst antes de que escale"],"Gwen":[-4,"Te invade antes de 2 ítems"]},
   "Master Yi":{"Ivern":[20,"Tuyo: 64.7% (17g)"],"Jarvan IV":[-18,"Tuyo: 41.2% (17g) · EVITAR"],"Xin Zhao":[-4,"Meta Plata: Yi 51.6%"],"Elise":[14,"Meta: 55.7% (1.3k g)"],"Gwen":[-6,"Riesgo si escala"]},
