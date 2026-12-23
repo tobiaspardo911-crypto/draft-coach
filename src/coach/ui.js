@@ -564,7 +564,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       }
       if (hCC) {
         const m = { "Jarvan IV": 6, "Xin Zhao": 4, "Ivern": 0, "Elise": -8, "Gwen": -2 }[p.name];
-        if (m) addEn(m, p.name === "Elise" ? eCC + " CC frenan a Elise" : eCC + " CC → Bruiser con Tenacidad", m > 0 ? "g" : "b");
+        if (m) addEn(m, p.name === "Elise" ? eCC + " CC frenan a Elise" : p.name === "Gwen" ? eCC + " CC frenan tu entrada" : eCC + " CC → Bruiser con Tenacidad", m > 0 ? "g" : "b");
       }
       if (eAntiDash) {
         if (p.name === "Jarvan IV") addEn(-7, "Corta tu E+Q al vuelo", "b", eAntiDashList);
