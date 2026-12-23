@@ -328,8 +328,8 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
   }
 
   function analyze(includeMySlot = false) {
-    const aO = S.a.map(n => CMAP[n]).sort((x, y) => x.name.localeCompare(y.name));
-    const eO = S.e.map(n => CMAP[n]).sort((x, y) => x.name.localeCompare(y.name));
+    const aO = S.a.map(n => CMAP[n]).filter(Boolean).sort((x, y) => x.name.localeCompare(y.name));
+    const eO = S.e.map(n => CMAP[n]).filter(Boolean).sort((x, y) => x.name.localeCompare(y.name));
     const jC = eO.filter(c => c.flags.includes("J")).map(c => c.name)
       .sort((a, b) => (jgRank(a) - jgRank(b)) || ((MU[a] ? 0 : 1) - (MU[b] ? 0 : 1)) || a.localeCompare(b));
     const ej = (S.jg && S.e.includes(S.jg)) ? S.jg : (jC.length ? jC[0] : null);
