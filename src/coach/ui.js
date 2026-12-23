@@ -773,8 +773,8 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         sc += Math.round(dmg);
         if (best && best[1] >= 10) { sc -= 3; rs.push({ t: "Tu " + best[0] + " lo counterea (+" + best[1] + ")", c: "good" }); }
         if (worst && worst[1] <= -8 && MU[n] && MU[n][worst[0]]) { rs.push({ t: "Counter de tu " + worst[0] + " (" + MU[n][worst[0]][1] + ")", c: "bad" }); }
-        if ((!intent || intent === "Ivern") && (n === "Blitzcrank" || n === "Rell")) { sc += 6; rs.push({ t: "Rompe el escudo de Ivern", c: "bad" }); }
-        if ((!intent || intent === "Ivern") && n === "Mordekaiser") { sc += 4; rs.push({ t: "Su R te deja sin Daisy", c: "bad" }); }
+        if ((!intent || intent === "Ivern") && (n === "Blitzcrank" || n === "Rell")) { sc += intent ? 6 : 2; rs.push({ t: "Rompe el escudo de Ivern", c: "bad" }); }
+        if ((!intent || intent === "Ivern") && n === "Mordekaiser") { sc += intent ? 4 : 1; rs.push({ t: "Su R te deja sin Daisy", c: "bad" }); }
         const ba = banAdjust(n, allies); if (ba.sc) { sc += Math.min(8, ba.sc); ba.rs.forEach(t2 => rs.push({ t: t2, c: "bad" })); }
         return { n, sc, rs };
       }).sort((a,b) => b.sc - a.sc);
