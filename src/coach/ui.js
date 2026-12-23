@@ -1496,7 +1496,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     const grid = document.createElement("div");
     grid.className = "pick-recs-grid";
 
-    (phase === "ban" ? banRanked().map(x => ({ p: { name: x.n, color: "#fca5a5" }, sc: x.sc, rs: x.rs })) : list).slice(0, phase === "ban" ? 5 : 3).forEach((it2, i) => {
+    (phase === "ban" ? banRanked().filter(x => x.sc > 0).map(x => ({ p: { name: x.n, color: "#fca5a5" }, sc: x.sc, rs: x.rs })) : list).slice(0, phase === "ban" ? 5 : 3).forEach((it2, i) => {
       const card = document.createElement("div");
       card.className = "pick-rec" + (i === 0 ? " top" : "") + (phase === "ban" ? " ban-rec" : "");
       const c = CMAP[it2.p.name];
