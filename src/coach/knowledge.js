@@ -109,7 +109,11 @@ export function knowledgeAdjust(pick, k) {
     if (pick === "Gwen") out.push([-5, "Te fuerzan peleas antes de escalar", "b"]);
   }
   if (arch.includes("dive")) {
+    if (pick === "Ivern") out.push([4, "Vs dive: escudo y raiz para frenar al que entra", "g"]);
     if (pick === "Xin Zhao") out.push([3, "Tu R expulsa a los divers", "g"]);
+    if (pick === "Jarvan IV") out.push([2, "Vs dive: tu E-Q corta la entrada", "g"]);
+    if (pick === "Gwen") out.push([-3, "Vs dive: te entran antes de escalar", "b"]);
+    if (pick === "Elise") out.push([-4, "Vs dive: sin peel propio, te borran", "b"]);
   }
   if (arch.includes("poke")) {
     if (pick === "Elise") out.push([-5, "Vs poke: te desgastan antes del pick", "b"]);
