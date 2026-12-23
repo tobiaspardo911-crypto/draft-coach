@@ -52,7 +52,7 @@ export function initCoach(root) {
           }
         });
       }
-      if (S.view === "draft") renderResult();
+      if (S.view === "draft") renderDraft();
     });
   }
 
@@ -428,7 +428,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     if (_arch.includes("dive")) _plan.push("peel a tu carry, guardá CC para el dive");
     if (_arch.includes("engage")) _plan.push("aguanta su engage, pelea en el contraataque");
     if (_ck.noCarry) _plan.push("sin carry confiable: jugá para vos");
-    setTimeout(() => { const _sub = root.querySelector(".pick-recs-title"); if (_sub && _plan.length && !_sub.querySelector('.plan-line')) _sub.innerHTML += '<div class="plan-line" style="margin-top:4px;color:#f5b942;font-weight:600">Plan: ' + _plan.join(" · ") + '</div>'; }, 60);
+    clearTimeout(window.__planT); window.__planT = setTimeout(() => { const _sub = root.querySelector(".pick-recs-title"); if (_sub && _plan.length && !_sub.querySelector('.plan-line')) _sub.innerHTML += '<div class="plan-line" style="margin-top:4px;color:#f5b942;font-weight:600">Plan: ' + _plan.join(" · ") + '</div>'; }, 60);
     if (rad) {
       if (aO.length + eO.length === 0) {
         rad.innerHTML = '<div class="sub" style="text-align:center">Cargá aliados y rivales para ver el Radar 5v5 en vivo</div>';
@@ -1146,7 +1146,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     for (let i = 9; i >= 0; i--) if (S.board[i].champ) return i;
     return -1;
   }
-  const BAN_ORDER = PICK_ORDER;
+  const BAN_ORDER = ["blue","red","blue","red","blue","red","blue","red","blue","red"]; // bans alternan, no serpiente
   function simBanIndicesFor(side) {
     return [0,1,2,3,4,5,6,7,8,9].filter(i => BAN_ORDER[i] === side);
   }
