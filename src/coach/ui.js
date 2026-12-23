@@ -1466,9 +1466,19 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       Object.keys(MU).forEach(n => { if (!cand.has(n)) cand.set(n,{wr:50,t:"Jungla rival"}); });
       ["Blitzcrank","Rell","Mordekaiser"].forEach(n => { if (!cand.has(n)) cand.set(n,{wr:50,t:"Counter de tu pool"}); });
       return [...cand.entries()].filter(([n]) => !POOL[n] && !S.bans.includes(n)).map(([n,{wr,t}]) => {
-        let sc = Math.round((wr - 50) * 4); const rs = [{ t: t, c: "bad" }];
-        const mu = MU[n] ? Object.entries(MU[n]).sort((a,b) => a[1][0] - b[1][0])[0] : null;
-        if (mu && mu[1][0] <= -10) { sc += Math.round(-mu[1][0] / 2); rs.push({ t: "Counter de tu " + mu[0] + " (" + mu[1][1] + ")", c: "bad" }); }
+        let sc = Math.round((wr - 50) * 2); const rs = [{ t: t, c: "bad" }]; // ban v2: meta x2 + dano ponderado al pool - respuesta
+        const poolNames = Object.keys(POOL);
+        const wTot = poolNames.reduce((a,p) => a + Math.max(1, Math.round(50 + (POOL[p].base - 50) * 0.6) - 40), 0);
+        let dmg = 0; let worst = null; let best = null;
+        for (const p of poolNames) { const e = MU[n] && MU[n][p]; let m = 0;
+          if (e) { const gm = /\((\d+)g\)/.exec(e[1]); const d = (gm && /tuyo/i.test(e[1])) ? e[0] * (+gm[1]) / (+gm[1] + 10) : e[0]; m = Math.round(Math.max(-18, Math.min(18, d))); }
+          const w = Math.max(1, Math.round(50 + (POOL[p].base - 50) * 0.6) - 40) / wTot;
+          if (m < 0) dmg += w * (-m);
+          if (!worst || m < worst[1]) worst = [p, m];
+          if (!best || m > best[1]) best = [p, m]; }
+        sc += Math.round(dmg);
+        if (best && best[1] >= 10) { sc -= 3; rs.push({ t: "Tu " + best[0] + " lo counterea (+" + best[1] + ")", c: "good" }); }
+        if (worst && worst[1] <= -8 && MU[n] && MU[n][worst[0]]) { rs.push({ t: "Counter de tu " + worst[0] + " (" + MU[n][worst[0]][1] + ")", c: "bad" }); }
         if (n === "Blitzcrank" || n === "Rell") { sc += 6; rs.push({ t: "Rompe el escudo de Ivern", c: "bad" }); }
         if (n === "Mordekaiser") { sc += 4; rs.push({ t: "Su R te deja sin Daisy", c: "bad" }); }
         return { p: { name: n, color: "#fca5a5" }, sc, rs };
