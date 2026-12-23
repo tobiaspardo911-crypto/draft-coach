@@ -1466,7 +1466,9 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     const phase = simGetPhase();
     const nextPickIdx = simGetNextPickIdx();
     const isPickPhase = phase === "pick";
-    const isMyTurn = isPickPhase && nextPickIdx !== -1 && PICK_ORDER[nextPickIdx] === S.side;
+    const myChamp = (S.mySlot !== null && S.board[S.mySlot]) ? S.board[S.mySlot].champ : null;
+    const isAllyTurn = isPickPhase && nextPickIdx !== -1 && PICK_ORDER[nextPickIdx] === S.side && S.mySlot !== null && S.mySlot !== nextPickIdx && !myChamp;
+    const isMyTurn = isPickPhase && nextPickIdx !== -1 && PICK_ORDER[nextPickIdx] === S.side && !myChamp && (S.mySlot === null || S.mySlot === nextPickIdx);
     const isRivalTurn = isPickPhase && nextPickIdx !== -1 && PICK_ORDER[nextPickIdx] !== S.side;
 
     const header = document.createElement("div");
@@ -1475,6 +1477,8 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     if (phase === "ban") hdrSub = "Terminá la fase de bans primero — las picks se habilitan después.";
     else if (phase === "done") hdrSub = "Draft completo.";
     else if (isMyTurn) hdrSub = "Es tu turno — elegí uno de los picks sugeridos para tu equipo.";
+    else if (myChamp) hdrSub = "Ya pickeaste " + myChamp + " — seguí simulando el draft o pasá a runas.";
+    else if (isAllyTurn) hdrSub = "Turno de un aliado — simulá su pick arriba.";
     else if (isRivalTurn) hdrSub = "Es turno del rival — elegí un campeón para simular su pick.";
     else hdrSub = "Esperá tu turno.";
     header.innerHTML = '<div class="pick-recs-title">' + (phase === "ban" ? 'Bans <span>recomendados</span>' : 'Recomendaci\u00f3n <span>del draft</span>') + '</div>'
@@ -1505,7 +1509,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         + '</div>'
         + '<div class="pick-rec-reasons">' + reasonsHtml + '</div>'
         + '<div class="pick-rec-foot"><button class="pick-rec-btn" data-rec-pick="' + it2.p.name + '">'
-        +   (isMyTurn ? "★ Pickear para tu equipo →" : isRivalTurn ? "Turno rival — elegí arriba" : (phase === "ban" ? "\u2715 Banear" : "Draft completo"))
+        +   (myChamp ? "Ya pickeaste " + myChamp : isAllyTurn ? "Turno aliado — elegí arriba" : isMyTurn ? "★ Pickear para tu equipo →" : isRivalTurn ? "Turno rival — elegí arriba" : (phase === "ban" ? "\u2715 Banear" : "Draft completo"))
         + '</button></div>';
       const btn = card.querySelector("[data-rec-pick]");
       if (phase === "ban") {
