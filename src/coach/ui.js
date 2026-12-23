@@ -759,7 +759,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       Object.keys(MU).forEach(n => { if (!cand.has(n)) cand.set(n,{wr:50,t:"Jungla rival"}); });
       ["Blitzcrank","Rell","Mordekaiser"].forEach(n => { if (!cand.has(n)) cand.set(n,{wr:50,t:"Counter de tu pool"}); });
       ["Zed","Fizz","Akali","Katarina","Malphite","Leona","Nautilus","Alistar","Rakan","Camille","Naafiri","Qiyana","Ekko"].forEach(n => { if (!cand.has(n)) cand.set(n,{wr:50,t:"Amenaza a tu compo"}); });
-      return [...cand.entries()].filter(([n]) => (intent ? n !== intent : !POOL[n]) && !S.bans.includes(n) && !S.a.includes(n) && !S.e.includes(n)).map(([n,{wr,t}]) => {
+      return [...cand.entries()].filter(([n]) => !POOL[n] && !S.bans.includes(n) && !S.a.includes(n) && !S.e.includes(n)).map(([n,{wr,t}]) => {
         let sc = Math.round((wr - 50) * 2); const rs = [{ t: t, c: "bad" }];
         const poolNames = Object.keys(POOL);
         const wTot = poolNames.reduce((a,p) => a + Math.max(1, Math.round(50 + (POOL[p].base - 50) * 0.6) - 40), 0);
