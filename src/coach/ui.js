@@ -1367,7 +1367,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         S.mySlot = null; S.step = 0;
         syncBoardToAE();
         S.armedSlot = null; S.banTarget = null;
-        S.mode = "ally";
+        S.mode = "ally"; S.banSide = null;
         renderDraft(); return;
       }
       const rmBtn = ev.target.closest("[data-rm-pick]");
@@ -2268,7 +2268,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
   }
 
   function resetDraft() {
-    S.a = []; S.e = []; S.b.clear(); S.bans = Array(10).fill(null); S.board = Array(10).fill(null).map(() => ({ champ: null })); S.mySlot = null; S.step = 0; S.jg = null; S.intent = null; S.pv = null; S.bo = {}; S.armedSlot = null; S.banTarget = null; S.simQuery = ""; S.skipBans = false;
+    S.a = []; S.e = []; S.b.clear(); S.bans = Array(10).fill(null); S.board = Array(10).fill(null).map(() => ({ champ: null })); S.mySlot = null; S.step = 0; S.jg = null; S.intent = null; S.banSide = null; S.pv = null; S.bo = {}; S.armedSlot = null; S.banTarget = null; S.simQuery = ""; S.skipBans = false;
     clrS(); setMode("ally"); renderDraft();
   }
 
@@ -2304,7 +2304,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       }
     }
     syncBoardToAE();
-    S.armedSlot = null; S.banTarget = null; S.jg = null; S.pv = null; S.bo = {}; S.step = 0; S.intent = null; S.skipBans = false; S.simQuery = "";
+    S.armedSlot = null; S.banTarget = null; S.jg = null; S.pv = null; S.bo = {}; S.step = 0; S.intent = null; S.skipBans = false; S.banSide = null; S.simQuery = "";
     renderDraft();
   }
 
