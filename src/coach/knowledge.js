@@ -8,7 +8,7 @@ export const POOL_KNOWLEDGE = {
   "Elise":      { engage:2, peel:1, pick:5, split:1, teamfight:2, early:5, scaling:1, selfReliant:3, needsCarry:1, antiDive:1 }
 };
 const HYPER = new Set(["Jinx","Vayne","Kog'Maw","Aphelios","Zeri","Kayle","Smolder","Yunara","Twitch","Kai'Sa","Tristana","Xayah","Sivir","Ashe","Yasuo","Yone","Jax","Irelia","Camille","Fiora","Aatrox","Darius","Renekton","Ambessa","Katarina","Akali","Sylas","Vladimir","Kassadin","Azir","Viktor","Ryze","Aurelion Sol","Veigar","Nasus","Senna","Jhin","Draven","Samira","Nilah","Lucian","Caitlyn","Ezreal","Miss Fortune","Orianna","Rumble","Brand","Syndra","Ahri","Taliyah","Karthus","Ziggs","Xerath","Vel'Koz","Hwei","Anivia","Cassiopeia"]);
-const DIVERS = new Set(["Nocturne","Zed","Talon","Fizz","Akali","Katarina","Rengar","Kha'Zix","Diana","Camille","Vi","Naafiri","Locke","Briar","Hecarim","Master Yi","Ekko","Qiyana","Ambessa","Irelia","Yasuo","Yone","Wukong","Jarvan IV","Xin Zhao","Malphite","Amumu","Zac","Sejuani","Rakan","Alistar","Leona","Nautilus","Rell"]);
+const DIVERS = new Set(["Nocturne","Zed","Talon","Fizz","Akali","Katarina","Rengar","Kha'Zix","Diana","Camille","Vi","Naafiri","Locke","Briar","Hecarim","Master Yi","Ekko","Qiyana","Ambessa","Irelia","Yasuo","Yone","Wukong","Jarvan IV","Xin Zhao","Malphite","Amumu","Zac","Sejuani","Rakan","Alistar","Leona","Nautilus","Rell","Samira","Pyke"]);
 const POKE = new Set(["Xerath","Ziggs","Lux","Vel'Koz","Hwei","Jayce","Ezreal","Corki","Anivia","Viktor","Mel","Varus","Caitlyn","Jhin","Nidalee","Ashe","Senna","Karma","Brand","Morgana","Zoe","Syndra"]);
 const ENCHANTERS = new Set(["Lulu","Janna","Karma","Milio","Seraphine","Sona","Yuumi","Nami","Soraka","Renata Glasc","Ivern","Taric"]);
 const SCALERS = new Set(["Kayle","Smolder","Kassadin","Vladimir","Vayne","Kog'Maw","Aurelion Sol","Veigar","Nasus","Jinx","Aphelios","Zeri","Sona","Azir","Viktor","Ryze","Senna","Yunara","Cho'Gath","Gangplank","Yasuo","Yone","Jax","Fiora","Camille","Kindred","Bel'Veth","Master Yi","Karthus","Orianna","Corki","Ezreal","Sivir","Xayah","Tristana","Twitch"]);
@@ -31,13 +31,13 @@ export function compKnowledge(allies, enemies) {
   if (enemies.length >= 3) {
     if (eDivers.length >= 3) archetypes.push("dive");
     if (ePoke.length >= 3) archetypes.push("poke");
-    if (eEnchant.length >= 1 && eNames.some(n => PROTECT_CARRY.has(n))) archetypes.push("protect");
+    if ((eEnchant.length >= 1 || eNames.some(n => n === "Braum" || n === "Tahm Kench")) && eNames.some(n => PROTECT_CARRY.has(n))) archetypes.push("protect");
     if (eEngage >= 2) archetypes.push("engage");
     if (eSplit.length >= 1) archetypes.push("split");
   }
   const aArch = [];
   if (allies.length >= 3) {
-    if (aNames.some(n => ENCHANTERS.has(n)) && aNames.some(n => PROTECT_CARRY.has(n))) aArch.push("protect");
+    if (aNames.some(n => ENCHANTERS.has(n) || n === "Braum" || n === "Tahm Kench") && aNames.some(n => PROTECT_CARRY.has(n))) aArch.push("protect");
     if (aEngage >= 2) aArch.push("engage");
     if (splitters.length) aArch.push("split");
     if (aNames.filter(n => POKE.has(n)).length >= 3) aArch.push("poke");
