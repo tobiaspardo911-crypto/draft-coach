@@ -1375,7 +1375,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         const idx = parseInt(rmBtn.dataset.rmPick, 10);
         if (idx === lastPickIdx) {
           const ch = S.board[idx].champ;
-          if (ch) { S.board[idx].champ = null; S.b.delete(ch); syncBoardToAE(); }
+          if (ch) { S.board[idx].champ = null; S.b.delete(ch); if (S.mySlot === idx) S.step = 0; S.pv = null; S.bo = {}; /*rmPickLimpia*/ syncBoardToAE(); }
           S.armedSlot = null;
           renderDraft();
         }
@@ -1385,6 +1385,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       if (starBtn) {
         const idx = parseInt(starBtn.dataset.starPick, 10);
         S.mySlot = (S.mySlot === idx) ? null : idx;
+        if (S.mySlot === null) S.step = 0; S.pv = null; S.bo = {};
         syncBoardToAE();
         renderDraft(); return;
       }
@@ -1412,6 +1413,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
             const ch = S.board[idx].champ;
             S.board[idx].champ = null;
             S.b.delete(ch);
+            if (S.mySlot === idx) S.step = 0; S.pv = null; S.bo = {};
             syncBoardToAE();
             S.armedSlot = null;
           }
