@@ -216,9 +216,9 @@ export const MU = {
   "Locke":{"Ivern":[2,"Escudo · nuevo en 26.13"],"Jarvan IV":[2,"CC"],"Xin Zhao":[-8,"Blitz: counter difícil de Xin"],"Elise":[18,"Meta: 59.3%!"],"Gwen":[0,"W"]},
   "Cho'Gath":{"Ivern":[2,"Peel"],"Jarvan IV":[-4,"Cierre"],"Xin Zhao":[2,"BC"],"Elise":[-6,"HP"],"Gwen":[16,"Meta: 56.6%"]},
   "Dr. Mundo":{"Ivern":[4,"Peel"],"Jarvan IV":[2,"Antiheal"],"Xin Zhao":[-12,"Winrate.gg: 44.9% (2.7k)"],"Elise":[-6,"HP"],"Gwen":[16,"Meta: 56.1%"]},
-  "Elise":{"Ivern":[-4,"Winrate.gg: 48.1% (1.8k)"],"Jarvan IV":[-8,"Meta: Elise 51.8–56.6%"],"Xin Zhao":[2,"Early"],"Gwen":[-4,"Winrate.gg: 47.9% (1.7k)"]},
+  "Elise":{"Ivern":[-4,"Winrate.gg: 48.1% (1.8k)"],"Jarvan IV":[-8,"Meta: Elise 51.8–56.6%"],"Xin Zhao":[-4,"Cocoon + kite te frena"],"Gwen":[-4,"Winrate.gg: 47.9% (1.7k)"]},
   "Gwen":{"Ivern":[14,"Meta: 58.0%"],"Jarvan IV":[0,"Parejo"],"Xin Zhao":[2,"Early"],"Elise":[6,"Winrate.gg: 52.1% (1.7k)"]},
-  "Ivern":{"Jarvan IV":[4,"Meta: 51%"],"Xin Zhao":[-12,"Meta: Xin 44.1%"],"Elise":[4,"Winrate.gg: 51.9%"],"Gwen":[-12,"Meta: Gwen 44.1%"]}
+  "Ivern":{"Jarvan IV":[4,"Meta: 51%"],"Xin Zhao":[12,"Inverso tuyo: tu Ivern 23.1% vs Xin (13g)"],"Elise":[4,"Winrate.gg: 51.9%"],"Gwen":[-12,"Meta: Gwen 44.1%"]}
 };
 
 /* ── Tu pool ─────────────────────────────────────────────────── */

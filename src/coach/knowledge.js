@@ -8,6 +8,7 @@ export const POOL_KNOWLEDGE = {
   "Elise":      { engage:2, peel:1, pick:5, split:1, teamfight:2, early:5, scaling:1, selfReliant:3, needsCarry:1, antiDive:1 }
 };
 const HYPER = new Set(["Jinx","Vayne","Kog'Maw","Aphelios","Zeri","Kayle","Smolder","Yunara","Twitch","Kai'Sa","Tristana","Xayah","Sivir","Ashe","Yasuo","Yone","Jax","Irelia","Camille","Fiora","Aatrox","Darius","Renekton","Ambessa","Katarina","Akali","Sylas","Vladimir","Kassadin","Azir","Viktor","Ryze","Aurelion Sol","Veigar","Nasus","Senna","Jhin","Kalista","Draven","Samira","Nilah","Lucian","Caitlyn","Ezreal","Miss Fortune","Orianna","Rumble","Brand","Syndra","Ahri","Taliyah","Karthus","Ziggs","Xerath","Vel'Koz","Hwei","Anivia","Cassiopeia"]);
+const RELIABLE = new Set(["Jinx","Vayne","Kog'Maw","Aphelios","Zeri","Kayle","Smolder","Yunara","Twitch","Kai'Sa","Tristana","Xayah","Sivir","Ashe","Yasuo","Yone","Jax","Irelia","Camille","Fiora","Aatrox","Katarina","Akali","Sylas","Vladimir","Kassadin","Azir","Viktor","Ryze","Aurelion Sol","Veigar","Nasus","Senna","Jhin","Kalista","Orianna","Syndra","Anivia","Cassiopeia"]);
 const DIVERS = new Set(["Nocturne","Zed","Talon","Fizz","Akali","Katarina","Rengar","Kha'Zix","Diana","Camille","Vi","Naafiri","Locke","Briar","Hecarim","Master Yi","Ekko","Qiyana","Ambessa","Irelia","Yasuo","Yone","Wukong","Samira","Pyke"]);
 const POKE = new Set(["Xerath","Ziggs","Lux","Vel'Koz","Hwei","Jayce","Ezreal","Corki","Anivia","Viktor","Mel","Varus","Caitlyn","Jhin","Nidalee","Ashe","Senna","Karma","Brand","Morgana","Zoe","Syndra"]);
 const ENCHANTERS = new Set(["Lulu","Janna","Karma","Milio","Seraphine","Sona","Yuumi","Nami","Soraka","Renata Glasc","Ivern","Taric"]);
@@ -17,7 +18,7 @@ const STRONG_SPLIT = new Set(["Tryndamere","Fiora","Yorick","Jax","Nasus","Trund
 const SPLITTERS = new Set(["Tryndamere","Fiora","Jax","Yorick","Camille","Irelia","Nasus","Kayle","Trundle","Darius","Garen","Illaoi","Aatrox","Ambessa","Zaahen","Yasuo","Yone"]);
 export function compKnowledge(allies, enemies) {
   const aNames = allies.map(c => c.name), eNames = enemies.map(c => c.name);
-  const carries = aNames.filter(n => HYPER.has(n));
+  const carries = aNames.filter(n => RELIABLE.has(n));
   const splitters = aNames.filter(n => SPLITTERS.has(n));
   const aEngage = allies.filter(c => c.flags.includes("C") && c.flags.includes("F")).length;
   const aCC = allies.filter(c => c.flags.includes("C")).length;
