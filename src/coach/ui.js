@@ -1240,7 +1240,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
             + '<div class="pick-sub">' + subText + (c ? (" · " + c.dmg) : "") + '</div></div>'
             + '<span class="pick-remove" data-rm-pick="' + idx + '" title="Quitar">×</span></div>';
         } else {
-          const subText = isNext ? (isMySide ? "Tu turno" : "Turno rival") : "Slot libre";
+          const subText = isNext ? (!isMySide ? "Turno rival" : (S.mySlot === null || S.mySlot === idx) && !(S.mySlot !== null && S.board[S.mySlot] && S.board[S.mySlot].champ) ? "Tu turno" : "Turno aliado") : "Slot libre";
           inner = '<div class="pick-inner"><span class="pick-slot-tag">' + (isMySlot ? "★ " + label : label) + '</span>'
             + '<div style="min-width:0;flex:1"><div class="pick-name">' + (isMySlot ? "TU PICK" : (isMySide ? "Aliado" : "Rival")) + '</div>'
             + '<div class="pick-sub">' + subText + '</div></div></div>';
