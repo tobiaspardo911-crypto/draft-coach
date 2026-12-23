@@ -8,7 +8,7 @@ export const POOL_KNOWLEDGE = {
   "Elise":      { engage:2, peel:1, pick:5, split:1, teamfight:2, early:5, scaling:1, selfReliant:3, needsCarry:1, antiDive:1 }
 };
 const HYPER = new Set(["Jinx","Vayne","Kog'Maw","Aphelios","Zeri","Kayle","Smolder","Yunara","Twitch","Kai'Sa","Tristana","Xayah","Sivir","Ashe","Yasuo","Yone","Jax","Irelia","Camille","Fiora","Aatrox","Darius","Renekton","Ambessa","Katarina","Akali","Sylas","Vladimir","Kassadin","Azir","Viktor","Ryze","Aurelion Sol","Veigar","Nasus","Senna","Jhin","Draven","Samira","Nilah","Lucian","Caitlyn","Ezreal","Miss Fortune","Orianna","Rumble","Brand","Syndra","Ahri","Taliyah","Karthus","Ziggs","Xerath","Vel'Koz","Hwei","Anivia","Cassiopeia"]);
-const DIVERS = new Set(["Nocturne","Zed","Talon","Fizz","Akali","Katarina","Rengar","Kha'Zix","Diana","Camille","Vi","Naafiri","Locke","Briar","Hecarim","Master Yi","Ekko","Qiyana","Ambessa","Irelia","Yasuo","Yone","Wukong","Jarvan IV","Xin Zhao","Malphite","Amumu","Zac","Sejuani","Rakan","Alistar","Leona","Nautilus","Rell","Samira","Pyke"]);
+const DIVERS = new Set(["Nocturne","Zed","Talon","Fizz","Akali","Katarina","Rengar","Kha'Zix","Diana","Camille","Vi","Naafiri","Locke","Briar","Hecarim","Master Yi","Ekko","Qiyana","Ambessa","Irelia","Yasuo","Yone","【entity-Wukong¦canonical_name=Wukong】","Samira","Pyke"]);
 const POKE = new Set(["Xerath","Ziggs","Lux","Vel'Koz","Hwei","Jayce","Ezreal","Corki","Anivia","Viktor","Mel","Varus","Caitlyn","Jhin","Nidalee","Ashe","Senna","Karma","Brand","Morgana","Zoe","Syndra"]);
 const ENCHANTERS = new Set(["Lulu","Janna","Karma","Milio","Seraphine","Sona","Yuumi","Nami","Soraka","Renata Glasc","Ivern","Taric"]);
 const SCALERS = new Set(["Kayle","Smolder","Kassadin","Vladimir","Vayne","Kog'Maw","Aurelion Sol","Veigar","Nasus","Jinx","Aphelios","Zeri","Sona","Azir","Viktor","Ryze","Senna","Yunara","Cho'Gath","Gangplank","Yasuo","Yone","Jax","Fiora","Camille","Kindred","Bel'Veth","Master Yi","Karthus","Orianna","Corki","Ezreal","Sivir","Xayah","Tristana","Twitch"]);
@@ -109,11 +109,8 @@ export function knowledgeAdjust(pick, k) {
     if (pick === "Gwen") out.push([-5, "Te fuerzan peleas antes de escalar", "b"]);
   }
   if (arch.includes("dive")) {
-    if (pick === "Ivern") out.push([4, "Vs dive: escudo y raiz para frenar al que entra", "g"]);
     if (pick === "Xin Zhao") out.push([3, "Tu R expulsa a los divers", "g"]);
-    if (pick === "Jarvan IV") out.push([2, "Vs dive: tu E-Q corta la entrada", "g"]);
     if (pick === "Gwen") out.push([-3, "Vs dive: te entran antes de escalar", "b"]);
-    if (pick === "Elise") out.push([-4, "Vs dive: sin peel propio, te borran", "b"]);
   }
   if (arch.includes("poke")) {
     if (pick === "Elise") out.push([-5, "Vs poke: te desgastan antes del pick", "b"]);

@@ -110,11 +110,11 @@ export const DASH_OUT_J4 = new Set(["Ahri","Akali","Ambessa","Aurora","Azir","Be
 export const IMMOBILE = new Set(["Anivia","Annie","Aphelios","Ashe","Aurelion Sol","Brand","Caitlyn","Cassiopeia","Cho'Gath","Dr. Mundo","Draven","Heimerdinger","Hwei","Jhin","Jinx","Karthus","Kog'Maw","Lux","Malzahar","Mel","Miss Fortune","Mordekaiser","Morgana","Nasus","Neeko","Orianna","Ryze","Senna","Seraphine","Sona","Soraka","Swain","Syndra","Teemo","Twisted Fate","Varus","Veigar","Vel'Koz","Viktor","Xerath","Yorick","Ziggs","Zyra"]);
 export const WOMBO = new Set(["Orianna","Miss Fortune","Rumble","Brand","Yasuo","Lux","Anivia","Neeko","Kennen","Galio","Swain","Viktor","Syndra","Vel'Koz","Ziggs","Zyra","Aurelion Sol","Hwei","Diana","Ambessa","Mel","Twisted Fate","Seraphine","Sona","Yone"]);
 export const GANK_CC = new Set(["Renekton","Pantheon","Twisted Fate","Lissandra","Annie","Syndra","Leona","Nautilus","Thresh","Ashe","Lux","Morgana","Maokai","Rell","Alistar","Braum","Sejuani","Galio","Malzahar","Neeko","Ryze","Vi","Shen","Camille"]);
-export const DIVERS = new Set(["Nocturne","Zed","Talon","Fizz","Akali","Katarina","Rengar","Kha'Zix","Diana","Camille","Vi","Naafiri","Locke","Briar","Hecarim","Master Yi","Ekko","Qiyana","Ambessa","Irelia","Yasuo","Yone"]);
-export const POKE_RANGED = new Set(["Xerath","Ziggs","Lux","Vel'Koz","Hwei","Jayce","Ezreal","Corki","Anivia","Viktor","Mel","Varus","Caitlyn","Jhin","Nidalee","Ashe","Senna","Karma","Brand","Morgana"]);
+export const DIVERS = new Set(["Nocturne","Zed","Talon","Fizz","Akali","Katarina","Rengar","Kha'Zix","Diana","Camille","Vi","Naafiri","Locke","Briar","Hecarim","Master Yi","Ekko","Qiyana","Ambessa","Irelia","Yasuo","Yone","Wukong","Samira","Pyke"]);
+export const POKE_RANGED = new Set(["Xerath","Ziggs","Lux","Vel'Koz","Hwei","Jayce","Ezreal","Corki","Anivia","Viktor","Mel","Varus","Caitlyn","Jhin","Nidalee","Ashe","Senna","Karma","Brand","Morgana","Zoe","Syndra"]);
 export const ANTI_DASH = new Set(["Poppy","Cassiopeia","Taliyah","Janna","Alistar","Singed"]);
 export const SHIELD_BREAK = new Set(["Blitzcrank","Rell"]);
-export const SCALERS = new Set(["Kayle","Smolder","Kassadin","Vladimir","Vayne","Kog'Maw","Aurelion Sol","Veigar","Nasus","Jinx","Aphelios","Zeri","Sona","Azir","Viktor","Ryze","Senna","Yunara","Cho'Gath"]);
+export const SCALERS = new Set(["Kayle","Smolder","Kassadin","Vladimir","Vayne","Kog'Maw","Aurelion Sol","Veigar","Nasus","Jinx","Aphelios","Zeri","Sona","Azir","Viktor","Ryze","Senna","Yunara","Cho'Gath","Gangplank","Yasuo","Yone","Jax","Fiora","Camille","Kindred","Bel'Veth","Master Yi","Karthus","Orianna","Corki","Ezreal","Sivir","Xayah","Tristana","Twitch"]);
 export const EARLY_LANERS = new Set(["Renekton","Darius","Pantheon","Draven","Lucian","Kalista","Pyke","LeBlanc","Talon","Jayce","Kled","Ambessa","Olaf","Sett","Tristana","Caitlyn","Karma"]);
 export const ANTI_CC_IMM = new Set(["Olaf","Morgana"]);
 
