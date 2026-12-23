@@ -1088,7 +1088,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     if (!list.length) return null;
     if (S.mySlot !== null && S.board[S.mySlot] && S.board[S.mySlot].champ) {
       const f = list.find(x => x.p.name === S.board[S.mySlot].champ);
-      if (f) return f;
+      return f || null;
     }
     if (S.pv) {
       const f = list.find(x => x.p.name === S.pv);
@@ -1573,7 +1573,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
   function renderRunesStepInto(container) {
     const sh = getActiveChamp();
     if (!sh) {
-      container.innerHTML = '<div class="pick-recs-empty">Elegí primero un campeón en el Paso 1 (Pick).</div>';
+      container.innerHTML = '<div class="pick-recs-empty">' + ((S.mySlot !== null && S.board[S.mySlot] && S.board[S.mySlot].champ) ? ('Tu pick ' + S.board[S.mySlot].champ + ' no está en tu pool: no hay runas/build cargadas para él.') : 'Elegí primero un campeón en el Paso 1 (Pick).') + '</div>';
       renderStepNav(container, 0, null);
       return;
     }
@@ -1641,7 +1641,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
   function renderCockpitInto(container) {
     const sh = getActiveChamp();
     if (!sh) {
-      container.innerHTML = '<div class="pick-recs-empty">Elegí primero un campeón en el Paso 1 (Pick).</div>';
+      container.innerHTML = '<div class="pick-recs-empty">' + ((S.mySlot !== null && S.board[S.mySlot] && S.board[S.mySlot].champ) ? ('Tu pick ' + S.board[S.mySlot].champ + ' no está en tu pool: no hay runas/build cargadas para él.') : 'Elegí primero un campeón en el Paso 1 (Pick).') + '</div>';
       renderStepNav(container, 0, null);
       return;
     }
@@ -1788,7 +1788,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
   function renderBuildStepInto(container) {
     const sh = getActiveChamp();
     if (!sh) {
-      container.innerHTML = '<div class="pick-recs-empty">Elegí primero un campeón en el Paso 1 (Pick).</div>';
+      container.innerHTML = '<div class="pick-recs-empty">' + ((S.mySlot !== null && S.board[S.mySlot] && S.board[S.mySlot].champ) ? ('Tu pick ' + S.board[S.mySlot].champ + ' no está en tu pool: no hay runas/build cargadas para él.') : 'Elegí primero un campeón en el Paso 1 (Pick).') + '</div>';
       renderStepNav(container, 0, null);
       return;
     }
