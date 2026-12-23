@@ -227,7 +227,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       else if (c.norm.startsWith(nq)) s.push([c, 500 - c.norm.length]);
       else if (c.norm.includes(nq)) s.push([c, 200 - c.norm.indexOf(nq)]);
     });
-    return s.sort((a, b) => b[1] - a[1]).map(x => x[0]).slice(0, 18);
+    return s.sort((a, b) => (b[1] + (POOL[b[0].name] ? 15 : 0)) - (a[1] + (POOL[a[0].name] ? 15 : 0))).map(x => x[0]).slice(0, 18);
   }
 
   function add(n, fm = null) {
