@@ -782,6 +782,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
   
     function renderBans() {
     if (S.intent && (S.bans.includes(S.intent) || S.a.includes(S.intent) || S.e.includes(S.intent))) S.intent = null; // intent cayo: vuelve a Auto
+    S.b = new Set(S.bans.filter(n => n && POOL[n])); // S.b derivado de bans, sin desync
     const box = $("banChips2") || $("banChips");
     if (box) {
       box.innerHTML = "";
