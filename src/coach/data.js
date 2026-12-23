@@ -162,6 +162,8 @@ export const META_ITEMS = {
 
 /* ── Matchups auditados (tuyo + OP.GG/Blitz/Mobalytics 26.24) ─ */
 export const MU = {
+  "Vi":{"Ivern":[2,"Escudo vs su R, Q corta su Q"],"Jarvan IV":[2,"Parejo, peel con E+Q"],"Xin Zhao":[-4,"Su R te lockea"],"Elise":[4,"Cocoon corta su Q"],"Gwen":[2,"W esquiva su R, escalás"]},
+  "Rek'Sai":{"Ivern":[-2,"Invade temprano, cuidá a Daisy"],"Jarvan IV":[2,"CC contra su burrow"],"Xin Zhao":[2,"Duelo parejo early"],"Elise":[2,"Burst antes de que escale"],"Gwen":[-4,"Te invade antes de 2 ítems"]},
   "Master Yi":{"Ivern":[20,"Tuyo: 64.7% (17g)"],"Jarvan IV":[-18,"Tuyo: 41.2% (17g) · EVITAR"],"Xin Zhao":[-4,"Meta Plata: Yi 51.6%"],"Elise":[14,"Meta: 55.7% (1.3k g)"],"Gwen":[-6,"Riesgo si escala"]},
   "Nocturne":{"Ivern":[28,"Tuyo: 84.6% (13g) · ↑26.24"],"Jarvan IV":[-4,"Tuyo: 50% (16g)"],"Xin Zhao":[8,"Tuyo: 66.7% (3g)"],"Elise":[2,"Meta: ~49% parejo"],"Gwen":[0,"W frena R"]},
   "Kayn":{"Ivern":[22,"Tuyo: 68.8% (16g)"],"Jarvan IV":[4,"Tuyo: 55% (20g) · meta 51.8%"],"Xin Zhao":[10,"Tuyo: 100% (2g · chica)"],"Elise":[4,"Castigás early"],"Gwen":[2,"Bien vs Rojo"]},
