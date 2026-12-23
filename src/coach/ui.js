@@ -426,8 +426,9 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     if (_arch.includes("split")) _plan.push("respondé la side de " + _ck.eSplit[0] + " o forzá 5v4");
     if (_arch.includes("poke")) _plan.push("engage rápido, no te dejes pokear");
     if (_arch.includes("dive")) _plan.push("peel a tu carry, guardá CC para el dive");
+    if (_arch.includes("engage")) _plan.push("aguanta su engage, pelea en el contraataque");
     if (_ck.noCarry) _plan.push("sin carry confiable: jugá para vos");
-    setTimeout(() => { const _sub = root.querySelector(".pick-recs-title"); if (_sub && (_plan.length || _arch.length || _ck.aArch.length) && !_sub.querySelector('.plan-line')) _sub.innerHTML += '<div class="plan-line" style="margin-top:4px;color:#f5b942;font-weight:600">Plan: ' + _plan.join(" · ") + '</div>'; }, 60);
+    setTimeout(() => { const _sub = root.querySelector(".pick-recs-title"); if (_sub && _plan.length && !_sub.querySelector('.plan-line')) _sub.innerHTML += '<div class="plan-line" style="margin-top:4px;color:#f5b942;font-weight:600">Plan: ' + _plan.join(" · ") + '</div>'; }, 60);
     if (rad) {
       if (aO.length + eO.length === 0) {
         rad.innerHTML = '<div class="sub" style="text-align:center">Cargá aliados y rivales para ver el Radar 5v5 en vivo</div>';
