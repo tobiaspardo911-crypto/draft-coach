@@ -751,7 +751,34 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     renderPickOrder();
   }
 
-  function renderBans() {
+  function banRanked() { // ban unificado: chips y cards usan esto
+      const allies = S.a.map(x => CMAP[x]).filter(Boolean);
+      const cand = new Map(META_TIER.map(([n,wr,t]) => [n,{wr:parseFloat(wr),t}]));
+      Object.keys(MU).forEach(n => { if (!cand.has(n)) cand.set(n,{wr:50,t:"Jungla rival"}); });
+      ["Blitzcrank","Rell","Mordekaiser"].forEach(n => { if (!cand.has(n)) cand.set(n,{wr:50,t:"Counter de tu pool"}); });
+      ["Zed","Fizz","Akali","Katarina","Malphite","Leona","Nautilus","Alistar","Rakan","Camille","Naafiri","Qiyana","Ekko"].forEach(n => { if (!cand.has(n)) cand.set(n,{wr:50,t:"Amenaza a tu compo"}); });
+      return [...cand.entries()].filter(([n]) => !POOL[n] && !S.bans.includes(n) && !S.a.includes(n) && !S.e.includes(n)).map(([n,{wr,t}]) => {
+        let sc = Math.round((wr - 50) * 2); const rs = [{ t: t, c: "bad" }];
+        const poolNames = Object.keys(POOL);
+        const wTot = poolNames.reduce((a,p) => a + Math.max(1, Math.round(50 + (POOL[p].base - 50) * 0.6) - 40), 0);
+        let dmg = 0; let worst = null; let best = null;
+        for (const p of poolNames) { const e = MU[n] && MU[n][p]; let m = 0;
+          if (e) { const gm = /\((\d+)g\)/.exec(e[1]); const d = (gm && /tuyo/i.test(e[1])) ? e[0] * (+gm[1]) / (+gm[1] + 10) : e[0]; m = Math.round(Math.max(-18, Math.min(18, d))); }
+          const w = Math.max(1, Math.round(50 + (POOL[p].base - 50) * 0.6) - 40) / wTot;
+          if (m < 0) dmg += w * (-m);
+          if (!worst || m < worst[1]) worst = [p, m];
+          if (!best || m > best[1]) best = [p, m]; }
+        sc += Math.round(dmg);
+        if (best && best[1] >= 10) { sc -= 3; rs.push({ t: "Tu " + best[0] + " lo counterea (+" + best[1] + ")", c: "good" }); }
+        if (worst && worst[1] <= -8 && MU[n] && MU[n][worst[0]]) { rs.push({ t: "Counter de tu " + worst[0] + " (" + MU[n][worst[0]][1] + ")", c: "bad" }); }
+        if (n === "Blitzcrank" || n === "Rell") { sc += 6; rs.push({ t: "Rompe el escudo de Ivern", c: "bad" }); }
+        if (n === "Mordekaiser") { sc += 4; rs.push({ t: "Su R te deja sin Daisy", c: "bad" }); }
+        const ba = banAdjust(n, allies); if (ba.sc) { sc += Math.min(8, ba.sc); ba.rs.forEach(t2 => rs.push({ t: t2, c: "bad" })); }
+        return { n, sc, rs };
+      }).sort((a,b) => b.sc - a.sc);
+    }
+  
+    function renderBans() {
     const box = $("banChips2") || $("banChips");
     if (box) {
       box.innerHTML = "";
@@ -820,18 +847,18 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     let rec = $("banRec");
     if (!rec && grid && grid.parentNode) { rec = document.createElement("div"); rec.id = "banRec"; rec.style.cssText = "display:flex;gap:6px;margin-top:8px;align-items:center;flex-wrap:wrap"; grid.parentNode.insertBefore(rec, grid.nextSibling); }
     if (rec) {
-      const allies = S.a.map(x => CMAP[x]).filter(Boolean);
-      const cand = new Set([...META_TIER.map(x => x[0]), ...Object.keys(MU)]);
-      const ranked = [...cand].filter(n => !POOL[n] && !S.bans.includes(n) && !S.a.includes(n) && !S.e.includes(n)).map(n => {
-        const meta = META_TIER.find(x => x[0] === n);
-        let sc = meta ? (parseFloat(meta[1]) - 50) * 1.5 : 0; const rs = [];
-        if (meta && parseFloat(meta[1]) >= 52) rs.push("Meta " + meta[1]);
-        Object.keys(POOL).forEach(pn => { const m = MU[n] && MU[n][pn]; if (m && m[0] < 0) { sc += -m[0] * 0.4; if (m[0] <= -10) rs.push("Counter de tu " + pn); } });
-        const ba = banAdjust(n, allies); sc += ba.sc; rs.push(...ba.rs);
-        return { n, sc: Math.round(sc), rs };
-      }).filter(x => x.sc > 0).sort((a,b) => b.sc - a.sc).slice(0,5);
+      
+      const ranked = banRanked().filter(x => x.sc > 0).slice(0,5);
+      
+        
+        
+        
+        
+        
+        
+      
       rec.innerHTML = '<span class="sub" style="min-width:46px">Banear:</span>' + ranked.map(x =>
-        '<button class="bchip" data-banrec="' + x.n + '" title="' + x.rs.join(" · ") + '">' + av(x.n,"sm") + '<span>' + x.n + ' ' + x.sc + '</span></button>').join("");
+        '<button class="bchip" data-banrec="' + x.n + '" title="' + x.rs.map(r => r.t).join(" · ") + '">' + av(x.n,"sm") + '<span>' + x.n + ' ' + x.sc + '</span></button>').join("");
       rec.querySelectorAll("[data-banrec]").forEach(btn => btn.onclick = () => {
         const idx = simBanIndicesFor(S.side).find(i => !S.bans[i]) ?? S.bans.indexOf(null);
         if (idx >= 0) { S.bans[idx] = btn.dataset.banrec; renderBans(); renderDraft(); }
@@ -1462,27 +1489,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     const grid = document.createElement("div");
     grid.className = "pick-recs-grid";
 
-    (phase === "ban" ? (() => { const cand = new Map(META_TIER.map(([n,wr,t]) => [n,{wr:parseFloat(wr),t}]));
-      Object.keys(MU).forEach(n => { if (!cand.has(n)) cand.set(n,{wr:50,t:"Jungla rival"}); });
-      ["Blitzcrank","Rell","Mordekaiser"].forEach(n => { if (!cand.has(n)) cand.set(n,{wr:50,t:"Counter de tu pool"}); });
-      return [...cand.entries()].filter(([n]) => !POOL[n] && !S.bans.includes(n)).map(([n,{wr,t}]) => {
-        let sc = Math.round((wr - 50) * 2); const rs = [{ t: t, c: "bad" }]; // ban v2: meta x2 + dano ponderado al pool - respuesta
-        const poolNames = Object.keys(POOL);
-        const wTot = poolNames.reduce((a,p) => a + Math.max(1, Math.round(50 + (POOL[p].base - 50) * 0.6) - 40), 0);
-        let dmg = 0; let worst = null; let best = null;
-        for (const p of poolNames) { const e = MU[n] && MU[n][p]; let m = 0;
-          if (e) { const gm = /\((\d+)g\)/.exec(e[1]); const d = (gm && /tuyo/i.test(e[1])) ? e[0] * (+gm[1]) / (+gm[1] + 10) : e[0]; m = Math.round(Math.max(-18, Math.min(18, d))); }
-          const w = Math.max(1, Math.round(50 + (POOL[p].base - 50) * 0.6) - 40) / wTot;
-          if (m < 0) dmg += w * (-m);
-          if (!worst || m < worst[1]) worst = [p, m];
-          if (!best || m > best[1]) best = [p, m]; }
-        sc += Math.round(dmg);
-        if (best && best[1] >= 10) { sc -= 3; rs.push({ t: "Tu " + best[0] + " lo counterea (+" + best[1] + ")", c: "good" }); }
-        if (worst && worst[1] <= -8 && MU[n] && MU[n][worst[0]]) { rs.push({ t: "Counter de tu " + worst[0] + " (" + MU[n][worst[0]][1] + ")", c: "bad" }); }
-        if (n === "Blitzcrank" || n === "Rell") { sc += 6; rs.push({ t: "Rompe el escudo de Ivern", c: "bad" }); }
-        if (n === "Mordekaiser") { sc += 4; rs.push({ t: "Su R te deja sin Daisy", c: "bad" }); }
-        return { p: { name: n, color: "#fca5a5" }, sc, rs };
-      }).sort((a,b) => b.sc - a.sc); })() : list).slice(0, 3).forEach((it2, i) => {
+    (phase === "ban" ? banRanked().map(x => ({ p: { name: x.n, color: "#fca5a5" }, sc: x.sc, rs: x.rs })) : list).slice(0, 3).forEach((it2, i) => {
       const card = document.createElement("div");
       card.className = "pick-rec" + (i === 0 ? " top" : "") + (phase === "ban" ? " ban-rec" : "");
       const c = CMAP[it2.p.name];
