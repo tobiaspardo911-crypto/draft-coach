@@ -7,8 +7,8 @@ export const POOL_KNOWLEDGE = {
   "Jarvan IV":  { engage:5, peel:3, pick:4, split:2, teamfight:4, early:4, scaling:2, selfReliant:3, needsCarry:2, antiDive:3 },
   "Elise":      { engage:2, peel:1, pick:5, split:1, teamfight:2, early:5, scaling:1, selfReliant:3, needsCarry:1, antiDive:1 }
 };
-const HYPER = new Set(["Jinx","Vayne","Kog'Maw","Aphelios","Zeri","Kayle","Smolder","Yunara","Twitch","Kai'Sa","Tristana","Xayah","Sivir","Ashe","Yasuo","Yone","Jax","Irelia","Camille","Fiora","Aatrox","Darius","Renekton","Ambessa","Katarina","Akali","Sylas","Vladimir","Kassadin","Azir","Viktor","Ryze","Aurelion Sol","Veigar","Nasus","Senna","Jhin","Draven","Samira","Nilah","Lucian","Caitlyn","Ezreal","Miss Fortune","Orianna","Rumble","Brand","Syndra","Ahri","Taliyah","Karthus","Ziggs","Xerath","Vel'Koz","Hwei","Anivia","Cassiopeia"]);
-const DIVERS = new Set(["Nocturne","Zed","Talon","Fizz","Akali","Katarina","Rengar","Kha'Zix","Diana","Camille","Vi","Naafiri","Locke","Briar","Hecarim","Master Yi","Ekko","Qiyana","Ambessa","Irelia","Yasuo","Yone","【entity-Wukong¦canonical_name=Wukong】","Samira","Pyke"]);
+const HYPER = new Set(["Jinx","Vayne","Kog'Maw","Aphelios","Zeri","Kayle","Smolder","Yunara","Twitch","Kai'Sa","Tristana","Xayah","Sivir","Ashe","Yasuo","Yone","Jax","Irelia","Camille","Fiora","Aatrox","Darius","Renekton","Ambessa","Katarina","Akali","Sylas","Vladimir","Kassadin","Azir","Viktor","Ryze","Aurelion Sol","Veigar","Nasus","Senna","Jhin","Kalista","Draven","Samira","Nilah","Lucian","Caitlyn","Ezreal","Miss Fortune","Orianna","Rumble","Brand","Syndra","Ahri","Taliyah","Karthus","Ziggs","Xerath","Vel'Koz","Hwei","Anivia","Cassiopeia"]);
+const DIVERS = new Set(["Nocturne","Zed","Talon","Fizz","Akali","Katarina","Rengar","Kha'Zix","Diana","Camille","Vi","Naafiri","Locke","Briar","Hecarim","Master Yi","Ekko","Qiyana","Ambessa","Irelia","Yasuo","Yone","Wukong","Samira","Pyke"]);
 const POKE = new Set(["Xerath","Ziggs","Lux","Vel'Koz","Hwei","Jayce","Ezreal","Corki","Anivia","Viktor","Mel","Varus","Caitlyn","Jhin","Nidalee","Ashe","Senna","Karma","Brand","Morgana","Zoe","Syndra"]);
 const ENCHANTERS = new Set(["Lulu","Janna","Karma","Milio","Seraphine","Sona","Yuumi","Nami","Soraka","Renata Glasc","Ivern","Taric"]);
 const SCALERS = new Set(["Kayle","Smolder","Kassadin","Vladimir","Vayne","Kog'Maw","Aurelion Sol","Veigar","Nasus","Jinx","Aphelios","Zeri","Sona","Azir","Viktor","Ryze","Senna","Yunara","Cho'Gath","Gangplank","Yasuo","Yone","Jax","Fiora","Camille","Kindred","Bel'Veth","Master Yi","Karthus","Orianna","Corki","Ezreal","Sivir","Xayah","Tristana","Twitch"]);
@@ -24,7 +24,6 @@ export function compKnowledge(allies, enemies) {
   const eDivers = eNames.filter(n => DIVERS.has(n));
   const ePoke = eNames.filter(n => POKE.has(n));
   const eEnchant = eNames.filter(n => ENCHANTERS.has(n));
-  const eHyper = eNames.filter(n => HYPER.has(n));
   const eSplit = eNames.filter(n => STRONG_SPLIT.has(n));
   const eEngage = enemies.filter(c => c.flags.includes("C") && c.flags.includes("F")).length;
   const archetypes = [];

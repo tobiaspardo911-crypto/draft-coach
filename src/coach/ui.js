@@ -530,10 +530,6 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         else if (p.name === "Jarvan IV" && aGank.length >= 2) addAl(4, "", "g");
       }
       knowledgeAdjust(p.name, _ck).forEach(([d,t,c]) => addAl(d,t,c));
-      if (aScale.length >= 2) {
-        if (p.name === "Ivern") addAl(5, "Protege tus escaladores", "g", aScale.slice(0, 2));
-        if (p.name === "Elise") addAl(-8, "Elise cae mientras tu team escala", "b", aScale.slice(0, 2));
-      }
       if (aEarly.length >= 2) {
         if (p.name === "Elise") addAl(8, "Compo de snowball temprano", "g", aEarly.slice(0, 2));
         if (p.name === "Xin Zhao") addAl(6, "Compo de snowball temprano", "g", aEarly.slice(0, 2));
@@ -614,8 +610,6 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
 
       const validIds = p.modes.map(m => m[0]);
       const ck = (S.bo[p.name] && validIds.includes(S.bo[p.name])) ? S.bo[p.name] : (validIds.includes(ak) ? ak : validIds[0]);
-      scAlly = Math.max(-40, Math.min(40, scAlly));
-      scEnemy = Math.max(-40, Math.min(40, scEnemy));
       rs.sort((a,b) => Math.abs(b.d || 0) - Math.abs(a.d || 0));
       scJg = Math.max(-22, Math.min(22, scJg)); scAlly = Math.max(-22, Math.min(22, scAlly)); scEnemy = Math.max(-22, Math.min(22, scEnemy)); // cap jg/ally/enemy 22
       const sc = scBase + scJg + scAlly + scEnemy;
