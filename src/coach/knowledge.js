@@ -78,6 +78,12 @@ export function knowledgeAdjust(pick, k) {
     if (pick === "Jarvan IV") out.push([4, "El rival escala: forzá objetivos temprano", "g"]);
     if (pick === "Gwen") out.push([-5, "Escalás, pero ellos escalan más", "b"]);
   }
+  if ((k.aScale ?? 0) >= 2 && (k.eScale ?? 0) <= 1) {
+    if (pick === "Gwen") out.push([6, "Tu compo escala: el late es tuyo", "g"]);
+    if (pick === "Ivern") out.push([4, "Tu compo escala: escudos para llegar al late", "g"]);
+    if (pick === "Elise") out.push([-5, "Tu compo escala: no necesita tu todo o nada temprano", "b"]);
+    if (pick === "Xin Zhao") out.push([-3, "Tu compo escala: tu ventana temprana sobra", "b"]);
+  }
   const arch = k.archetypes || [];
   const aArch = k.aArch || [];
   if (aArch.includes("protect") && pick === "Ivern") out.push([8, "Tu compo es protect: sos la segunda capa", "g"]);
