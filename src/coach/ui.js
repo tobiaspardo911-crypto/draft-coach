@@ -472,7 +472,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     const mySlotChamp = (S.mySlot !== null && S.board[S.mySlot]) ? S.board[S.mySlot].champ : null;
     Object.values(POOL).forEach(p => {
       if (S.bans.includes(p.name) || S.e.includes(p.name) || S.a.includes(p.name) || (!includeMySlot && p.name === mySlotChamp)) return;
-      const scBase = p.base;
+      const scBase = Math.round(50 + (p.base - 50) * 0.6); // base = comodidad, comprimida para que no tape la compo
       let scJg = 0, scAlly = 0, scEnemy = 0;
       const rs = [];
       const addJg = (d, t, c, ch = []) => { scJg += d; if (t) rs.push({ t, c, ch, d }); };
