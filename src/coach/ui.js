@@ -88,6 +88,7 @@ function syncBoardToAE() {
     if (i === S.mySlot) continue;
     if (PICK_ORDER[i] === S.side) S.a.push(ch);
     else S.e.push(ch);
+    if (i === 9 && S.jg && !S.e.includes(S.jg)) S.jg = null; // jg rival cayo
   }
 }
 
