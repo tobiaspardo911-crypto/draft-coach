@@ -753,7 +753,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
 
   function banRanked() { // ban unificado: chips y cards usan esto
       const allies = S.a.map(x => CMAP[x]).filter(Boolean);
-    const intent = (S.intent && POOL[S.intent]) ? S.intent : null;
+    const intent = (S.intent && POOL[S.intent] && !S.bans.includes(S.intent) && !S.a.includes(S.intent) && !S.e.includes(S.intent)) ? S.intent : null; // intent valido
       const cand = new Map(META_TIER.map(([n,wr,t]) => [n,{wr:parseFloat(wr),t}]));
       Object.keys(MU).forEach(n => { if (!cand.has(n)) cand.set(n,{wr:50,t:"Jungla rival"}); });
       ["Blitzcrank","Rell","Mordekaiser"].forEach(n => { if (!cand.has(n)) cand.set(n,{wr:50,t:"Counter de tu pool"}); });
@@ -2264,7 +2264,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
   }
 
   function resetDraft() {
-    S.a = []; S.e = []; S.b.clear(); S.bans = Array(10).fill(null); S.board = Array(10).fill(null).map(() => ({ champ: null })); S.mySlot = null; S.step = 0; S.jg = null; S.pv = null; S.bo = {}; S.armedSlot = null; S.banTarget = null; S.simQuery = ""; S.skipBans = false;
+    S.a = []; S.e = []; S.b.clear(); S.bans = Array(10).fill(null); S.board = Array(10).fill(null).map(() => ({ champ: null })); S.mySlot = null; S.step = 0; S.jg = null; S.intent = null; S.pv = null; S.bo = {}; S.armedSlot = null; S.banTarget = null; S.simQuery = ""; S.skipBans = false;
     clrS(); setMode("ally"); renderDraft();
   }
 
