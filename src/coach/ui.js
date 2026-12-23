@@ -1455,7 +1455,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     const skB = $("simSkipBansBtn"); if (skB) skB.onclick = () => { S.skipBans = true; S.armedSlot = null; S.banTarget = null; renderDraft(); };
     const unB = $("simUndoBtn"); if (unB) unB.onclick = () => {
       if (phase === "pick" || phase === "done") {
-        if (lastPickIdx >= 0) { const ch = S.board[lastPickIdx].champ; S.board[lastPickIdx].champ = null; if (S.mySlot === lastPickIdx) S.mySlot = null; syncBoardToAE(); S.armedSlot = null; renderDraft(); return; }
+        if (lastPickIdx >= 0) { const ch = S.board[lastPickIdx].champ; S.board[lastPickIdx].champ = null; if (S.mySlot === lastPickIdx) { S.mySlot = null; S.step = 0; /*undoVuelveDraft*/ } S.pv = null; S.bo = {}; syncBoardToAE(); S.armedSlot = null; renderDraft(); return; }
       }
       if (lastBanIdx >= 0) { const ch = S.bans[lastBanIdx]; S.bans[lastBanIdx] = null; if (POOL[ch]) S.b.delete(ch); S.skipBans = false; S.armedSlot = null; S.banTarget = null; renderDraft(); }
     };
