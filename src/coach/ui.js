@@ -1266,6 +1266,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       return true;
     });
 
+    if (q) { const _ord = matches(S.simQuery).map(c => c.name); filtered.sort((a, b) => { const ia = _ord.indexOf(a.name), ib = _ord.indexOf(b.name); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); }); }
     let gridHtml = "";
     if (!filtered.length) {
       gridHtml = '<div class="sim-empty-hint">Sin campeones para este filtro/búsqueda.</div>';
@@ -1420,7 +1421,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         renderDraft(); return;
       }
       const champBtn = ev.target.closest("[data-sim-champ]");
-      if (champBtn) { S.simQuery = ""; simPickChamp(champBtn.dataset.simChamp); const _f4 = $("simSearch"); if (_f4) _f4.focus(); return; }
+      if (champBtn) { if (champBtn.classList.contains("used") || champBtn.classList.contains("banned")) return; S.simQuery = ""; simPickChamp(champBtn.dataset.simChamp); const _f4 = $("simSearch"); if (_f4) _f4.focus(); return; }
     };
 
     const simS = $("simSearch");
