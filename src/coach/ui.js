@@ -2337,6 +2337,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
   });
   document.addEventListener("keydown", e => {
     if (S.view !== "draft") return;
+    if ((e.ctrlKey || e.metaKey) && (e.key === "z" || e.key === "Z")) { const _ub = $("simUndoBtn"); if (_ub) { e.preventDefault(); _ub.click(); const _f6 = $("simSearch"); if (_f6) _f6.focus(); } return; }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const _tag = e.target && e.target.tagName;
     if ((_tag === "INPUT" || _tag === "TEXTAREA" || _tag === "SELECT") && e.target.id !== "simSearch" && e.target.id !== "sInp") return;
