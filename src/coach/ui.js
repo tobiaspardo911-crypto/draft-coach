@@ -1261,7 +1261,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
 
     const q = (S.simQuery || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
     const filtered = CHAMPS.filter(c => {
-      if (!simRoleMatch(c, S.simRole)) return false;
+      if (!q && !simRoleMatch(c, S.simRole)) return false; // buscando, el filtro de rol no esconde resultados
       if (q && !c.norm.includes(q) && !(ALIAS[q] === c.name)) return false;
       return true;
     });
