@@ -2329,6 +2329,9 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
   });
   document.addEventListener("keydown", e => {
     if (S.view !== "draft") return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const _tag = e.target && e.target.tagName;
+    if ((_tag === "INPUT" || _tag === "TEXTAREA" || _tag === "SELECT") && e.target.id !== "simSearch" && e.target.id !== "sInp") return;
     if (e.key === "/") { const _vs = $("simSearch") || si; if (document.activeElement !== _vs) { e.preventDefault(); _vs.focus(); } }
     else if (/^[1-5]$/.test(e.key)) { const _ss = $("simSearch"); if (!_ss || !_ss.value) { const _btns = root.querySelectorAll("[data-rec-pick]"); const _b = _btns[Number(e.key) - 1]; if (_b) { e.preventDefault(); _b.click(); const _f5 = $("simSearch"); if (_f5) _f5.focus(); } } }
     else if (e.key === "Tab" && (document.activeElement === si || document.activeElement === document.body)) {
