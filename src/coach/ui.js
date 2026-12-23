@@ -88,8 +88,9 @@ function syncBoardToAE() {
     if (i === S.mySlot) continue;
     if (PICK_ORDER[i] === S.side) S.a.push(ch);
     else S.e.push(ch);
-    if (i === 9 && S.jg && !S.e.includes(S.jg)) S.jg = null; // jg rival cayo
+    
   }
+  if (S.jg && !S.e.includes(S.jg)) S.jg = null; // jg rival cayo tras loop
 }
 
 const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: [], b: new Set(), side: "blue", bans: Array(10).fill(null), banTarget: null, jg: null, pv: null, bo: {}, di: 0, arm: false, board: Array(10).fill(null).map(() => ({ champ: null })), mySlot: null, step: 0, lastTop: null };
