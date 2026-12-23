@@ -92,9 +92,9 @@ export function knowledgeAdjust(pick, k) {
     if (pick === "Xin Zhao") out.push([-4, "Vs protect: te kitean con peel", "b"]);
   }
   if (arch.includes("split")) {
-    if (pick === "Gwen") out.push([8, "Responde el split de " + (k.eSplit && k.eSplit[0]) || "la side", "g"]);
-    if (pick === "Xin Zhao") out.push([5, "Puede responder la side de " + (k.eSplit && k.eSplit[0]) || "la side", "g"]);
-    if (pick === "Elise") out.push([-6, "No responde el split de " + (k.eSplit && k.eSplit[0]) || "la side", "b"]);
+    if (pick === "Gwen") out.push([8, "Responde el split de " + ((k.eSplit && k.eSplit[0]) || "la side"), "g"]);
+    if (pick === "Xin Zhao") out.push([5, "Puede responder la side de " + ((k.eSplit && k.eSplit[0]) || "la side"), "g"]);
+    if (pick === "Elise") out.push([-6, "No responde el split de " + ((k.eSplit && k.eSplit[0]) || "la side"), "b"]);
     if (pick === "Ivern") out.push([-4, "El split rival te obliga a defender side", "b"]);
   }
   if (arch.includes("engage")) {
