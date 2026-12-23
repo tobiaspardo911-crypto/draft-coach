@@ -92,9 +92,9 @@ export function knowledgeAdjust(pick, k) {
     if (pick === "Xin Zhao") out.push([-4, "Vs protect: te kitean con peel", "b"]);
   }
   if (arch.includes("split")) {
-    if (pick === "Gwen") out.push([8, "Responde el split de " + k.eSplit[0], "g"]);
-    if (pick === "Xin Zhao") out.push([5, "Puede responder la side de " + k.eSplit[0], "g"]);
-    if (pick === "Elise") out.push([-6, "No responde el split de " + k.eSplit[0], "b"]);
+    if (pick === "Gwen") out.push([8, "Responde el split de " + (k.eSplit && k.eSplit[0]) || "la side", "g"]);
+    if (pick === "Xin Zhao") out.push([5, "Puede responder la side de " + (k.eSplit && k.eSplit[0]) || "la side", "g"]);
+    if (pick === "Elise") out.push([-6, "No responde el split de " + (k.eSplit && k.eSplit[0]) || "la side", "b"]);
     if (pick === "Ivern") out.push([-4, "El split rival te obliga a defender side", "b"]);
   }
   if (arch.includes("engage")) {
@@ -109,7 +109,7 @@ export function knowledgeAdjust(pick, k) {
     if (pick === "Elise") out.push([-5, "Vs poke: te desgastan antes del pick", "b"]);
     if (pick === "Ivern") out.push([4, "Escudos contra el poke rival", "g"]);
   }
-  if (k.carries.length >= 2 && pick === "Ivern") out.push([3, "Dos carries para potenciar (" + k.carries.slice(0,2).join(", ") + ")", "g"]);
+  if ((k.carries||[]).length >= 2 && pick === "Ivern") out.push([3, "Dos carries para potenciar (" + k.carries.slice(0,2).join(", ") + ")", "g"]);
   return out;
 }
 
