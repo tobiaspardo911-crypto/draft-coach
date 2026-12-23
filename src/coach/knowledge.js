@@ -109,7 +109,7 @@ export function knowledgeAdjust(pick, k) {
     if (pick === "Elise") out.push([-5, "Vs poke: te desgastan antes del pick", "b"]);
     if (pick === "Ivern") out.push([4, "Escudos contra el poke rival", "g"]);
   }
-  if (k.carries.length >= 2 && pick === "Ivern") out.push([6, "Dos carries para potenciar (" + k.carries.slice(0,2).join(", ") + ")", "g"]);
+  if (k.carries.length >= 2 && pick === "Ivern") out.push([3, "Dos carries para potenciar (" + k.carries.slice(0,2).join(", ") + ")", "g"]);
   return out;
 }
 

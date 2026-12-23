@@ -519,7 +519,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         const m = { "Ivern": -10, "Jarvan IV": 6, "Xin Zhao": 6, "Elise": 0, "Gwen": 2 }[p.name];
         if (m) addAl(m, p.name === "Ivern" ? "Doble Enchanter en el equipo" : "Doble enchanter aliado: tu engage vale oro", m > 0 ? "g" : "b");
       }
-      if (aKr.length && p.name === "Ivern") addAl(aKr.length >= 2 ? 14 : 8, "Sinergia fuerte (" + aKr.slice(0, 2).join(" + ") + ")", "g", aKr.slice(0, 2));
+      if (aKr.length && p.name === "Ivern") addAl(aKr.length >= 2 ? 10 : 6, "Sinergia fuerte (" + aKr.slice(0, 2).join(" + ") + ")", "g", aKr.slice(0, 2));
       if (aWombo.length && p.name === "Jarvan IV") addAl(aWombo.length >= 2 ? 12 : 6, "Wombo con tu R (" + aWombo.slice(0, 2).join(" + ") + ")", "g", aWombo.slice(0, 2));
       if (aGank.length) {
         if (p.name === "Elise") addAl(aGank.length >= 2 ? 10 : 5, "Setup de Cocoon (" + aGank.slice(0, 2).join(", ") + ")", "g", aGank.slice(0, 2));
@@ -528,7 +528,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       }
       knowledgeAdjust(p.name, _ck).forEach(([d,t,c]) => addAl(d,t,c));
       if (aScale.length >= 2) {
-        if (p.name === "Ivern") addAl(8, "Protege tus escaladores", "g", aScale.slice(0, 2));
+        if (p.name === "Ivern") addAl(5, "Protege tus escaladores", "g", aScale.slice(0, 2));
         if (p.name === "Elise") addAl(-8, "Elise cae mientras tu team escala", "b", aScale.slice(0, 2));
       }
       if (aEarly.length >= 2) {
@@ -614,6 +614,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       scAlly = Math.max(-40, Math.min(40, scAlly));
       scEnemy = Math.max(-40, Math.min(40, scEnemy));
       rs.sort((a,b) => Math.abs(b.d || 0) - Math.abs(a.d || 0));
+      scAlly = Math.max(-22, Math.min(22, scAlly)); scEnemy = Math.max(-22, Math.min(22, scEnemy)); // cap ally/enemy 22
       const sc = scBase + scJg + scAlly + scEnemy;
       res.push({ p, sc, scBase, scJg, scAlly, scEnemy, rs, plan: buildPlan(p.name, ck, ctx), ak, ck, ej });
     });
