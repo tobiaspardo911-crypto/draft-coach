@@ -2296,10 +2296,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     S.mySlot = myPickIndices[3] !== undefined ? myPickIndices[3] : null;
     let aPtr = 0, ePtr = 0;
     for (let i = 0; i < 10; i++) {
-      if (i === S.mySlot) {
-        if (aPtr < allies.length) S.board[i].champ = allies[aPtr++];
-        continue;
-      }
+      if (i === S.mySlot) continue; // demoSlotLibre: tu pick queda por elegir
       if (PICK_ORDER[i] === S.side) {
         if (aPtr < allies.length) S.board[i].champ = allies[aPtr++];
       } else {
