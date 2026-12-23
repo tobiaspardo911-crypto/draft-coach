@@ -1301,10 +1301,11 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
 
     let phaseText, phaseCls;
     if (phase === "ban") {
-      const sb = BAN_ORDER[nextBanIdx];
-      const sideLbl = sb === "blue" ? "AZUL" : "ROJO";
-      const isMine = sb === S.side;
-      phaseText = "BANS " + S.bans.filter(b => b).length + "/10 · " + (!isMine ? "TURNO RIVAL" : (S.mySlot === null || S.mySlot === nextPickIdx) && !(S.mySlot !== null && S.board[S.mySlot] && S.board[S.mySlot].champ) ? "TU TURNO" : "TURNO ALIADO") + " (" + sideLbl + ")";
+      const bs = S.banSide || S.side;
+      const fillSide = simBanIndicesFor(bs).some(i => !S.bans[i]) ? bs : (bs === "blue" ? "red" : "blue");
+      const sideLbl = fillSide === "blue" ? "AZUL" : "ROJO";
+      const isMine = fillSide === S.side;
+      phaseText = "BANS " + S.bans.filter(x => x).length + "/10 · " + (isMine ? "CARGANDO TUS BANS" : "CARGANDO BANS RIVALES") + " (" + sideLbl + ")";
       phaseCls = isMine ? "you" : "enemy";
     } else if (phase === "pick") {
       const sp = PICK_ORDER[nextPickIdx];
