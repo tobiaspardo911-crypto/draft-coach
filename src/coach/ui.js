@@ -781,6 +781,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
     }
   
     function renderBans() {
+    if (S.intent && (S.bans.includes(S.intent) || S.a.includes(S.intent) || S.e.includes(S.intent))) S.intent = null; // intent cayo: vuelve a Auto
     const box = $("banChips2") || $("banChips");
     if (box) {
       box.innerHTML = "";
@@ -859,7 +860,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         
         
       
-      rec.innerHTML = '<span class="sub" style="min-width:46px">Voy:</span>' + ["", ...Object.keys(POOL)].map(pn => '<button class="bchip' + ((S.intent || "") === pn ? " active" : "") + '" data-intent="' + pn + '">' + (pn ? av(pn, "sm") + '<span>' + pn + '</span>' : '<span>Auto</span>') + '</button>').join("") + '<span class="sub" style="min-width:46px">Banear:</span>' + ranked.map(x =>
+      rec.innerHTML = '<span class="sub" style="min-width:46px">Voy:</span>' + ["", ...Object.keys(POOL)].map(pn => '<button class="bchip' + ((S.intent || "") === pn ? " active" : "") + '"' + (pn && S.bans.includes(pn) ? ' style="opacity:.45;text-decoration:line-through"' : '') + ' data-intent="' + pn + '">' + (pn ? av(pn, "sm") + '<span>' + pn + '</span>' : '<span>Auto</span>') + '</button>').join("") + '<span class="sub" style="min-width:46px">Banear:</span>' + ranked.map(x =>
         '<button class="bchip" data-banrec="' + x.n + '" title="' + x.rs.map(r => r.t).join(" · ") + '">' + av(x.n,"sm") + '<span>' + x.n + ' ' + x.sc + '</span></button>').join("");
       rec.querySelectorAll("[data-intent]").forEach(btn => btn.onclick = () => { S.intent = btn.dataset.intent || null; renderBans(); renderDraft(); });
       rec.querySelectorAll("[data-banrec]").forEach(btn => btn.onclick = () => {
