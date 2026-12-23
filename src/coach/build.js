@@ -276,6 +276,7 @@ export function buildPlan(name, modeKey, ctx) {
   }
 
   /* ────────────────────────────── GWEN ───────────────────────────── */
+  if (name !== "Gwen") return { title: "Sin build cargada para " + name, priName: "-", pri: [r("-")], secName: "-", sec: [], shards: [], items: [it("1.", "-")], adapts, runeTips, recallIcons: [], note: "Agregá la build en build.js" };
   const isTk = modeKey === "tank", isSR = modeKey === "sr";
   const boots = hCC ? it("Botas","Mercury's Treads","vs " + eCC + " CC", true)
     : heavyAD ? it("Botas","Plated Steelcaps","vs " + eAD + " AD/AA", true)
