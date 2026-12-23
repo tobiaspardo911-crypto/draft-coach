@@ -1430,17 +1430,10 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       simS.onkeydown = (e) => {
         if (e.key === "Enter") {
           e.preventDefault();
-          const q = (S.simQuery || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
-          if (!q) return;
-          let match = null;
-          if (ALIAS[q] && CMAP[ALIAS[q]]) match = CMAP[ALIAS[q]];
-          if (!match) match = CHAMPS.find(c => c.norm === q);
-          if (!match) match = CHAMPS.find(c => c.norm.startsWith(q));
-          if (!match) match = CHAMPS.find(c => c.norm.includes(q));
+          if (!(S.simQuery || "").trim()) return;
+          const match = matches(S.simQuery).find(c => !S.a.includes(c.name) && !S.e.includes(c.name) && !S.bans.includes(c.name)
+            && !(S.mySlot !== null && S.board[S.mySlot] && S.board[S.mySlot].champ === c.name));
           if (!match) return;
-          const used = S.a.includes(match.name) || S.e.includes(match.name) || S.bans.includes(match.name)
-            || (S.mySlot !== null && S.board[S.mySlot] && S.board[S.mySlot].champ === match.name);
-          if (used) { S.simQuery = ""; renderBoardSlots(); const _f = $("simSearch"); if (_f) _f.focus(); return; }
           S.simQuery = "";
           simPickChamp(match.name);
           const _f2 = $("simSearch"); if (_f2) _f2.focus();
