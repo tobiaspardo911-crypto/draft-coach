@@ -616,7 +616,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       scAlly = Math.max(-40, Math.min(40, scAlly));
       scEnemy = Math.max(-40, Math.min(40, scEnemy));
       rs.sort((a,b) => Math.abs(b.d || 0) - Math.abs(a.d || 0));
-      scAlly = Math.max(-22, Math.min(22, scAlly)); scEnemy = Math.max(-22, Math.min(22, scEnemy)); // cap ally/enemy 22
+      scJg = Math.max(-22, Math.min(22, scJg)); scAlly = Math.max(-22, Math.min(22, scAlly)); scEnemy = Math.max(-22, Math.min(22, scEnemy)); // cap jg/ally/enemy 22
       const sc = scBase + scJg + scAlly + scEnemy;
       res.push({ p, sc, scBase, scJg, scAlly, scEnemy, rs, plan: buildPlan(p.name, ck, ctx), ak, ck, ej });
     });
