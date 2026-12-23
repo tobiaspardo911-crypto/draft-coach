@@ -612,7 +612,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       if (p.name === "Elise" && ((eCC >= 2 && eSq <= 2) || ePoke >= 3 || ej === "Jarvan IV")) ak = "ms";
 
       const validIds = p.modes.map(m => m[0]);
-      const ck = (S.bo[p.name] && validIds.includes(S.bo[p.name])) ? S.bo[p.name] : ak;
+      const ck = (S.bo[p.name] && validIds.includes(S.bo[p.name])) ? S.bo[p.name] : (validIds.includes(ak) ? ak : validIds[0]);
       scAlly = Math.max(-40, Math.min(40, scAlly));
       scEnemy = Math.max(-40, Math.min(40, scEnemy));
       rs.sort((a,b) => Math.abs(b.d || 0) - Math.abs(a.d || 0));
