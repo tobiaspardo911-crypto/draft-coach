@@ -119,7 +119,7 @@ export function banAdjust(name, allies) {
   const immobile = carries.filter(n => PROTECT_CARRY.has(n));
   let sc = 0; const rs = [];
   if (immobile.length && DIVERS.has(name)) { sc += 7; rs.push("Divea a tu " + immobile[0]); }
-  else if (carries.length && ["Zed","Talon","Fizz","Akali","Katarina","Rengar","Kha'Zix","Nocturne"].includes(name)) { sc += 5; rs.push("Asesino contra tu carry"); }
+  if (carries.length && ["Zed","Talon","Fizz","Akali","Katarina","Rengar","Kha'Zix","Nocturne"].includes(name)) { sc += 5; rs.push("Asesino contra tu carry"); }
   if (aNames.some(n => ENCHANTERS.has(n)) && (name === "Blitzcrank" || name === "Rell")) { sc += 4; rs.push("Rompe escudos de tu enchanter"); }
   return { sc, rs };
 }
