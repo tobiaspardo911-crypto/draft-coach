@@ -1519,7 +1519,9 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         + '</button></div>';
       const btn = card.querySelector("[data-rec-pick]");
       if (phase === "ban") {
-        btn.onclick = () => { const nb = [...simBanIndicesFor(S.side), ...simBanIndicesFor(S.side === "blue" ? "red" : "blue")].find(i => !S.bans[i]) ?? -1; if (nb !== -1) { S.bans[nb] = it2.p.name; if (typeof syncBoardToAE === "function") syncBoardToAE(); renderDraft(); } };
+        const misBansLlenos = !simBanIndicesFor(S.side).some(i => !S.bans[i]);
+        if (misBansLlenos) { btn.disabled = true; btn.style.opacity = "0.45"; btn.style.cursor = "not-allowed"; btn.textContent = "Tus bans ya están cargados"; }
+        btn.onclick = () => { const nb = simBanIndicesFor(S.side).find(i => !S.bans[i]) ?? -1; if (nb !== -1) { S.bans[nb] = it2.p.name; if (POOL[it2.p.name]) S.b.add(it2.p.name); S.armedSlot = null; S.banTarget = null; if (typeof syncBoardToAE === "function") syncBoardToAE(); renderDraft(); } };
       } else if (isMyTurn) {
         btn.onclick = () => {
           if (S.mySlot === null && isMyTurn) S.mySlot = nextPickIdx;
