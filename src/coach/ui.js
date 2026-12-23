@@ -2294,7 +2294,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
       }
     }
     syncBoardToAE();
-    S.armedSlot = null; S.banTarget = null; S.jg = null; S.pv = null; S.bo = {}; S.step = 0;
+    S.armedSlot = null; S.banTarget = null; S.jg = null; S.pv = null; S.bo = {}; S.step = 0; S.intent = null; S.skipBans = false; S.simQuery = "";
     renderDraft();
   }
 
