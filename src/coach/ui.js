@@ -1030,8 +1030,7 @@ const S = { view: "draft", af: "supp", mode: "ally", skipBans: false, a: [], e: 
         S.pv = null; S.bo = {};
         renderDraft(); return;
       }
-      S.armedSlot = null;
-      renderDraft(); return;
+      S.armedSlot = null; S.banTarget = null; /*armedViejoSigue: cae al llenado normal*/
     }
     // Si no hay slot armado, llenar el siguiente en orden
     if (phase === "ban") {
